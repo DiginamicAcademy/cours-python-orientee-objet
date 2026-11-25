@@ -1,4 +1,4 @@
-[← Chapitre précédent](08-le-csv.md) · [Sommaire](Readme.md)
+[← Chapitre précédent](08-le-csv.md) · [Sommaire](Readme.md) · [Chapitre suivant →](A-Glossaire-et-ressources.md)
 
 # 09 - Le JSON
 
@@ -636,4 +636,4 @@ et `Goblin` / `Dragon` dérivent de `Monstre`. Le nom de chaque créature se dé
 
 ---
 
-[Sommaire](Readme.md) · [Annexes et glossaire →](A-Glossaire-et-ressources.md)
+[← Chapitre précédent](08-le-csv.md) · [Sommaire](Readme.md) · [Chapitre suivant →](A-Glossaire-et-ressources.md)

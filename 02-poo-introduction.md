@@ -591,4 +591,4 @@ assumés, à corriger de votre côté :
 
 ---
 
-[Sommaire](Readme.md) · [Chapitre suivant →](03-poo-concepts-avances.md)
+[← Chapitre précédent](01-concepts-et-principes-de-programmation.md) · [Sommaire](Readme.md) · [Chapitre suivant →](03-poo-concepts-avances.md)
