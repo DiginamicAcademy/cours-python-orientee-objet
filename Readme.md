@@ -5,53 +5,118 @@
   </picture>
 </p>
 
-# Template de cours public
+# Python orienté objet
 
-Ce dépôt est le modèle des cours Diginamic. On n'y rédige pas de cours : on
-s'en sert pour créer le dépôt de chaque cours, qui hérite de tout l'outillage :
+> Conçu pour deux journées · 9 chapitres, une annexe, un TP de fin de parcours · évalué en fin de cours.
 
-- le **support de cours** en PDF, assemblé à partir du Readme et des chapitres ;
-- les **diapositives**, en PDF et PPTX, sur fond sombre et sur fond clair ;
-- une **release** GitHub par version, qui porte ces documents ;
-- la **partie pédagogique** du cours : un dépôt privé `<cours>-Peda`, où sont
-  produits la déclaration RNCP et le syllabus.
+---
 
-Les fichiers du template servent à la fois de documentation et d'exemple : ce
-Readme montre comment ouvrir un cours, les chapitres comment les écrire.
+## Pourquoi ce cours
 
-## 1. Créer le dépôt d'un cours
+Vous savez écrire à l'impérative : des variables, des fonctions, des conditions, des
+boucles. Cela suffit tant qu'un programme tient dans un fichier. Le jour où le code est
+repris par quelqu'un d'autre six mois plus tard, ce n'est pas la syntaxe qui manque :
+c'est la structure.
 
-1. **Créer le dépôt** : sur GitHub, *Use this template* → *Create a new
-   repository*, propriétaire `DiginamicAcademy`, nom du cours sans espace ni
-   accent (`Angular-22`), visibilité *Public*.
-2. **Déclarer le cours** dans `config.yaml` : ce qu'il vise (`course`) et qui
-   le signe (`credits`).
-3. **Faire place nette** : réécrire ce Readme, remplacer les chapitres `00-` à
-   `05-` et `slides.md` par ceux du cours.
-4. **Rédiger**, en poussant au fil de l'eau.
-5. **Publier une version** : `git tag v1.0 && git push origin v1.0`.
+Ce cours fait passer du script à la conception. On commence par ce qui rend un code
+facile à faire vivre — les principes, pas les mots-clés — puis on se donne de quoi les
+appliquer en Python : la classe et ses objets, l'encapsulation des valeurs sensibles,
+l'héritage et l'abstraction, les dataclasses pour les classes portées par leurs
+données, les exceptions pour qu'un programme rate au lieu de se taire. Le CSV
+(Comma Separated Values, valeurs séparées par des virgules) et le JSON ferment la
+boucle : le code produit désormais des fichiers que d'autres relisent. Trois design
+patterns — Singleton, State, factory — viennent ranger tout cela du côté du code des
+autres, celui qu'on doit comprendre sans en lire l'auteur.
 
-Chaque étape est détaillée au [chapitre 00](00-Creer-un-depot-de-cours.md).
+Le cours se termine sur un TP qui reprend l'ensemble du programme sur un seul
+contexte, en partant d'une page blanche.
 
-## 2. Comment rédiger le cours ?
+---
 
-### 2.1 Parties conseillées
+## À l'issue de ce cours
 
-Commencer par une section "Objectifs pédagogiques" rappelant / dévoilant les objectifs du cours.
+Vous serez capable de :
 
-Continuer avec un phasage : quelles sont les étapes du cours ?
+- **Justifier** la POO (programmation orientée objet) face à une écriture purement impérative, et nommer les principes qui rendent un code facile à faire vivre.
+- **Écrire** une classe Python : constructeur `__init__`, propriétés d'instance, méthodes d'instance, statiques et de classe, affichage et comparaison avec `__str__` et `__eq__`.
+- **Encapsuler** une valeur sensible : trois niveaux de visibilité, lecture par `@property`, écriture contrôlée.
+- **Organiser** des classes en hiérarchie : héritage, `super()`, surcharge d'une méthode héritée, classe abstraite avec le module `abc`.
+- **Écrire** une dataclass annotée, avec une valeur par défaut, un `__post_init__` et une factory en `@classmethod`.
+- **Lever** et **capturer** une exception au bon endroit, jusqu'à l'exception personnalisée que votre métier exige.
+- **Reconnaître** et **utiliser** trois design patterns : Singleton, State, factory.
+- **Lire et écrire** des fichiers, du CSV et du JSON, et persister une classe que vous avez écrite.
 
-## 3. Le parcours
+---
 
-Chaque étape est un fichier. On les suit **dans l'ordre** : chacune s'appuie sur la base laissée par la précédente.
+## Prérequis
 
-| # | Étape | Durée | Ce qu'on y fait |
-|---|---|---|---|
-| [00](00-Creer-un-depot-de-cours.md) | Créer le dépôt d'un cours | 15 min | le bouton *Use this template*, ce qu'on garde et ce qu'on remplace, la première version |
-| [01](01-Exemple%20de%20cours%20en%20un%20seul%20fichier.md) | Un cours en un seul fichier | 20 min | la structure type d'un chapitre : objectifs, schémas Mermaid, images, code, parties escamotables |
-| [02](02-Exemple%20de%20cours%20en%20multi-fichier.md) | Organiser un cours en plusieurs fichiers | 20 min | nommage et ordre des chapitres, intercalaires, liens entre fichiers, pièges de génération |
-| [03](03-Slides.md) | Faire les diapositives avec Marp | 20 min | en-tête du diaporama, séparation des diapositives, images, duo sombre / clair, prévisualisation |
-| [04](04-Auteurs-et-contributeurs.md) | Créditer l'auteur et les contributeurs | 10 min | la section `credits` de `config.yaml`, la liste tirée de l'historique git, la section « Crédits » |
-| [05](05-Partie-pedagogique.md) | Déclarer le cours et sa partie pédagogique | 15 min | la section `course` de `config.yaml`, sa vérification, le dépôt privé `-Peda` créé et régénéré à chaque version |
+- Le cours **Python impératif**, ou l'équivalent : variables et types, fonctions, listes,
+  dictionnaires, conditions et boucles.
+- Aucune connaissance préalable de la POO n'est supposée :
+  le chapitre 01 part de zéro.
+- **Python 3.10 ou plus récent.** Le TP s'appuie sur des écritures apparues à cette
+  version (`match` / `case`, `X | None`) ; l'énoncé du TP le rappelle.
+- Un poste avec Python et un éditeur installés, vus dans le cours impératif.
 
-Ce tableau est le sommaire du cours : il tient lieu de plan et donne au lecteur une idée du temps à prévoir. Les liens pointent vers les fichiers du dépôt ; à la génération du support, ils deviennent des liens internes vers le chapitre correspondant.
+---
+
+## Sommaire
+
+Le découpage en deux journées est un **parcours conseillé, pas un horaire imposé** : les
+supports restent ouverts après la formation et chacun avance à son rythme. Les durées
+sont celles annoncées en tête de chaque chapitre — lecture, atelier et réflexion
+compris.
+
+### Journée 1 — poser les bases de l'objet (≈ 300 min)
+
+| # | Chapitre | Durée | Ce qu'on y fait |
+| --- | --- | --- | --- |
+| 01 | [Concepts et principes de programmation](01-concepts-et-principes-de-programmation.md) | 30 min | pourquoi l'objet, et ce qui rend un code facile à faire vivre |
+| 02 | [Programmation orientée objet : les briques de base](02-poo-introduction.md) | 95 min | classe, constructeur, propriétés, méthodes, méthodes magiques |
+| 03 | [Programmation orientée objet : concepts avancés](03-poo-concepts-avances.md) | 65 min | héritage, `super()`, encapsulation, classes abstraites |
+| 04 | [Les dataclasses](04-les-dataclasses.md) | 45 min | classes portées par leurs données, `__post_init__`, factory |
+| 05 | [Les exceptions](05-les-exceptions.md) | 65 min | `try`, `except`, `raise`, `finally`, exception personnalisée |
+
+Le chapitre 01 code peu : il pose le vocabulaire que les huit suivants utilisent — les
+cinq principes SOLID (Single Responsibility, Open/Closed, Liskov Substitution,
+Interface Segregation, Dependency Inversion), KISS (Keep It Simple, Stupid), DRY
+(Don't Repeat Yourself), YAGNI (You Aren't Gonna Need It) et la loi de Demeter.
+
+### Journée 2 — faire vivre et faire durer (≈ 205 min)
+
+| # | Chapitre | Durée | Ce qu'on y fait |
+| --- | --- | --- | --- |
+| 06 | [Les design patterns](06-les-design-pattern.md) | 60 min | Singleton, State, factory : ce qu'un pattern est, et ce qu'il n'est pas |
+| 07 | [Les fichiers](07-les-fichiers.md) | 60 min | modes d'ouverture, `with`, curseur, encodage et fins de ligne |
+| 08 | [Le CSV](08-le-csv.md) | 30 min | lire et écrire avec `reader`, `DictReader`, `writer`, `DictWriter` |
+| 09 | [Le JSON](09-le-json.md) | 55 min | `dumps` / `loads`, `dump` / `load`, sérialiser une classe |
+
+### TP de clôture
+
+| # | Sujet | Durée |
+| --- | --- | --- |
+| TP | [TP noté — L'entreprise et ses comptes](tp/TP-01-entreprise-poo.md) | ≈ 2 h, rendu hors temps de présence |
+
+Il applique tout le programme à un seul contexte : une fiche d'entreprise, une
+connexion à base de données, des clients et leurs comptes. Trois exercices sont
+exigés, le quatrième compte comme bonus. Rien n'est fourni : pas de données, pas de
+squelette. Vous le commencez quand la seconde journée vous laisse de la marge, ou
+après — le rendu se fait hors temps de présence.
+
+Les neuf chapitres totalisent **≈ 8 h 25** (300 min en journée 1, 205 min en journée 2),
+ateliers compris ; le TP ajoute **≈ 2 h**.
+
+---
+
+## Organisation
+
+- Les chapitres sont à la racine du dépôt, numérotés dans l'ordre où on les suit ;
+  l'annexe porte un `A-`.
+- Chaque chapitre se lit seul : objectifs en tête, **Points clés** et « Vérifiez vos
+  acquis » en queue, avec un lien vers le [glossaire du cours](A-Glossaire-et-ressources.md).
+- Les exercices sont **dans** les chapitres, là où la notion est enseignée, et leur
+  correction se déplie sous l'énoncé.
+- Le dossier `tp/` garde le TP de fin de cours : son sujet seul, à rendre. Le TP étant
+  noté, sa correction n'est pas publiée dans le dépôt.
+- Le support complet en PDF est assemblé à chaque version du cours : il est dans la
+  section *Releases* du dépôt, et il se lit hors connexion.
