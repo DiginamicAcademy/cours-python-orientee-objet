@@ -2,12 +2,24 @@
 
 # 08 - Le CSV
 
+## 0. Introduction
+
 Le CSV est le format de données le plus simple qui existe : des lignes, des
 virgules, rien d'autre. C'est justement pour ça qu'il faut un module — parce que
 les virgules qui ne sont pas des séparateurs, les guillemets et les fins de ligne
 ont des règles, et qu'on ne les devine pas.
 
 > 📖 Vocabulaire et acronymes : [glossaire du cours](A-Glossaire-et-ressources.md).
+
+Au programme :
+
+- I. C'est quoi le CSV ?
+- II. Les règles d'or
+- III. Le module `csv`
+- IV. Le fichier d'exemple
+- V. Lire un CSV
+- VI. Écrire un CSV
+- VII. Atelier
 
 ## I. C'est quoi le CSV ?
 

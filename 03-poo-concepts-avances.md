@@ -2,12 +2,23 @@
 
 # 03 - Programmation orientée objet : concepts avancés
 
+## 0. Introduction
+
 Quatre notions transforment une collection de classes en architecture : l'héritage
 pour ne pas répéter, la visibilité et l'encapsulation pour protéger, la surcharge
 pour adapter, l'abstraction pour imposer un contrat. Chacune a son utilité, et
 chacune son piège.
 
 > 📖 Vocabulaire et acronymes : [glossaire du cours](A-Glossaire-et-ressources.md).
+
+Au programme :
+
+- I. L'héritage
+- II. La visibilité
+- III. L'encapsulation
+- IV. La surcharge
+- V. L'abstraction
+- VI. Atelier — reprenez l'exercice 1
 
 ## I. L'héritage
 

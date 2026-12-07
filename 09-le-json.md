@@ -2,12 +2,23 @@
 
 # 09 - Le JSON
 
+## 0. Introduction
+
 Le JSON est ce qui permet à vos objets de survivre à la fin du programme : une
 bibliothèque, un inventaire de jeu, une configuration, écrits dans un fichier que
 n'importe quelle autre application saura lire. Ce chapitre ferme la boucle — et
 l'exercice final mobilise tout le cours.
 
 > 📖 Vocabulaire et acronymes : [glossaire du cours](A-Glossaire-et-ressources.md).
+
+Au programme :
+
+- I. C'est quoi le JSON ?
+- II. Sérialiser et désérialiser une chaîne
+- III. Sérialiser et désérialiser un fichier
+- IV. La correspondance des types
+- V. Sérialiser ses propres objets
+- VI. Ateliers
 
 ## I. C'est quoi le JSON ?
 

@@ -2,12 +2,23 @@
 
 # 05 - Les exceptions
 
+## 0. Introduction
+
 Une division par zéro, un fichier absent, une saisie au lieu d'un nombre : le
 programme ne doit pas mourir là-dessus, et il ne doit pas le cacher non plus.
 Ce chapitre donne le vocabulaire et la mécanique pour traiter l'erreur imprévue
 comme un cas normal du programme.
 
 > 📖 Vocabulaire et acronymes : [glossaire du cours](A-Glossaire-et-ressources.md).
+
+Au programme :
+
+- I. Définition
+- II. Les exceptions sont des classes
+- III. Capturer une exception
+- IV. Où placer le `try` ?
+- V. La hiérarchie des exceptions
+- VI. Ateliers
 
 ## I. Définition
 

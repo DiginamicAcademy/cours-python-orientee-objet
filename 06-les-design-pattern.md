@@ -2,12 +2,22 @@
 
 # 06 - Les design patterns
 
+## 0. Introduction
+
 Un design pattern n'est pas une bibliothèque à installer : c'est une réponse déjà
 nommée à un problème que d'autres ont rencontré avant vous. Ce chapitre en ouvre
 trois — Singleton, State, Factory Method — et l'exercice vous fait construire le
 dernier, pas à pas ou entièrement seul.
 
 > 📖 Vocabulaire et acronymes : [glossaire du cours](A-Glossaire-et-ressources.md).
+
+Au programme :
+
+- I. C'est quoi un design pattern ?
+- II. Singleton
+- III. State
+- IV. Factory Method
+- V. Atelier
 
 ## I. C'est quoi un design pattern ?
 

@@ -2,6 +2,8 @@
 
 # 02 - Programmation orientée objet : les briques de base
 
+## 0. Introduction
+
 Une classe, un constructeur, des méthodes : trois mots suffisent à écrire votre
 premier objet. Ce chapitre pose ces briques une par une, puis on les empile dans
 un atelier de onze étapes. Les notions de la seconde moitié de l'atelier
@@ -10,6 +12,18 @@ faites les étapes 1 à 6 aujourd'hui, reprenez les étapes 7 à 11 après le
 chapitre 03.
 
 > 📖 Vocabulaire et acronymes : [glossaire du cours](A-Glossaire-et-ressources.md).
+
+Au programme :
+
+- I. De quoi parle-t-on ?
+- II. Créer une classe
+- III. Le constructeur
+- IV. Les méthodes
+- V. Les propriétés statiques
+- VI. Les méthodes statiques
+- VII. Les méthodes de classe
+- VIII. Les méthodes magiques
+- IX. Mettre tout ça en pratique
 
 ## I. De quoi parle-t-on ?
 

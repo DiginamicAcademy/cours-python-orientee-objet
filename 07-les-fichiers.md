@@ -2,12 +2,25 @@
 
 # 07 - Les fichiers
 
+## 0. Introduction
+
 Tant que les données vivent dans une variable, elles meurent avec le programme. Ce
 chapitre donne les gestes de base : ouvrir, lire, écrire, refermer — et surtout
 comprendre comment un fichier est réellement stocké, pour ne plus être surpris par
 un retour à la ligne.
 
 > 📖 Vocabulaire et acronymes : [glossaire du cours](A-Glossaire-et-ressources.md).
+
+Au programme :
+
+- I. Ouvrir un fichier
+- II. Fermer un fichier
+- III. Contexte du fichier
+- IV. Les modes d'ouverture
+- V. Les outils de l'objet fichier
+- VI. Encodage
+- VII. Séparation de ligne
+- VIII. Atelier
 
 ## I. Ouvrir un fichier
 

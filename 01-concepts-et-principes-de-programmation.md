@@ -2,12 +2,22 @@
 
 # 01 - Concepts et principes de programmation
 
+## 0. Introduction
+
 Vous savez déjà écrire des programmes à l'impérative : des variables, des fonctions,
 des conditions. Ce cours change de point de vue. Avant d'ouvrir l'éditeur, on
 regarde **ce qui rend un code facile à faire vivre** — et ce que la programmation
 orientée objet apporte pour y parvenir.
 
 > 📖 Vocabulaire et acronymes : [glossaire du cours](A-Glossaire-et-ressources.md).
+
+Au programme :
+
+- I. Deux manières de découper un programme
+- II. Pourquoi utiliser la POO ?
+- III. Les principes SOLID
+- IV. Quatre autres principes essentiels
+- V. Ce que vous allez apprendre dans ce cours
 
 ## I. Deux manières de découper un programme
 

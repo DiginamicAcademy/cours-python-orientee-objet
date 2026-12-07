@@ -2,12 +2,22 @@
 
 # 04 - Les dataclasses
 
+## 0. Introduction
+
 Une classe qui ne fait que porter des données, c'est quatre méthodes recopiées à
 chaque fois : `__init__`, `__repr__`, `__eq__`, et parfois `__hash__`. Les
 dataclasses écrivent ces répétitions à votre place — sans supprimer les règles de
 validation, comme le montrera l'exercice.
 
 > 📖 Vocabulaire et acronymes : [glossaire du cours](A-Glossaire-et-ressources.md).
+
+Au programme :
+
+- I. Ce qu'est une dataclass
+- II. Sans dataclass, avec dataclass
+- III. Les deux annotations qui changent tout
+- IV. Une dataclass protège-t-elle quoi que ce soit ?
+- V. Atelier
 
 ## I. Ce qu'est une dataclass
 
