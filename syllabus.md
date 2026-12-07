@@ -20,7 +20,7 @@ Ce module s'adresse aux apprenants inscrits au titre RNCP37873, TP - Concepteur 
 - Avoir suivi le cours Python impératif, ou disposer de l'équivalent : variables et types, fonctions, listes, dictionnaires, conditions et boucles.
 - Aucune connaissance préalable de la programmation orientée objet n'est supposée : le chapitre 01 part de zéro.
 - Python 3.10 ou plus récent. Le TP s'appuie sur des écritures apparues à cette version (`match` / `case`, `X | None`).
-- Un poste avec Python et un éditeur installés, vus dans le cours impératif.
+- Un poste avec Python et un éditeur installés, comme dans le cours impératif.
 
 ## 4. Objectifs pédagogiques et contribution au bloc
 
@@ -153,5 +153,5 @@ Les chapitres sont numérotés dans l'ordre de progression ; l'annexe porte un `
 ## 11. Mise à jour
 
 - Dernière mise à jour du syllabus : 7 décembre 2026.
-- Version du cours : v0.3.10.
+- Version du cours : v0.3.12.
 - Référentiel RNCP consulté le 7 décembre 2026 : https://www.francecompetences.fr/recherche/rncp/37873/.
