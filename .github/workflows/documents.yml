@@ -905,10 +905,10 @@ jobs:
       - name: Ajouter les crédits en fin de document
         working-directory: build
         run: |
-          if [ ! -s authors-line.txt ] && [ ! -s contributors.txt ]; then
-            echo "Ni signature ni contributeur : pas de section Crédits."
-            exit 0
-          fi
+          # La section Credits est desactivee : le document se ferme sur le
+          # dernier chapitre. Reactivee en restaurant le test ci-dessous.
+          echo "Section Credits desactivee."
+          exit 0
 
           {
             printf '\n## Crédits\n\n'
