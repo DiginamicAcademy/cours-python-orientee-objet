@@ -42,7 +42,7 @@ footer: "![height:20px](assets/Logo-diginamic-color-blk.png)"
 
 ## Du script à la conception
 
-Deux journées · neuf chapitres · un TP de clôture
+Neuf chapitres · un TP de clôture
 
 ---
 
@@ -52,7 +52,7 @@ Deux journées · neuf chapitres · un TP de clôture
 
 ---
 
-## Ce que ces deux journées viennent chercher
+## Ce que ce cours vient chercher
 
 - Vous savez écrire à l'impérative : variables, fonctions, conditions, boucles.
 - Cela suffit tant qu'un programme tient dans un fichier.
@@ -61,48 +61,24 @@ Deux journées · neuf chapitres · un TP de clôture
 
 ---
 
-## Le parcours en deux jours
+## Programme — poser les bases de l'objet
 
-| | Les chapitres | Ce que vous savez faire le soir |
-|---|---|---|
-| **Jour 1** | 01 à 05 · ≈ 300 min | écrire une classe, l'encapsuler, organiser une hiérarchie, lever et capturer une exception |
-| **Jour 2** | 06 à 09 · ≈ 205 min | reconnaître trois design patterns, lire et écrire fichiers, CSV et JSON, persister une classe |
-
-- Le chapitre 01 code peu : il pose le vocabulaire que les huit suivants utilisent.
-- Les exercices sont dans les chapitres, là où la notion est enseignée.
-- Un TP de clôture reprend tout le programme sur un seul contexte, page blanche.
-
----
-
-<!-- _class: section -->
-
-# Jour 1
-
-## Poser les bases de l'objet
-
-≈ 300 min
-
----
-
-## Agenda du jour 1
-
-| Min | Ce qui se joue |
+| Ce qui se joue |
 |---|---|
-| 30 | Chapitre 01 - Concepts et principes de programmation : SOLID, KISS, DRY, YAGNI, Demeter |
-| 45 | Chapitre 02 - Les briques de base : classe, constructeur, propriétés, méthodes, méthodes magiques |
-| 50 | Chapitre 02 - Atelier « La classe Animal, pas à pas », étapes 1 à 6 |
-| 45 | Chapitre 03 - Concepts avancés : héritage, super(), encapsulation, propriétés, classes abstraites |
-| 20 | Chapitre 03 - Atelier : Animal, étapes 7 à 11, rejouées avec l'héritage |
-| 45 | Chapitre 04 - Les dataclasses |
-| 65 | Chapitre 05 - Les exceptions |
+| Chapitre 01 - Concepts et principes de programmation : SOLID, KISS, DRY, YAGNI, Demeter |
+| Chapitre 02 - Les briques de base : classe, constructeur, propriétés, méthodes, méthodes magiques |
+| Chapitre 02 - Atelier « La classe Animal, pas à pas », étapes 1 à 6 |
+| Chapitre 03 - Concepts avancés : héritage, super(), encapsulation, propriétés, classes abstraites |
+| Chapitre 03 - Atelier : Animal, étapes 7 à 11, rejouées avec l'héritage |
+| Chapitre 04 - Les dataclasses |
+| Chapitre 05 - Les exceptions |
 
-Pauses de 10 à 15 min par demi-journée, méridienne 12:30-13:30. Découpage conseillé, pas un horaire imposé : les supports restent ouverts.
 
 ---
 
 # 01 - Concepts et principes de programmation
 
-≈ 30 min · Prérequis : le cours Python impératif
+Prérequis : le cours Python impératif
 
 - Définir la POO et ce qu'elle modélise.
 - Justifier la POO face à une écriture purement impérative.
@@ -177,7 +153,6 @@ Un script que vous avez écrit en cours impératif : une calculatrice, un gesti
 
 # 02 - Programmation orientée objet : les briques de base
 
-≈ 95 min · 35 min de lecture, 50 min d'atelier
 
 - Écrire une classe Python avec un constructeur `__init__` et des méthodes.
 - Distinguer propriété d'instance, propriété statique, attribut de classe.
@@ -515,7 +490,6 @@ Quatre choses à vérifier avant d'ouvrir la correction du support :
 
 # 03 - Programmation orientée objet : concepts avancés
 
-≈ 65 min · 40 min de lecture, 20 min d'atelier
 
 Quatre notions transforment une collection de classes en architecture.
 
@@ -811,7 +785,6 @@ Deux manques assumés de la correction du chapitre 02, à corriger chez vous : 
 
 # 04 - Les dataclasses
 
-≈ 45 min · 15 min de lecture, 25 min d'atelier
 
 - Reconnaître le cas d'usage : une classe portée par ses données.
 - Écrire une dataclass annotée, avec une valeur par défaut et une propriété de classe.
@@ -960,7 +933,6 @@ Dès qu'une valeur doit être **contrôlée**, on revient à l'encapsulation : 
 
 # 05 - Les exceptions
 
-≈ 65 min · 25 min de lecture, 35 min d'atelier
 
 - Reconnaître une exception et savoir qu'elle est un objet d'une classe dédiée.
 - Capturer avec `try` / `except`, avec ou sans message.
@@ -1155,31 +1127,20 @@ def verifier_valeur(valeur):
 
 ---
 
-<!-- _class: section -->
+## Programme — les patterns, les fichiers, le JSON
 
-# Jour 2
-
-## Du patron de conception au fichier persisté
-
-≈ 205 min de chapitres, puis le travail pratique
-
----
-
-## Agenda du jour 2
-
-| Min | Ce qui se joue |
+| Ce qui se joue |
 |---|---|
-| 60 | Chapitre 06 - Les design patterns : Singleton, State, Factory Method |
-| 60 | Chapitre 07 - Les fichiers : les modes d'ouverture, `with`, lire et écrire |
-| 30 | Chapitre 08 - Le CSV : lire et écrire ligne à ligne, le module `csv` |
-| 55 | Chapitre 09 - Le JSON : `dump`, `load`, persister une classe |
-| 120 | Travail pratique de clôture : entreprise et comptes, en autonomie |
+| Chapitre 06 - Les design patterns : Singleton, State, Factory Method |
+| Chapitre 07 - Les fichiers : les modes d'ouverture, `with`, lire et écrire |
+| Chapitre 08 - Le CSV : lire et écrire ligne à ligne, le module `csv` |
+| Chapitre 09 - Le JSON : `dump`, `load`, persister une classe |
+| Travail pratique de clôture : entreprise et comptes, en autonomie |
 
 ---
 
 # 06 - Les design patterns
 
-≈ 60 min · 25 min de lecture, 30 min d'atelier
 
 - Définir un design pattern et dire ce qu'il n'est pas : une bibliothèque, une recette.
 - Reconnaître le Singleton et le pattern State dans du code existant.
@@ -1435,7 +1396,7 @@ for vehicule in [voiture, moto]:
 
 # 07 - Les fichiers
 
-≈ 60 min · 25 min de lecture, 30 min d'atelier · Prérequis : chapitre 05
+Prérequis : chapitre 05
 
 - Ouvrir un fichier avec le bon mode, et savoir ce que chaque lettre change.
 - Garantir la fermeture avec `with`.
@@ -1596,7 +1557,7 @@ Dans un même fichier que vous créez, dans l'ordre - chacune réutilise ce que 
 
 # 08 - Le CSV
 
-≈ 30 min · 20 min de lecture, 8 min d'atelier, plus la réflexion · Prérequis : chapitre 07
+Prérequis : chapitre 07
 
 - Énoncer les règles qui font qu'un fichier est, ou n'est pas, un CSV valide.
 - Lire un CSV avec `csv.reader` et avec `csv.DictReader`, et choisir l'un ou l'autre.
@@ -1705,7 +1666,7 @@ Dans la continuité de l'atelier du chapitre 07 : on passe du fichier de notes 
 
 # 09 - Le JSON
 
-≈ 55 min · 20 min de lecture, 30 min d'atelier · Prérequis : chapitres 07 et 08
+Prérequis : chapitres 07 et 08
 
 - Lire et écrire du JSON depuis une chaîne (`dumps` / `loads`) et depuis un fichier (`dump` / `load`).
 - Nommer les correspondances de types entre Python et JSON, et leurs limites.
@@ -1874,7 +1835,7 @@ class Livre:
 
 ## Exercice 2 - Bonus : Texte RPG (hors temps)
 
-Il va au-delà des 55 minutes et se poursuit pendant le TP ou à la maison. Il mobilise tout le cours : héritage, abstraction, encapsulation, factory, exceptions, fichiers, JSON.
+Il va au-delà du chapitre et se poursuit pendant le TP ou à la maison. Il mobilise tout le cours : héritage, abstraction, encapsulation, factory, exceptions, fichiers, JSON.
 
 Avant de commencer, une première représentation en **pseudo-UML** (Unified Modeling Language) pour structurer votre pensée, et donc votre code.
 
@@ -1921,7 +1882,7 @@ Un fichier qui ne démarre pas ne peut pas être corrigé : lancez chaque scrip
 
 ---
 
-## Les deux jours en dix lignes
+## Le cours en dix lignes
 
 - Une classe décrit, un objet existe : `__init__` remplit `self`, les méthodes portent le comportement.
 - Trois sortes de méthodes : `self` pour l'objet, `cls` pour la classe, `@staticmethod` pour l'utilitaire.
