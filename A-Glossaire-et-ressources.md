@@ -213,14 +213,6 @@ L'inventaire exhaustif est dans la documentation officielle (lien plus bas).
   <https://refactoring.guru/fr/design-patterns/catalog> — les design pattern
   expliqués en français, avec des exemples dans plusieurs langages.
 
-## Dans ce cours
-
-- Les exercices de chaque chapitre sont **intégrés aux chapitres 01 à 09**,
-  avec leur correction formative à déplier en fin de chapitre.
-- Le **TP de fin de cours** est un rendu à part entière : il attend dans le
-  dossier `tp/` du dépôt et mobilise tout le programme — héritage,
-  encapsulation, design pattern, exceptions et JSON.
-
 ---
 
 [← Chapitre précédent](09-le-json.md) · [Sommaire](Readme.md)

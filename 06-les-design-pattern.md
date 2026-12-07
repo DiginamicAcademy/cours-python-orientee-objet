@@ -13,11 +13,13 @@ dernier, pas à pas ou entièrement seul.
 
 Au programme :
 
-- I. C'est quoi un design pattern ?
-- II. Singleton
-- III. State
-- IV. Factory Method
-- V. Atelier
+- [I. C'est quoi un design pattern ?](#06-i-cest-quoi-un-design-pattern)
+- [II. Singleton](#06-ii-singleton)
+- [III. State](#06-iii-state)
+- [IV. Factory Method](#06-iv-factory-method)
+- [V. Atelier](#06-v-atelier)
+
+<a id="06-i-cest-quoi-un-design-pattern"></a>
 
 ## I. C'est quoi un design pattern ?
 
@@ -46,6 +48,8 @@ Un pattern n'est pas un morceau de code à copier : il décrit une **structure*
 qu'elles rendent le même service. Le catalogue en ligne
 [refactoring.guru](https://refactoring.guru/fr/design-patterns) est une référence
 pratique pour les explorer ; il n'exige pas de compte et se lit pattern par pattern.
+
+<a id="06-ii-singleton"></a>
 
 ## II. Singleton
 
@@ -76,6 +80,8 @@ Conséquence directe : deux « créations » successives renvoient **le même
 `a is b` y vaut `True`, et une modification faite par l'un est visible par l'autre —
 c'est le service attendu d'une ressource partagée, et c'est aussi ce qui rend le
 pattern délicat dès qu'un test veut repartir de zéro.
+
+<a id="06-iii-state"></a>
 
 ## III. State
 
@@ -140,6 +146,8 @@ comportements distincts. Si l'on voulait tout écrire dans le contexte, il faudr
 tester l'état à chaque ligne de chaque méthode — c'est précisément ce que l'on veut
 éviter avec le pattern State.
 
+<a id="06-iv-factory-method"></a>
+
 ## IV. Factory Method
 
 Le pattern **Factory Method** (méthode fabrique) est un design pattern **créationnel**
@@ -163,7 +171,11 @@ règle de création change (un paramètre obligatoire, une valeur par défaut, u
 validation), elle change à un seul endroit, et tous les appelants en bénéficient sans
 une ligne de modification.
 
+<a id="06-v-atelier"></a>
+
 ## V. Atelier
+
+## Exercices
 
 ### Exercice 1 — VehiculeFactory
 

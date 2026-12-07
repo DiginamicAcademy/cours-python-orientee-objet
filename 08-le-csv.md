@@ -13,13 +13,15 @@ ont des règles, et qu'on ne les devine pas.
 
 Au programme :
 
-- I. C'est quoi le CSV ?
-- II. Les règles d'or
-- III. Le module `csv`
-- IV. Le fichier d'exemple
-- V. Lire un CSV
-- VI. Écrire un CSV
-- VII. Atelier
+- [I. C'est quoi le CSV ?](#08-i-cest-quoi-le-csv)
+- [II. Les règles d'or](#08-ii-les-règles-dor)
+- [III. Le module `csv`](#08-iii-le-module-csv)
+- [IV. Le fichier d'exemple](#08-iv-le-fichier-dexemple)
+- [V. Lire un CSV](#08-v-lire-un-csv)
+- [VI. Écrire un CSV](#08-vi-écrire-un-csv)
+- [VII. Atelier](#08-vii-atelier)
+
+<a id="08-i-cest-quoi-le-csv"></a>
 
 ## I. C'est quoi le CSV ?
 
@@ -34,6 +36,8 @@ par un séparateur de ligne. Les enregistrements ont en général tous le même 
 champs ; la première ligne d'un fichier CSV est souvent utilisée pour donner le nom des
 champs, et est généralement appelée l'**en-tête** ou l'**entête**.
 
+<a id="08-ii-les-règles-dor"></a>
+
 ## II. Les règles d'or
 
 - Chaque enregistrement est situé sur une ligne séparée des autres par une fin de
@@ -47,6 +51,8 @@ champs, et est généralement appelée l'**en-tête** ou l'**entête**.
 Ces règles expliquent pourquoi on ne découpe pas un CSV à la main avec `split(",")` :
 une adresse contenant une virgule, ou un texte contenant un guillemet, produit un
 fichier qui se lit mal chez le voisin.
+
+<a id="08-iii-le-module-csv"></a>
 
 ## III. Le module `csv`
 
@@ -69,6 +75,8 @@ Les paramètres essentiels :
 - **`delimiter`** : délimiteur d'une cellule à l'autre ;
 - **`quotechar`** : délimiteur d'un champ contenant un délimiteur.
 
+<a id="08-iv-le-fichier-dexemple"></a>
+
 ## IV. Le fichier d'exemple
 
 Tout au long du chapitre, ce fichier sert d'exemple :
@@ -79,6 +87,8 @@ John Doe,Sales
 Jane Smith,Marketing
 Mark Johnson,Engineering
 ```
+
+<a id="08-v-lire-un-csv"></a>
 
 ## V. Lire un CSV
 
@@ -147,6 +157,8 @@ ligne en l'affectant à une variable : `en_tete = next(fichier)`.
 > `csv.DictReader` conserve la première ligne en mémoire pour la réutiliser comme
 > en-tête.
 
+<a id="08-vi-écrire-un-csv"></a>
+
 ## VI. Écrire un CSV
 
 ### A. `csv.writer`
@@ -210,6 +222,8 @@ du [chapitre 09](09-le-json.md).
 Un dernier point, qui tient en une règle de bon sens côté écriture : **ne changez pas
 le format du fichier en cours d'écriture**. Une ligne avec trois colonnes suivie d'une
 ligne avec quatre colonnes n'est pas un CSV que quelqu'un pourra relire.
+
+<a id="08-vii-atelier"></a>
 
 ## VII. Atelier
 

@@ -13,12 +13,14 @@ chacune son piège.
 
 Au programme :
 
-- I. L'héritage
-- II. La visibilité
-- III. L'encapsulation
-- IV. La surcharge
-- V. L'abstraction
-- VI. Atelier — reprenez l'exercice 1
+- [I. L'héritage](#03-i-lhéritage)
+- [II. La visibilité](#03-ii-la-visibilité)
+- [III. L'encapsulation](#03-iii-lencapsulation)
+- [IV. La surcharge](#03-iv-la-surcharge)
+- [V. L'abstraction](#03-v-labstraction)
+- [VI. Atelier — reprenez l'exercice 1](#03-vi-atelier--reprenez-lexercice-1)
+
+<a id="03-i-lhéritage"></a>
 
 ## I. L'héritage
 
@@ -57,6 +59,8 @@ Sans cet appel, `self.nom` et `self.prenom` ne seraient jamais créés : la cla
 hérite bien des **méthodes** de sa mère, mais pas de l'initialisation de ses
 propriétés.
 
+<a id="03-ii-la-visibilité"></a>
+
 ## II. La visibilité
 
 Il existe trois types de visibilité en programmation orientée objet.
@@ -88,6 +92,8 @@ class Visibility:
     _age: int        # propriété en protected (convention => accessibilité public)
     __solde: float   # propriété en private   (effectif)
 ```
+
+<a id="03-iii-lencapsulation"></a>
 
 ## III. L'encapsulation
 
@@ -169,6 +175,8 @@ class User:
 geste qui compte : passer par le property fait courir la règle de validation à la
 création, et pas seulement aux modifications ultérieures.
 
+<a id="03-iv-la-surcharge"></a>
+
 ## IV. La surcharge
 
 Surcharger une méthode définie dans une **classe mère**, c'est l'action de la
@@ -216,6 +224,8 @@ Grâce à l'héritage, nous pouvons **hériter** de toutes les fonctionnalités 
 voulons dans la classe fille, mais si certaines méthodes ne nous conviennent plus pour
 le contexte de la classe fille, nous pouvons toujours **surcharger les méthodes de la
 classe mère** tout en gardant l'avantage de l'héritage.
+
+<a id="03-v-labstraction"></a>
 
 ## V. L'abstraction
 
@@ -279,6 +289,8 @@ nouvelles méthodes abstraites.
 > Le meilleur mot pour le représenter est un **contrat** : tous les attributs et toutes
 > les méthodes d'une interface sont abstraits. Une classe qui l'implémente doit fournir
 > le comportement, sans hériter d'aucune implémentation.
+
+<a id="03-vi-atelier--reprenez-lexercice-1"></a>
 
 ## VI. Atelier — reprenez l'exercice 1
 

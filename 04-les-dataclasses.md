@@ -13,11 +13,13 @@ validation, comme le montrera l'exercice.
 
 Au programme :
 
-- I. Ce qu'est une dataclass
-- II. Sans dataclass, avec dataclass
-- III. Les deux annotations qui changent tout
-- IV. Une dataclass protège-t-elle quoi que ce soit ?
-- V. Atelier
+- [I. Ce qu'est une dataclass](#04-i-ce-quest-une-dataclass)
+- [II. Sans dataclass, avec dataclass](#04-ii-sans-dataclass-avec-dataclass)
+- [III. Les deux annotations qui changent tout](#04-iii-les-deux-annotations-qui-changent-tout)
+- [IV. Une dataclass protège-t-elle quoi que ce soit ?](#04-iv-une-dataclass-protège-t-elle-quoi-que-ce-soit)
+- [V. Atelier](#04-v-atelier)
+
+<a id="04-i-ce-quest-une-dataclass"></a>
 
 ## I. Ce qu'est une dataclass
 
@@ -32,6 +34,8 @@ données, et elles génèrent automatiquement des méthodes spéciales, telles q
 Le contrat est donc simple : **vous déclarez les champs et leurs types, Python écrit
 le reste**. Pas de `def __init__` recopié, pas de `self.x = x` en série, pas de
 `__repr__` bricolé pour le débogage.
+
+<a id="04-ii-sans-dataclass-avec-dataclass"></a>
 
 ## II. Sans dataclass, avec dataclass
 
@@ -84,6 +88,8 @@ généré, qui affiche le nom de la classe et le contenu de ses champs.
 > dataclass ou pas : `@dataclass` fournit un `__repr__` par défaut, il n'interdit
 > aucune surcharge.
 
+<a id="04-iii-les-deux-annotations-qui-changent-tout"></a>
+
 ## III. Les deux annotations qui changent tout
 
 ### A. `ClassVar` — ce qui n'est pas un champ
@@ -108,6 +114,8 @@ C'est le point de chute naturel pour :
 Elle ne prend **que** `self` : les arguments ont déjà été consommés par le
 constructeur généré.
 
+<a id="04-iv-une-dataclass-protège-t-elle-quoi-que-ce-soit"></a>
+
 ## IV. Une dataclass protège-t-elle quoi que ce soit ?
 
 Non. Une dataclass génère un constructeur **public** qui acceptera n'importe quelle
@@ -119,7 +127,11 @@ Dès qu'une valeur doit être **contrôlée** (un mail qui contient un `@`, un �
 positif), on revient à l'encapsulation : le champ reste privé et la règle vit dans un
 setter. C'est exactement le programme de l'exercice qui suit.
 
+<a id="04-v-atelier"></a>
+
 ## V. Atelier
+
+## Exercices
 
 ### Exercice 1 — Gestion de contacts en dataclasses
 

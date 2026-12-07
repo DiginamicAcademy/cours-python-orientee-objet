@@ -13,12 +13,14 @@ comme un cas normal du programme.
 
 Au programme :
 
-- I. Définition
-- II. Les exceptions sont des classes
-- III. Capturer une exception
-- IV. Où placer le `try` ?
-- V. La hiérarchie des exceptions
-- VI. Ateliers
+- [I. Définition](#05-i-définition)
+- [II. Les exceptions sont des classes](#05-ii-les-exceptions-sont-des-classes)
+- [III. Capturer une exception](#05-iii-capturer-une-exception)
+- [IV. Où placer le `try` ?](#05-iv-où-placer-le-try)
+- [V. La hiérarchie des exceptions](#05-v-la-hiérarchie-des-exceptions)
+- [VI. Ateliers](#05-vi-ateliers)
+
+<a id="05-i-définition"></a>
 
 ## I. Définition
 
@@ -35,6 +37,8 @@ La gestion des exceptions est une partie essentielle de la programmation. Elle p
 de **gérer les erreurs** de manière propre et de **s'assurer que le programme continue
 de fonctionner** malgré les problèmes rencontrés.
 
+<a id="05-ii-les-exceptions-sont-des-classes"></a>
+
 ## II. Les exceptions sont des classes
 
 En Python, les exceptions sont représentées par des **classes**, qui héritent toutes
@@ -48,6 +52,8 @@ classe de base de **toutes** les exceptions, y compris celles qui signalent qu'i
 Il est aussi recommandé d'utiliser l'exception **la plus spécifique** possible.
 Capturer `Exception` revient à attraper tout et n'importe quoi : on masque les erreurs
 que l'on n'avait pas prévues, et on rend le débogage plus difficile.
+
+<a id="05-iii-capturer-une-exception"></a>
 
 ## III. Capturer une exception
 
@@ -121,6 +127,8 @@ finally:
 > un problème qui peut en engendrer d'autres par la suite, et le débogage est plus
 > difficile.
 
+<a id="05-iv-où-placer-le-try"></a>
+
 ## IV. Où placer le `try` ?
 
 Le mot-clé `try` permet d'**encercler** la portion de code qui peut soulever une
@@ -130,6 +138,8 @@ pas capturer l'erreur d'une ligne voisine qui n'avait rien à voir.
 
 Si aucun `except` ne correspond au type de l'exception levée, le bloc `except` est
 ignoré et l'exception se propage à l'appelant.
+
+<a id="05-v-la-hiérarchie-des-exceptions"></a>
 
 ## V. La hiérarchie des exceptions
 
@@ -193,7 +203,11 @@ Les exceptions qui nous concernent au quotidien héritent de `Exception`. Les co
 | `UnicodeTranslateError` | Échec de la traduction unicode. |
 | `LookupError` | Clé ou index de recherche invalide (classe de base de `KeyError` et `IndexError`). |
 
+<a id="05-vi-ateliers"></a>
+
 ## VI. Ateliers
+
+## Exercices
 
 ### Exercice 1 — Une calculatrice qui ne plante pas
 

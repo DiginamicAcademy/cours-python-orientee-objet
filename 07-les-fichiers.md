@@ -13,14 +13,16 @@ un retour à la ligne.
 
 Au programme :
 
-- I. Ouvrir un fichier
-- II. Fermer un fichier
-- III. Contexte du fichier
-- IV. Les modes d'ouverture
-- V. Les outils de l'objet fichier
-- VI. Encodage
-- VII. Séparation de ligne
-- VIII. Atelier
+- [I. Ouvrir un fichier](#07-i-ouvrir-un-fichier)
+- [II. Fermer un fichier](#07-ii-fermer-un-fichier)
+- [III. Contexte du fichier](#07-iii-contexte-du-fichier)
+- [IV. Les modes d'ouverture](#07-iv-les-modes-douverture)
+- [V. Les outils de l'objet fichier](#07-v-les-outils-de-lobjet-fichier)
+- [VI. Encodage](#07-vi-encodage)
+- [VII. Séparation de ligne](#07-vii-séparation-de-ligne)
+- [VIII. Atelier](#07-viii-atelier)
+
+<a id="07-i-ouvrir-un-fichier"></a>
 
 ## I. Ouvrir un fichier
 
@@ -57,6 +59,8 @@ utiliser ses méthodes et attributs. Il doit être évocateur. Exemples :
 - **closefd** : si `False`, le descripteur (un identifiant numérique du fichier côté système) doit être fermé manuellement (déconseillé) ;
 - **opener** : fonction personnalisée qui ouvre le fichier, doit retourner un descripteur de fichier ouvert.
 
+<a id="07-ii-fermer-un-fichier"></a>
+
 ## II. Fermer un fichier
 
 Ne jamais oublier de **fermer les fichiers** après les avoir utilisés est une
@@ -91,6 +95,8 @@ with open("chemin", "r") as fichier:
 C'est l'association de `try/finally` en plus court : le `with` joue le rôle du
 `finally` (chapitre 05), et le bloc est délimité par l'indentation.
 
+<a id="07-iii-contexte-du-fichier"></a>
+
 ## III. Contexte du fichier
 
 Vous pouvez ouvrir un fichier avec un **chemin complet** (absolu), ou avec un **chemin
@@ -109,6 +115,8 @@ import os
 
 os.path.dirname(os.path.abspath(__file__))
 ```
+
+<a id="07-iv-les-modes-douverture"></a>
 
 ## IV. Les modes d'ouverture
 
@@ -171,6 +179,8 @@ Le mode `w+` permet ici de lire **et** écrire dans le fichier, et comme le cont
 - **`xb`** : mode exclusif, qui permet de créer un fichier et d'y écrire, **mais ne
   l'écrase pas**.
 - **`wt`** : mode texte (le `t` est le comportement par défaut).
+
+<a id="07-v-les-outils-de-lobjet-fichier"></a>
 
 ## V. Les outils de l'objet fichier
 
@@ -267,6 +277,8 @@ file.close()
 
 Sans le `\n` dans les chaînes, le fichier contiendrait `123` sur une seule ligne.
 
+<a id="07-vi-encodage"></a>
+
 ## VI. Encodage
 
 L'**encodage** est une méthode de représentation de caractères via un code numérique.
@@ -283,6 +295,8 @@ garantir un encodage commun. Dans le cas contraire, l'erreur typique est un
 ```
 UnicodeDecodeError: 'charmap' codec can't decode byte 0x81 in position 12: character maps to <undefined>
 ```
+
+<a id="07-vii-séparation-de-ligne"></a>
 
 ## VII. Séparation de ligne
 
@@ -309,6 +323,8 @@ Sortie obtenue :
 - sur Linux : `Bonjour:\nBienvenue au CFA\n...`
 
 Le mode d'écriture utilise `\n` par défaut.
+
+<a id="07-viii-atelier"></a>
 
 ## VIII. Atelier
 

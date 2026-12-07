@@ -13,12 +13,14 @@ l'exercice final mobilise tout le cours.
 
 Au programme :
 
-- I. C'est quoi le JSON ?
-- II. Sérialiser et désérialiser une chaîne
-- III. Sérialiser et désérialiser un fichier
-- IV. La correspondance des types
-- V. Sérialiser ses propres objets
-- VI. Ateliers
+- [I. C'est quoi le JSON ?](#09-i-cest-quoi-le-json)
+- [II. Sérialiser et désérialiser une chaîne](#09-ii-sérialiser-et-désérialiser-une-chaîne)
+- [III. Sérialiser et désérialiser un fichier](#09-iii-sérialiser-et-désérialiser-un-fichier)
+- [IV. La correspondance des types](#09-iv-la-correspondance-des-types)
+- [V. Sérialiser ses propres objets](#09-v-sérialiser-ses-propres-objets)
+- [VI. Ateliers](#09-vi-ateliers)
+
+<a id="09-i-cest-quoi-le-json"></a>
 
 ## I. C'est quoi le JSON ?
 
@@ -39,6 +41,8 @@ Voici à quoi ressemblent des données JSON :
 Comparé au **CSV** (Comma Separated Values) du chapitre précédent, le JSON accepte **l'imbrication** : un objet peut
 contenir une liste d'objets, qui contient elle-même un objet. C'est ce qui le rend
 capable de représenter un modèle objet, et pas seulement un tableau.
+
+<a id="09-ii-sérialiser-et-désérialiser-une-chaîne"></a>
 
 ## II. Sérialiser et désérialiser une chaîne
 
@@ -69,6 +73,8 @@ méthodes manipulent des **chaînes de caractères** en mémoire, pas des fichie
 Le type du résultat compte : `json.dumps` renvoie une `str` (à écrire vous-même dans un
 fichier si besoin), et `json.loads` consomme une `str` — jamais un objet fichier ouvert.
 
+<a id="09-iii-sérialiser-et-désérialiser-un-fichier"></a>
+
 ## III. Sérialiser et désérialiser un fichier
 
 Sans le `s`, les deux méthodes travaillent directement avec un **objet fichier**
@@ -94,6 +100,8 @@ illisible en relecture.
 Si le fichier n'existe pas encore, `json.load` lèvera une `FileNotFoundError` : un
 programme qui démarre doit gérer le **premier lancement**, où le fichier de données
 n'existe pas encore (l'exercice vous le fait écrire).
+
+<a id="09-iv-la-correspondance-des-types"></a>
 
 ## IV. La correspondance des types
 
@@ -142,6 +150,8 @@ Trois issues possibles, de la plus simple à la plus propre :
 Un objet sérialisé via `str(ma_date)` revient **en chaîne de caractères** : c'est à
 vous de le reconvertir au retour. Le JSON ne se souvient pas du type d'origine.
 
+<a id="09-v-sérialiser-ses-propres-objets"></a>
+
 ## V. Sérialiser ses propres objets
 
 Une classe ne se sérialise pas toute seule : `json` ne connaît que les huit types de la
@@ -179,7 +189,11 @@ bibliothèque devient une **liste de dictionnaires**, qui devient un fichier JSO
 > plus : prévoyez le coup (`donnees.get("disponible", True)` plutôt que
 > `donnees["disponible"]`).
 
+<a id="09-vi-ateliers"></a>
+
 ## VI. Ateliers
+
+## Exercices
 
 ### Exercice 1 — Une bibliothèque persistée en JSON
 

@@ -1164,7 +1164,7 @@ jobs:
              sous-partie (A., B.). Sans ce filet, les deux niveaux se
              ressemblent a l'impression et le lecteur perd le plan. */
           h2 {
-            border-bottom: 2px solid #3a4bb5;
+            border-bottom: 2px solid #d1d9e0;
             padding-bottom: 0.15em;
           }
           h3 {

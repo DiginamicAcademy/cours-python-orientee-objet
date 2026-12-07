@@ -15,15 +15,17 @@ chapitre 03.
 
 Au programme :
 
-- I. De quoi parle-t-on ?
-- II. Créer une classe
-- III. Le constructeur
-- IV. Les méthodes
-- V. Les propriétés statiques
-- VI. Les méthodes statiques
-- VII. Les méthodes de classe
-- VIII. Les méthodes magiques
-- IX. Mettre tout ça en pratique
+- [I. De quoi parle-t-on ?](#02-i-de-quoi-parle-t-on)
+- [II. Créer une classe](#02-ii-créer-une-classe)
+- [III. Le constructeur](#02-iii-le-constructeur)
+- [IV. Les méthodes](#02-iv-les-méthodes)
+- [V. Les propriétés statiques](#02-v-les-propriétés-statiques)
+- [VI. Les méthodes statiques](#02-vi-les-méthodes-statiques)
+- [VII. Les méthodes de classe](#02-vii-les-méthodes-de-classe)
+- [VIII. Les méthodes magiques](#02-viii-les-méthodes-magiques)
+- [IX. Mettre tout ça en pratique](#02-ix-mettre-tout-ça-en-pratique)
+
+<a id="02-i-de-quoi-parle-t-on"></a>
 
 ## I. De quoi parle-t-on ?
 
@@ -36,6 +38,8 @@ Pour cela, nous créons des **classes**, qui serviront de **modèle** pour nos o
 qui, une fois **instanciés**, vont partager des propriétés et méthodes en commun.
 
 Un objet est donc une **instance** d'une classe : la classe décrit, l'objet existe.
+
+<a id="02-ii-créer-une-classe"></a>
 
 ## II. Créer une classe
 
@@ -52,6 +56,8 @@ print(User.prenom)  # L'opérateur . est l'opérateur d'appartenance
 
 Le code ci-dessus affiche `Serges`. Remarquez qu'aucun objet n'a encore été créé :
 `nom` et `prenom` appartiennent ici à la **classe** elle-même.
+
+<a id="02-iii-le-constructeur"></a>
 
 ## III. Le constructeur
 
@@ -83,6 +89,8 @@ Le constructeur permet de mettre en paramètre la **valeur des propriétés** qu
 l'objet, permettant ainsi de construire **une multitude d'objets** avec des propriétés
 différentes, mais suivant un même patron, car tous sont des instances de la même classe.
 
+<a id="02-iv-les-méthodes"></a>
+
 ## IV. Les méthodes
 
 Les **méthodes** sont des fonctions définies dans la classe, et qui seront partagées
@@ -108,6 +116,8 @@ user2.get_full_name()  # Utilisateur HOTTON Robin
 Une méthode qui ne retourne rien (comme ici) s'appelle directement, sans `print()`
 autour : écrire `print(user1.get_full_name())` afficherait le message puis `None`
 sur une seconde ligne, `print` affichant la valeur retournée par la méthode.
+
+<a id="02-v-les-propriétés-statiques"></a>
 
 ## V. Les propriétés statiques
 
@@ -139,6 +149,8 @@ print(User.nombre_instance)  # 2
 Le point à retenir tient en une ligne : on incrémente `User.nombre_instance`, et non
 `self.nombre_instance`. Écrire `self.nombre_instance += 1` créerait une propriété
 d'instance propre à chaque objet, et le compteur ne dépasserait jamais 1.
+
+<a id="02-vi-les-méthodes-statiques"></a>
 
 ## VI. Les méthodes statiques
 
@@ -175,6 +187,8 @@ User.get_instance_count()
 Une méthode statique ne reçoit **ni `self`, ni `cls`** : elle n'a accès qu'à ce qu'on
 lui passe, ou aux propriétés de la classe citées explicitement. On l'appelle depuis la
 classe, comme une fonction rangée dans le namespace de la classe.
+
+<a id="02-vii-les-méthodes-de-classe"></a>
 
 ## VII. Les méthodes de classe
 
@@ -217,6 +231,8 @@ print(zizou2.__dict__)  # {'nom': 'Zidane', 'prenom': 'Zinédine'}
 `cls` est la classe sur laquelle on appelle la méthode — jamais un objet. C'est ce qui
 permet à une factory de créer une instance sans que l'appelant ait à connaître le nom
 exact de la classe, et de le réutiliser tel quel depuis une classe fille.
+
+<a id="02-viii-les-méthodes-magiques"></a>
 
 ## VIII. Les méthodes magiques
 
@@ -271,11 +287,15 @@ Sans `__eq__`, Python compare l'**identité** des objets : deux instances const
 avec les mêmes valeurs seraient jugées différentes. `__eq__` remplace cette comparaison
 par la règle que vous choisissez — ici, le nombre d'abonnés, et non le nom de chaîne.
 
+<a id="02-ix-mettre-tout-ça-en-pratique"></a>
+
 ## IX. Mettre tout ça en pratique
 
 Nous avons vu huit briques : classe, constructeur, méthodes, propriété statique,
 méthode statique, méthode de classe, `__str__`, `__eq__`. L'exercice qui suit les
 assemble toutes, plus quatre notions du chapitre suivant.
+
+## Exercices
 
 ### Exercice 1 — La classe Animal, pas à pas
 

@@ -13,11 +13,13 @@ orientée objet apporte pour y parvenir.
 
 Au programme :
 
-- I. Deux manières de découper un programme
-- II. Pourquoi utiliser la POO ?
-- III. Les principes SOLID
-- IV. Quatre autres principes essentiels
-- V. Ce que vous allez apprendre dans ce cours
+- [I. Deux manières de découper un programme](#01-i-deux-manières-de-découper-un-programme)
+- [II. Pourquoi utiliser la POO ?](#01-ii-pourquoi-utiliser-la-poo)
+- [III. Les principes SOLID](#01-iii-les-principes-solid)
+- [IV. Quatre autres principes essentiels](#01-iv-quatre-autres-principes-essentiels)
+- [V. Ce que vous allez apprendre dans ce cours](#01-v-ce-que-vous-allez-apprendre-dans-ce-cours)
+
+<a id="01-i-deux-manières-de-découper-un-programme"></a>
 
 ## I. Deux manières de découper un programme
 
@@ -35,6 +37,8 @@ Les deux paradigmes cohabitent très bien : une fonction Python reste une fonct
 et un programme orienté objet passe par des fonctions pour exister. Ce qui change,
 c'est **l'organisation logique** du code : au lieu de demander « dans quel ordre ? »,
 on demande « qui est responsable de quoi ? ».
+
+<a id="01-ii-pourquoi-utiliser-la-poo"></a>
 
 ## II. Pourquoi utiliser la POO ?
 
@@ -62,6 +66,8 @@ comprendre, étendre et corriger ce code sans tout casser ?*
 >
 > Vous venez de faire le premier pas de la conception objet : passer des verbes
 > aux noms.
+
+<a id="01-iii-les-principes-solid"></a>
 
 ## III. Les principes SOLID
 
@@ -91,6 +97,8 @@ Ces cinq principes ne s'appliquent pas d'un coup, et ils ne s'appliquent pas au
 détriment de la lisibilité. Ils servent de boussole quand un code commence à
 résister aux modifications.
 
+<a id="01-iv-quatre-autres-principes-essentiels"></a>
+
 ## IV. Quatre autres principes essentiels
 
 ### A. KISS — Keep It Simple, Stupid
@@ -119,6 +127,8 @@ robustesse du système.
 Ces quatre principes se repèrent à l'œil dans un code : une ligne recopiée trois
 fois (DRY), un paramètre jamais lu (YAGNI), une méthode qui traverse quatre objets
 pour récupérer une valeur (Demeter), une fonction de 200 lignes (KISS).
+
+<a id="01-v-ce-que-vous-allez-apprendre-dans-ce-cours"></a>
 
 ## V. Ce que vous allez apprendre dans ce cours
 
