@@ -18,8 +18,6 @@ chapitre 03.
 - **Choisir** entre méthode d'instance, méthode statique (`@staticmethod`) et méthode de classe (`@classmethod`).
 - **Personnaliser** l'affichage et la comparaison d'un objet avec les méthodes magiques `__str__` et `__eq__`.
 
----
-
 ## I. De quoi parle-t-on ?
 
 La **POO** (programmation orientée objet) est un **paradigme** de programmation
@@ -31,8 +29,6 @@ Pour cela, nous créons des **classes**, qui serviront de **modèle** pour nos o
 qui, une fois **instanciés**, vont partager des propriétés et méthodes en commun.
 
 Un objet est donc une **instance** d'une classe : la classe décrit, l'objet existe.
-
----
 
 ## II. Créer une classe
 
@@ -49,8 +45,6 @@ print(User.prenom)  # L'opérateur . est l'opérateur d'appartenance
 
 Le code ci-dessus affiche `Serges`. Remarquez qu'aucun objet n'a encore été créé :
 `nom` et `prenom` appartiennent ici à la **classe** elle-même.
-
----
 
 ## III. Le constructeur
 
@@ -82,8 +76,6 @@ Le constructeur permet de mettre en paramètre la **valeur des propriétés** qu
 l'objet, permettant ainsi de construire **une multitude d'objets** avec des propriétés
 différentes, mais suivant un même patron, car tous sont des instances de la même classe.
 
----
-
 ## IV. Les méthodes
 
 Les **méthodes** sont des fonctions définies dans la classe, et qui seront partagées
@@ -109,8 +101,6 @@ user2.get_full_name()  # Utilisateur HOTTON Robin
 Une méthode qui ne retourne rien (comme ici) s'appelle directement, sans `print()`
 autour : écrire `print(user1.get_full_name())` afficherait le message puis `None`
 sur une seconde ligne, `print` affichant la valeur retournée par la méthode.
-
----
 
 ## V. Les propriétés statiques
 
@@ -142,8 +132,6 @@ print(User.nombre_instance)  # 2
 Le point à retenir tient en une ligne : on incrémente `User.nombre_instance`, et non
 `self.nombre_instance`. Écrire `self.nombre_instance += 1` créerait une propriété
 d'instance propre à chaque objet, et le compteur ne dépasserait jamais 1.
-
----
 
 ## VI. Les méthodes statiques
 
@@ -180,8 +168,6 @@ User.get_instance_count()
 Une méthode statique ne reçoit **ni `self`, ni `cls`** : elle n'a accès qu'à ce qu'on
 lui passe, ou aux propriétés de la classe citées explicitement. On l'appelle depuis la
 classe, comme une fonction rangée dans le namespace de la classe.
-
----
 
 ## VII. Les méthodes de classe
 
@@ -224,8 +210,6 @@ print(zizou2.__dict__)  # {'nom': 'Zidane', 'prenom': 'Zinédine'}
 `cls` est la classe sur laquelle on appelle la méthode — jamais un objet. C'est ce qui
 permet à une factory de créer une instance sans que l'appelant ait à connaître le nom
 exact de la classe, et de le réutiliser tel quel depuis une classe fille.
-
----
 
 ## VIII. Les méthodes magiques
 
@@ -280,15 +264,13 @@ Sans `__eq__`, Python compare l'**identité** des objets : deux instances const
 avec les mêmes valeurs seraient jugées différentes. `__eq__` remplace cette comparaison
 par la règle que vous choisissez — ici, le nombre d'abonnés, et non le nom de chaîne.
 
----
-
 ## IX. Mettre tout ça en pratique
 
 Nous avons vu huit briques : classe, constructeur, méthodes, propriété statique,
 méthode statique, méthode de classe, `__str__`, `__eq__`. L'exercice qui suit les
 assemble toutes, plus quatre notions du chapitre suivant.
 
-### Exercice 1 — La classe Animal, pas à pas (50 min)
+### Exercice 1 — La classe Animal, pas à pas
 
 **Objectif.** Créer une classe `Animal` en Python et explorer divers concepts de la
 programmation orientée objet.
@@ -498,8 +480,6 @@ assumés, à corriger de votre côté :
 - Une factory (`@classmethod`) est le point d'entrée naturel des règles de création.
 
 </details>
-
----
 
 ## Points clés
 

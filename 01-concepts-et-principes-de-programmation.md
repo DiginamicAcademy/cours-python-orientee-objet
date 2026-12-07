@@ -18,8 +18,6 @@ orientée objet apporte pour y parvenir.
 
 > 📖 Vocabulaire et acronymes : [glossaire du cours](A-Glossaire-et-ressources.md).
 
----
-
 ## I. Deux manières de découper un programme
 
 Rappel du cours impératif : un programme impératif est une **suite d'instructions**
@@ -37,8 +35,6 @@ et un programme orienté objet passe par des fonctions pour exister. Ce qui chan
 c'est **l'organisation logique** du code : au lieu de demander « dans quel ordre ? »,
 on demande « qui est responsable de quoi ? ».
 
----
-
 ## II. Pourquoi utiliser la POO ?
 
 - Facilite la **réutilisation** de code à travers des classes et de l'héritage ;
@@ -53,7 +49,7 @@ Un programme qui « marche » n'est pas un programme réussi. La question qu'u
 développeur se pose après chaque modification est : *est-ce que je peux encore
 comprendre, étendre et corriger ce code sans tout casser ?*
 
-> 🧪 **Atelier rapide (6 min)**
+> 🧪 **Atelier rapide**
 >
 > Pensez à un script que vous avez écrit en cours impératif (une calculatrice, un
 > gestionnaire de notes, un jeu de devinettes). Sans ouvrir l'éditeur, répondez en
@@ -65,8 +61,6 @@ comprendre, étendre et corriger ce code sans tout casser ?*
 >
 > Vous venez de faire le premier pas de la conception objet : passer des verbes
 > aux noms.
-
----
 
 ## III. Les principes SOLID
 
@@ -95,8 +89,6 @@ favorisant un code modulaire et flexible sont regroupées sous l'acronyme
 Ces cinq principes ne s'appliquent pas d'un coup, et ils ne s'appliquent pas au
 détriment de la lisibilité. Ils servent de boussole quand un code commence à
 résister aux modifications.
-
----
 
 ## IV. Quatre autres principes essentiels
 
@@ -127,8 +119,6 @@ Ces quatre principes se repèrent à l'œil dans un code : une ligne recopiée 
 fois (DRY), un paramètre jamais lu (YAGNI), une méthode qui traverse quatre objets
 pour récupérer une valeur (Demeter), une fonction de 200 lignes (KISS).
 
----
-
 ## V. Ce que vous allez apprendre dans ce cours
 
 Les chapitres qui suivent prennent les fondements de la POO un par un :
@@ -148,8 +138,6 @@ Ces notions seront accompagnées de cas concrets, d'exercices et d'illustrations
 pratiques. Elles vous permettront de concevoir des programmes robustes, lisibles et
 facilement maintenables, en appliquant les principes de qualité logicielle évoqués
 dans ce chapitre.
-
----
 
 ## Points clés
 

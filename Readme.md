@@ -9,8 +9,6 @@
 
 > Conçu pour deux journées · 9 chapitres, une annexe, un TP de fin de parcours · évalué en fin de cours.
 
----
-
 ## Pourquoi ce cours
 
 Vous savez écrire à l'impérative : des variables, des fonctions, des conditions, des
@@ -31,8 +29,6 @@ autres, celui qu'on doit comprendre sans en lire l'auteur.
 Le cours se termine sur un TP qui reprend l'ensemble du programme sur un seul
 contexte, en partant d'une page blanche.
 
----
-
 ## À l'issue de ce cours
 
 Vous serez capable de :
@@ -46,8 +42,6 @@ Vous serez capable de :
 - **Reconnaître** et **utiliser** trois design patterns : Singleton, State, factory.
 - **Lire et écrire** des fichiers, du CSV et du JSON, et persister une classe que vous avez écrite.
 
----
-
 ## Prérequis
 
 - Le cours **Python impératif**, ou l'équivalent : variables et types, fonctions, listes,
@@ -58,44 +52,40 @@ Vous serez capable de :
   version (`match` / `case`, `X | None`) ; l'énoncé du TP le rappelle.
 - Un poste avec Python et un éditeur installés, vus dans le cours impératif.
 
----
-
 ## Sommaire
 
 Le découpage en deux journées est un **parcours conseillé, pas un horaire imposé** : les
-supports restent ouverts après la formation et chacun avance à son rythme. Les durées
-sont celles annoncées en tête de chaque chapitre — lecture, atelier et réflexion
-compris.
+supports restent ouverts après la formation et chacun avance à son rythme.
 
-### Journée 1 — poser les bases de l'objet (≈ 300 min)
+### Journée 1 — poser les bases de l'objet
 
-| # | Chapitre | Durée | Ce qu'on y fait |
-| --- | --- | --- | --- |
-| 01 | [Concepts et principes de programmation](01-concepts-et-principes-de-programmation.md) | 30 min | pourquoi l'objet, et ce qui rend un code facile à faire vivre |
-| 02 | [Programmation orientée objet : les briques de base](02-poo-introduction.md) | 95 min | classe, constructeur, propriétés, méthodes, méthodes magiques |
-| 03 | [Programmation orientée objet : concepts avancés](03-poo-concepts-avances.md) | 65 min | héritage, `super()`, encapsulation, classes abstraites |
-| 04 | [Les dataclasses](04-les-dataclasses.md) | 45 min | classes portées par leurs données, `__post_init__`, factory |
-| 05 | [Les exceptions](05-les-exceptions.md) | 65 min | `try`, `except`, `raise`, `finally`, exception personnalisée |
+| # | Chapitre | Ce qu'on y fait |
+| --- | --- | --- |
+| 01 | [Concepts et principes de programmation](01-concepts-et-principes-de-programmation.md) | pourquoi l'objet, et ce qui rend un code facile à faire vivre |
+| 02 | [Programmation orientée objet : les briques de base](02-poo-introduction.md) | classe, constructeur, propriétés, méthodes, méthodes magiques |
+| 03 | [Programmation orientée objet : concepts avancés](03-poo-concepts-avances.md) | héritage, `super()`, encapsulation, classes abstraites |
+| 04 | [Les dataclasses](04-les-dataclasses.md) | classes portées par leurs données, `__post_init__`, factory |
+| 05 | [Les exceptions](05-les-exceptions.md) | `try`, `except`, `raise`, `finally`, exception personnalisée |
 
 Le chapitre 01 code peu : il pose le vocabulaire que les huit suivants utilisent — les
 cinq principes SOLID (Single Responsibility, Open/Closed, Liskov Substitution,
 Interface Segregation, Dependency Inversion), KISS (Keep It Simple, Stupid), DRY
 (Don't Repeat Yourself), YAGNI (You Aren't Gonna Need It) et la loi de Demeter.
 
-### Journée 2 — faire vivre et faire durer (≈ 205 min)
+### Journée 2 — faire vivre et faire durer
 
-| # | Chapitre | Durée | Ce qu'on y fait |
-| --- | --- | --- | --- |
-| 06 | [Les design patterns](06-les-design-pattern.md) | 60 min | Singleton, State, factory : ce qu'un pattern est, et ce qu'il n'est pas |
-| 07 | [Les fichiers](07-les-fichiers.md) | 60 min | modes d'ouverture, `with`, curseur, encodage et fins de ligne |
-| 08 | [Le CSV](08-le-csv.md) | 30 min | lire et écrire avec `reader`, `DictReader`, `writer`, `DictWriter` |
-| 09 | [Le JSON](09-le-json.md) | 55 min | `dumps` / `loads`, `dump` / `load`, sérialiser une classe |
+| # | Chapitre | Ce qu'on y fait |
+| --- | --- | --- |
+| 06 | [Les design patterns](06-les-design-pattern.md) | Singleton, State, factory : ce qu'un pattern est, et ce qu'il n'est pas |
+| 07 | [Les fichiers](07-les-fichiers.md) | modes d'ouverture, `with`, curseur, encodage et fins de ligne |
+| 08 | [Le CSV](08-le-csv.md) | lire et écrire avec `reader`, `DictReader`, `writer`, `DictWriter` |
+| 09 | [Le JSON](09-le-json.md) | `dumps` / `loads`, `dump` / `load`, sérialiser une classe |
 
 ### TP de clôture
 
-| # | Sujet | Durée |
-| --- | --- | --- |
-| TP | [TP noté — L'entreprise et ses comptes](tp/TP-01-entreprise-poo.md) | ≈ 2 h, rendu hors temps de présence |
+| # | Sujet |
+| --- | --- |
+| TP | [TP noté — L'entreprise et ses comptes](tp/TP-01-entreprise-poo.md) |
 
 Il applique tout le programme à un seul contexte : une fiche d'entreprise, une
 connexion à base de données, des clients et leurs comptes. Trois exercices sont
@@ -103,10 +93,6 @@ exigés, le quatrième compte comme bonus. Rien n'est fourni : pas de données,
 squelette. Vous le commencez quand la seconde journée vous laisse de la marge, ou
 après — le rendu se fait hors temps de présence.
 
-Les neuf chapitres totalisent **≈ 8 h 25** (300 min en journée 1, 205 min en journée 2),
-ateliers compris ; le TP ajoute **≈ 2 h**.
-
----
 
 ## Organisation
 

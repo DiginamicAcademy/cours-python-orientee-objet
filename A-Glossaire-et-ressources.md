@@ -8,8 +8,6 @@ Cette page rassemble les acronymes et les termes techniques du cours, deux
 tableaux de méthodes à garder sous la main, et la documentation de référence —
 que des liens vérifiés.
 
----
-
 ## Acronymes
 
 | Sigle | Signification | En clair |
@@ -29,8 +27,6 @@ que des liens vérifiés.
 | **UML** | Unified Modeling Language | le langage de diagrammes pour dessiner les classes et leurs relations (chapitres 06 et 09) |
 | **XP** | points d'expérience | les points qui font monter de niveau le personnage du bonus du chapitre 09 |
 | **YAGNI** | You Aren't Gonna Need It | on ne code pas la fonctionnalité hypothétique : on fait ce qui sert aujourd'hui (chapitre 01) |
-
----
 
 ## Termes techniques clés
 
@@ -127,8 +123,6 @@ que des liens vérifiés.
 - **with (instruction)** — ouvrir une ressource et la refermer à la sortie du
   bloc, même si une exception traverse le bloc : on n'écrit plus `close()`.
 
----
-
 ## Trois sortes de méthodes, un tableau
 
 La distinction vue aux chapitres 02 et 06, à retrouver en dix secondes :
@@ -140,8 +134,6 @@ La distinction vue aux chapitres 02 et 06, à retrouver en dix secondes :
 | Attributs d'instance | accessibles via `self` | non | non |
 | Attributs de classe | accessibles | accessibles via `cls` | non |
 | Usage typique | le comportement quotidien | les usines à objets (`from_factory`) | les fonctions utilitaires liées à la classe |
-
----
 
 ## Les méthodes magiques à garder sous la main
 
@@ -191,8 +183,6 @@ L'inventaire exhaustif est dans la documentation officielle (lien plus bas).
 > `cls.__name__`, `__main__`, `__file__` sont des attributs ou des constantes,
 > pas des comportements à personnaliser.
 
----
-
 ## Ressources utiles
 
 ### Documentation Python officielle
@@ -222,8 +212,6 @@ L'inventaire exhaustif est dans la documentation officielle (lien plus bas).
 - **Le catalogue Refactoring.Guru** —
   <https://refactoring.guru/fr/design-patterns/catalog> — les design pattern
   expliqués en français, avec des exemples dans plusieurs langages.
-
----
 
 ## Dans ce cours
 

@@ -18,8 +18,6 @@ comme un cas normal du programme.
 
 > 📖 Vocabulaire et acronymes : [glossaire du cours](A-Glossaire-et-ressources.md).
 
----
-
 ## I. Définition
 
 Une exception en programmation est un **événement inattendu** ou une **erreur** qui
@@ -35,8 +33,6 @@ La gestion des exceptions est une partie essentielle de la programmation. Elle p
 de **gérer les erreurs** de manière propre et de **s'assurer que le programme continue
 de fonctionner** malgré les problèmes rencontrés.
 
----
-
 ## II. Les exceptions sont des classes
 
 En Python, les exceptions sont représentées par des **classes**, qui héritent toutes
@@ -50,8 +46,6 @@ classe de base de **toutes** les exceptions, y compris celles qui signalent qu'i
 Il est aussi recommandé d'utiliser l'exception **la plus spécifique** possible.
 Capturer `Exception` revient à attraper tout et n'importe quoi : on masque les erreurs
 que l'on n'avait pas prévues, et on rend le débogage plus difficile.
-
----
 
 ## III. Capturer une exception
 
@@ -125,8 +119,6 @@ finally:
 > un problème qui peut en engendrer d'autres par la suite, et le débogage est plus
 > difficile.
 
----
-
 ## IV. Où placer le `try` ?
 
 Le mot-clé `try` permet d'**encercler** la portion de code qui peut soulever une
@@ -136,8 +128,6 @@ pas capturer l'erreur d'une ligne voisine qui n'avait rien à voir.
 
 Si aucun `except` ne correspond au type de l'exception levée, le bloc `except` est
 ignoré et l'exception se propage à l'appelant.
-
----
 
 ## V. La hiérarchie des exceptions
 
@@ -201,11 +191,9 @@ Les exceptions qui nous concernent au quotidien héritent de `Exception`. Les co
 | `UnicodeTranslateError` | Échec de la traduction unicode. |
 | `LookupError` | Clé ou index de recherche invalide (classe de base de `KeyError` et `IndexError`). |
 
----
-
 ## VI. Ateliers
 
-### Exercice 1 — Une calculatrice qui ne plante pas (15 min)
+### Exercice 1 — Une calculatrice qui ne plante pas
 
 1. Créez une fonction appelée `calculatrice` qui prend trois arguments : `nombre1`
    (un nombre), `nombre2` (un nombre), et `operation` (une chaîne de caractères
@@ -233,7 +221,7 @@ resultat = calculatrice(10, 0, "/")  # Résultat attendu : "Division par zéro i
 print(resultat)
 ```
 
-### Exercice 2 — Une exception personnalisée (20 min)
+### Exercice 2 — Une exception personnalisée
 
 L'objectif est de créer une exception personnalisée appelée `ValeurNegativeException`,
 levée chaque fois qu'une valeur négative est rencontrée. Les étapes :
@@ -356,8 +344,6 @@ def __init__(self, message="La valeur ne peut pas être négative."):
   partie de l'API de l'exception.
 
 </details>
-
----
 
 ## Points clés
 

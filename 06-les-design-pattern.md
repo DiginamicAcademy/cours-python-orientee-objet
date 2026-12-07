@@ -18,8 +18,6 @@ dernier, pas à pas ou entièrement seul.
 
 > 📖 Vocabulaire et acronymes : [glossaire du cours](A-Glossaire-et-ressources.md).
 
----
-
 ## I. C'est quoi un design pattern ?
 
 En ingénierie du logiciel, un **design pattern** (patrons de conception) est une
@@ -47,8 +45,6 @@ Un pattern n'est pas un morceau de code à copier : il décrit une **structure*
 qu'elles rendent le même service. Le catalogue en ligne
 [refactoring.guru](https://refactoring.guru/fr/design-patterns) est une référence
 pratique pour les explorer ; il n'exige pas de compte et se lit pattern par pattern.
-
----
 
 ## II. Singleton
 
@@ -79,8 +75,6 @@ Conséquence directe : deux « créations » successives renvoient **le même
 `a is b` y vaut `True`, et une modification faite par l'un est visible par l'autre —
 c'est le service attendu d'une ressource partagée, et c'est aussi ce qui rend le
 pattern délicat dès qu'un test veut repartir de zéro.
-
----
 
 ## III. State
 
@@ -145,8 +139,6 @@ comportements distincts. Si l'on voulait tout écrire dans le contexte, il faudr
 tester l'état à chaque ligne de chaque méthode — c'est précisément ce que l'on veut
 éviter avec le pattern State.
 
----
-
 ## IV. Factory Method
 
 Le pattern **Factory Method** (méthode fabrique) est un design pattern **créationnel**
@@ -170,11 +162,9 @@ règle de création change (un paramètre obligatoire, une valeur par défaut, u
 validation), elle change à un seul endroit, et tous les appelants en bénéficient sans
 une ligne de modification.
 
----
-
 ## V. Atelier
 
-### Exercice 1 — VehiculeFactory (30 min)
+### Exercice 1 — VehiculeFactory
 
 L'objectif de cet exercice est d'appliquer les concepts de la programmation orientée
 objet en utilisant le
@@ -700,8 +690,6 @@ traiter de votre côté :
   respecter.
 
 </details>
-
----
 
 ## Points clés
 

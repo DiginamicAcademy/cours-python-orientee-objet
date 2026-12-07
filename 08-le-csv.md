@@ -18,8 +18,6 @@ ont des règles, et qu'on ne les devine pas.
 
 > 📖 Vocabulaire et acronymes : [glossaire du cours](A-Glossaire-et-ressources.md).
 
----
-
 ## I. C'est quoi le CSV ?
 
 Le **CSV** (Comma Separated Values, valeurs séparées par des virgules) est un format de
@@ -32,8 +30,6 @@ séparés par un **délimiteur** (en général une virgule), un enregistrement s
 par un séparateur de ligne. Les enregistrements ont en général tous le même nombre de
 champs ; la première ligne d'un fichier CSV est souvent utilisée pour donner le nom des
 champs, et est généralement appelée l'**en-tête** ou l'**entête**.
-
----
 
 ## II. Les règles d'or
 
@@ -48,8 +44,6 @@ champs, et est généralement appelée l'**en-tête** ou l'**entête**.
 Ces règles expliquent pourquoi on ne découpe pas un CSV à la main avec `split(",")` :
 une adresse contenant une virgule, ou un texte contenant un guillemet, produit un
 fichier qui se lit mal chez le voisin.
-
----
 
 ## III. Le module `csv`
 
@@ -72,8 +66,6 @@ Les paramètres essentiels :
 - **`delimiter`** : délimiteur d'une cellule à l'autre ;
 - **`quotechar`** : délimiteur d'un champ contenant un délimiteur.
 
----
-
 ## IV. Le fichier d'exemple
 
 Tout au long du chapitre, ce fichier sert d'exemple :
@@ -84,8 +76,6 @@ John Doe,Sales
 Jane Smith,Marketing
 Mark Johnson,Engineering
 ```
-
----
 
 ## V. Lire un CSV
 
@@ -154,8 +144,6 @@ ligne en l'affectant à une variable : `en_tete = next(fichier)`.
 > `csv.DictReader` conserve la première ligne en mémoire pour la réutiliser comme
 > en-tête.
 
----
-
 ## VI. Écrire un CSV
 
 ### A. `csv.writer`
@@ -220,11 +208,9 @@ Un dernier point, qui tient en une règle de bon sens côté écriture : **ne c
 le format du fichier en cours d'écriture**. Une ligne avec trois colonnes suivie d'une
 ligne avec quatre colonnes n'est pas un CSV que quelqu'un pourra relire.
 
----
-
 ## VII. Atelier
 
-Huit minutes, dans la continuité de l'atelier du chapitre 07 : on passe du fichier de
+Dans la continuité de l'atelier du chapitre 07, on passe du fichier de
 notes au fichier de données.
 
 1. Créez un fichier `contacts.csv` avec `csv.DictWriter` et trois champs : `nom`,
@@ -246,8 +232,6 @@ notes au fichier de données.
 - [ ] Les deux lectures (`reader` et `DictReader`) affichent la même information.
 - [ ] Le prénom contenant une virgule ressort en **un seul** champ, entre guillemets dans le fichier.
 - [ ] Je sais dire pourquoi `newline=""` ou `newline="\n"` est nécessaire à l'écriture.
-
----
 
 ## Points clés
 

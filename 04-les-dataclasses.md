@@ -18,8 +18,6 @@ validation, comme le montrera l'exercice.
 
 > 📖 Vocabulaire et acronymes : [glossaire du cours](A-Glossaire-et-ressources.md).
 
----
-
 ## I. Ce qu'est une dataclass
 
 Les dataclasses sont une nouveauté de Python 3.7 et sont des classes spéciales
@@ -33,8 +31,6 @@ données, et elles génèrent automatiquement des méthodes spéciales, telles q
 Le contrat est donc simple : **vous déclarez les champs et leurs types, Python écrit
 le reste**. Pas de `def __init__` recopié, pas de `self.x = x` en série, pas de
 `__repr__` bricolé pour le débogage.
-
----
 
 ## II. Sans dataclass, avec dataclass
 
@@ -87,8 +83,6 @@ généré, qui affiche le nom de la classe et le contenu de ses champs.
 > dataclass ou pas : `@dataclass` fournit un `__repr__` par défaut, il n'interdit
 > aucune surcharge.
 
----
-
 ## III. Les deux annotations qui changent tout
 
 ### A. `ClassVar` — ce qui n'est pas un champ
@@ -113,8 +107,6 @@ C'est le point de chute naturel pour :
 Elle ne prend **que** `self` : les arguments ont déjà été consommés par le
 constructeur généré.
 
----
-
 ## IV. Une dataclass protège-t-elle quoi que ce soit ?
 
 Non. Une dataclass génère un constructeur **public** qui acceptera n'importe quelle
@@ -126,11 +118,9 @@ Dès qu'une valeur doit être **contrôlée** (un mail qui contient un `@`, un �
 positif), on revient à l'encapsulation : le champ reste privé et la règle vit dans un
 setter. C'est exactement le programme de l'exercice qui suit.
 
----
-
 ## V. Atelier
 
-### Exercice 1 — Gestion de contacts en dataclasses (25 min)
+### Exercice 1 — Gestion de contacts en dataclasses
 
 N'oubliez pas de faire un `main.py` pour créer vos objets et utiliser leurs méthodes,
 afin d'être sûr que votre code fonctionne.
@@ -276,8 +266,6 @@ traiter de votre côté :
   condition que la valeur transite par la propriété et non par l'attribut brut.
 
 </details>
-
----
 
 ## Points clés
 

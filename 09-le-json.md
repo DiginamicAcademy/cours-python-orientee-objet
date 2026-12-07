@@ -18,8 +18,6 @@ l'exercice final mobilise tout le cours.
 
 > 📖 Vocabulaire et acronymes : [glossaire du cours](A-Glossaire-et-ressources.md).
 
----
-
 ## I. C'est quoi le JSON ?
 
 **JSON** (JavaScript Object Notation) est un format de données léger qui permet de
@@ -39,8 +37,6 @@ Voici à quoi ressemblent des données JSON :
 Comparé au **CSV** (Comma Separated Values) du chapitre précédent, le JSON accepte **l'imbrication** : un objet peut
 contenir une liste d'objets, qui contient elle-même un objet. C'est ce qui le rend
 capable de représenter un modèle objet, et pas seulement un tableau.
-
----
 
 ## II. Sérialiser et désérialiser une chaîne
 
@@ -71,8 +67,6 @@ méthodes manipulent des **chaînes de caractères** en mémoire, pas des fichie
 Le type du résultat compte : `json.dumps` renvoie une `str` (à écrire vous-même dans un
 fichier si besoin), et `json.loads` consomme une `str` — jamais un objet fichier ouvert.
 
----
-
 ## III. Sérialiser et désérialiser un fichier
 
 Sans le `s`, les deux méthodes travaillent directement avec un **objet fichier**
@@ -98,8 +92,6 @@ illisible en relecture.
 Si le fichier n'existe pas encore, `json.load` lèvera une `FileNotFoundError` : un
 programme qui démarre doit gérer le **premier lancement**, où le fichier de données
 n'existe pas encore (l'exercice vous le fait écrire).
-
----
 
 ## IV. La correspondance des types
 
@@ -148,8 +140,6 @@ Trois issues possibles, de la plus simple à la plus propre :
 Un objet sérialisé via `str(ma_date)` revient **en chaîne de caractères** : c'est à
 vous de le reconvertir au retour. Le JSON ne se souvient pas du type d'origine.
 
----
-
 ## V. Sérialiser ses propres objets
 
 Une classe ne se sérialise pas toute seule : `json` ne connaît que les huit types de la
@@ -187,11 +177,9 @@ bibliothèque devient une **liste de dictionnaires**, qui devient un fichier JSO
 > plus : prévoyez le coup (`donnees.get("disponible", True)` plutôt que
 > `donnees["disponible"]`).
 
----
-
 ## VI. Ateliers
 
-### Exercice 1 — Une bibliothèque persistée en JSON (30 min)
+### Exercice 1 — Une bibliothèque persistée en JSON
 
 **MVP — version minimale.**
 
@@ -407,8 +395,8 @@ traiter de votre côté :
 
 ### Exercice 2 — Bonus : Texte RPG (hors temps)
 
-Cet exercice est un **bonus** : il va plus loin que les 55 minutes du chapitre et se
-poursuivre pendant le TP ou à la maison. Il mobilise tout le cours — héritage,
+Cet exercice est un **bonus** : il va plus loin que le chapitre et se
+poursuit pendant le TP ou à la maison. Il mobilise tout le cours — héritage,
 abstraction, encapsulation, factory, exceptions, fichiers, JSON.
 
 > [!INFO] MVP
@@ -540,8 +528,6 @@ et `Goblin` / `Dragon` dérivent de `Monstre`. Le nom de chaque créature se dé
 - Une classe abstraite apparaît quand **deux** classes se répètent — pas avant.
 
 </details>
-
----
 
 ## Points clés
 

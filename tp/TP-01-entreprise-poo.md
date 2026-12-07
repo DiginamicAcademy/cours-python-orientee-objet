@@ -2,9 +2,7 @@
 
 # 01 - TP noté — L'entreprise et ses comptes
 
-> **Nature :** TP noté de fin de parcours · **Durée indicative :** ≈ 2 h (90 min pour les exercices exigés, 30 min pour le bonus) · **Rendu :** hors temps de présence · **Environnement :** Python 3.10 ou plus, bibliothèque standard uniquement
-
----
+> **Nature :** TP noté de fin de parcours · **Rendu :** hors temps de présence · **Environnement :** Python 3.10 ou plus, bibliothèque standard uniquement
 
 ## Contexte
 
@@ -18,8 +16,6 @@ Le dernier exercice, **optionnel**, vous fait construire une petite application 
 
 Le TP met en pratique toute la POO (programmation orientée objet) vue dans le cours, et rien d'autre. Rien n'est fourni en dehors de lui : pas de fichier de données, pas de squelette de code. Vous partez d'une page blanche, comme en entreprise.
 
----
-
 ## Objectifs
 
 À l'issue de ce TP, vous serez capable de :
@@ -32,8 +28,6 @@ Le TP met en pratique toute la POO (programmation orientée objet) vue dans le c
 - **Redéfinir** une méthode magique (`__str__`, `__eq__`) et dire ce que devient la comparaison avec un objet d'un autre type.
 - **Persister** (exercice optionnel) des objets dans un fichier JSON et piloter les quatre opérations de base depuis un menu de terminal.
 
----
-
 ## Consignes communes
 
 Elles s'appliquent aux quatre exercices et font partie de ce qui est noté.
@@ -45,22 +39,18 @@ Elles s'appliquent aux quatre exercices et font partie de ce qui est noté.
 - **Conservez les noms imposés** (classes, attributs, méthodes) : ils sont indiqués en `code` dans les consignes. Un rendu qui les change n'est pas faux en soi, mais le nom imposé est celui qui est vérifié.
 - Fichiers enregistrés en **UTF-8**, accents compris. Aucun module extérieur à la bibliothèque standard.
 
----
-
 ## Déroulé
 
 Les trois premiers exercices sont **exigés**, le quatrième est un **bonus**. La répartition des points entre les exercices est communiquée par le formateur au moment du rendu.
 
-| Exercice | Ce qu'il mobilise | Durée indicative | Statut |
-| --- | --- | --- | --- |
-| I — La fiche de l'entreprise | chapitres 02, 03, 05 | 20 min | exigé |
-| II — La connexion à la base | chapitres 04, 06 | 25 min | exigé |
-| III — Clients et comptes bancaires | chapitres 02, 03, 04, 05 | 45 min | exigé |
-| IV — Catalogue de films et terminal | chapitres 07, 09 | 30 min | bonus |
+| Exercice | Ce qu'il mobilise | Statut |
+| --- | --- | --- |
+| I — La fiche de l'entreprise | chapitres 02, 03, 05 | exigé |
+| II — La connexion à la base | chapitres 04, 06 | exigé |
+| III — Clients et comptes bancaires | chapitres 02, 03, 04, 05 | exigé |
+| IV — Catalogue de films et terminal | chapitres 07, 09 | bonus |
 
-Les durées sont indicatives : le TP se déroule hors temps de présence, vous organisez ces deux heures comme vous voulez.
-
----
+Le TP se déroule hors temps de présence : vous l'organisez comme vous voulez.
 
 ## Boîte à outils
 
@@ -70,8 +60,6 @@ Les exercices ne demandent que des notions du cours. Quatre rappels de biblioth�
 - `random.choices(string.ascii_uppercase, k=4)` tire quatre lettres majuscules au hasard ; `"".join(...)` en fait une chaîne.
 - `os.path.dirname(os.path.abspath(__file__))` ancre un chemin sur le dossier du **script**, et non sur l'endroit d'où vous lancez Python (chapitre 07).
 - `json.dump(objet, fichier, indent=2, ensure_ascii=False)` écrit un JSON indenté et conserve les accents tels quels ; `dataclasses.asdict(objet)` transforme une dataclass en dictionnaire dont les clés reprennent les noms des champs (chapitre 09).
-
----
 
 ## I. Exercice 1 — La fiche de l'entreprise
 
@@ -104,8 +92,6 @@ L'entreprise Diginamic, ayant son siège social au 40 rue Louis Lépine - 34470 
 **Ce qui est regardé :** la phrase d'affichage exacte, le contrôle du SIRET à la création **et** en modification, l'impossibilité d'écrire directement un attribut, et le fait qu'un SIRET invalide ne laisse jamais naître un objet bancal.
 
 **Pour aller plus loin (non noté).** Testez en console `entreprise.nom = "Autre nom"` : le message d'erreur de Python dit très précisément ce qu'est l'encapsulation. Essayez aussi de créer une entreprise avec un SIRET de 13 chiffres et regardez ce qui se passe — puis ce qui se passerait si le setter affichait simplement un message au lieu de lever une exception.
-
----
 
 ## II. Exercice 2 — La connexion à la base de données
 
@@ -140,8 +126,6 @@ La classe DatabaseConnection possède actuellement 2 instance(s).
 **Ce qui est regardé :** la valeur par défaut de l'hôte, le compteur qui n'est pas un champ et qui compte bien une seule fois par instance, la factory en `@classmethod`, la méthode statique, et l'absence du mot de passe dans les deux premières lignes.
 
 **Pour aller plus loin (non noté).** Écrivez la même classe en classe classique, avec tous les attributs en `__privé` et un `__str__` qui ne montre jamais le mot de passe. Comparez les deux écritures : l'une expose des données, l'autre les verrouille. La question « que reste-t-il de l'intérêt d'une dataclass quand on verrouille tout ? » est une excellente question de soutenance.
-
----
 
 ## III. Exercice 3 — Clients et comptes bancaires
 
@@ -197,8 +181,6 @@ Marie Dupont (NIR 123456789012345)
 - Un tirage aléatoire peut produire quatre lettres identiques (`AAAA`) : c'est accepté ici. Quelle fonction auriez-vous utilisée pour exiger quatre lettres **distinctes** ?
 - Définir `__eq__` a une conséquence sur l'utilisation des comptes dans un `set` ou comme clé de `dict`. Observez, et expliquez.
 - Le contrôle du NIR s'arrête à « 15 chiffres ». Pour les curieux : la clé de contrôle des 13 premiers chiffres vaut `97 - (nir mod 97)`. Implémentez-la et vérifiez que l'exemple de ce TP n'est pas un NIR valide.
-
----
 
 ## IV. Exercice 4 (bonus) — Catalogue de films et menu de terminal
 
@@ -256,8 +238,6 @@ Les messages exacts sont libres : ce qui est vérifié, ce sont les retours dem
 
 **Le piège à éviter, et à raconter si vous le rencontrez.** Une recherche qui parcourt la liste des films ne doit pas conclure « introuvable » au premier élément comparé. Avec un fichier d'un seul film, le bug est invisible ; ajoutez un deuxième film, et vérifiez que vous le trouvez.
 
----
-
 ## Livrables
 
 Un rendu, hors temps de présence, déposé à l'endroit indiqué par le formateur :
@@ -268,8 +248,6 @@ Un rendu, hors temps de présence, déposé à l'endroit indiqué par le formate
 - l'exercice 4 crée lui-même son fichier `data/movies.json` : ne le joignez pas au rendu, et ne l'écrivez pas à la main.
 
 Un fichier qui ne démarre pas ne peut pas être corrigé : lancez chaque script avant de le rendre, avec un interpréteur Python 3.10 ou plus.
-
----
 
 ## Critères de rendu
 
@@ -287,8 +265,6 @@ Un fichier qui ne démarre pas ne peut pas être corrigé : lancez chaque scrip
 
 Le TP est noté : sa correction n'est pas publiée dans ce dossier, contrairement aux exercices des chapitres.
 
----
-
 ## ✅ Auto-évaluation
 
 Avant de rendre, cochez honnêtement.
@@ -303,8 +279,6 @@ Avant de rendre, cochez honnêtement.
 - [ ] Après avoir modifié un solde, `solde_total()` a changé ; la comparaison de deux comptes se décide sur le solde.
 - [ ] Si j'ai fait le bonus : mon JSON porte les clés `titre`, `date_de_sortie` et `description`, il est lisible et accentué, il est à côté du projet, et ma recherche trouve un film ajouté en deuxième position.
 - [ ] Je peux expliquer, pour chaque `@property`, `@staticmethod`, `@classmethod` et `ClassVar` que j'ai écrits, ce qu'il apporte ici.
-
----
 
 ## Travaux préparatoires
 

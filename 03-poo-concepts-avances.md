@@ -18,8 +18,6 @@ chacune son piège.
 
 > 📖 Vocabulaire et acronymes : [glossaire du cours](A-Glossaire-et-ressources.md).
 
----
-
 ## I. L'héritage
 
 L'héritage, dans le contexte de la **POO** (programmation orientée objet), permet de créer des **classes mères** et des
@@ -57,8 +55,6 @@ Sans cet appel, `self.nom` et `self.prenom` ne seraient jamais créés : la cla
 hérite bien des **méthodes** de sa mère, mais pas de l'initialisation de ses
 propriétés.
 
----
-
 ## II. La visibilité
 
 Il existe trois types de visibilité en programmation orientée objet.
@@ -90,8 +86,6 @@ class Visibility:
     _age: int        # propriété en protected (convention => accessibilité public)
     __solde: float   # propriété en private   (effectif)
 ```
-
----
 
 ## III. L'encapsulation
 
@@ -173,8 +167,6 @@ class User:
 geste qui compte : passer par le property fait courir la règle de validation à la
 création, et pas seulement aux modifications ultérieures.
 
----
-
 ## IV. La surcharge
 
 Surcharger une méthode définie dans une **classe mère**, c'est l'action de la
@@ -222,8 +214,6 @@ Grâce à l'héritage, nous pouvons **hériter** de toutes les fonctionnalités 
 voulons dans la classe fille, mais si certaines méthodes ne nous conviennent plus pour
 le contexte de la classe fille, nous pouvons toujours **surcharger les méthodes de la
 classe mère** tout en gardant l'avantage de l'héritage.
-
----
 
 ## V. L'abstraction
 
@@ -288,8 +278,6 @@ nouvelles méthodes abstraites.
 > les méthodes d'une interface sont abstraits. Une classe qui l'implémente doit fournir
 > le comportement, sans hériter d'aucune implémentation.
 
----
-
 ## VI. Atelier — reprenez l'exercice 1
 
 Aucun exercice nouveau ici : vous avez déjà tout ce qu'il faut pour terminer
@@ -297,7 +285,7 @@ l'[exercice 1 du chapitre 02](02-poo-introduction.md),
 dont les étapes 7 à 11 reposent sur ce chapitre (héritage, encapsulation, surcharge,
 abstraction, factory).
 
-**Atelier (20 min).** Reprenez `animal.py` et `chien.py` et enchaînez dans cet ordre :
+**Atelier.** Reprenez `animal.py` et `chien.py` et enchaînez dans cet ordre :
 
 1. `class Chien(Animal)` — vérifiez que `Chien("Rex", 3)` fonctionne sans réécrire le constructeur ;
 2. `_nom` et `_age` avec leurs getters/setters — vérifiez que `animal.nom` lit et que `animal._nom` est toujours atteignable (rappel : `_` n'est qu'une convention) ;
@@ -307,8 +295,6 @@ abstraction, factory).
 
 Une fois ces étapes validées, ajoutez dans le setter `age` la règle que la correction
 du chapitre 02 ne couvrait pas : une valeur négative ou nulle doit être refusée.
-
----
 
 ## Points clés
 

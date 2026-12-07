@@ -18,8 +18,6 @@ un retour à la ligne.
 
 > 📖 Vocabulaire et acronymes : [glossaire du cours](A-Glossaire-et-ressources.md).
 
----
-
 ## I. Ouvrir un fichier
 
 Le **file object** est une instance de la classe `io`, qui permet de manipuler un
@@ -55,8 +53,6 @@ utiliser ses méthodes et attributs. Il doit être évocateur. Exemples :
 - **closefd** : si `False`, le descripteur (un identifiant numérique du fichier côté système) doit être fermé manuellement (déconseillé) ;
 - **opener** : fonction personnalisée qui ouvre le fichier, doit retourner un descripteur de fichier ouvert.
 
----
-
 ## II. Fermer un fichier
 
 Ne jamais oublier de **fermer les fichiers** après les avoir utilisés est une
@@ -91,8 +87,6 @@ with open("chemin", "r") as fichier:
 C'est l'association de `try/finally` en plus court : le `with` joue le rôle du
 `finally` (chapitre 05), et le bloc est délimité par l'indentation.
 
----
-
 ## III. Contexte du fichier
 
 Vous pouvez ouvrir un fichier avec un **chemin complet** (absolu), ou avec un **chemin
@@ -111,8 +105,6 @@ import os
 
 os.path.dirname(os.path.abspath(__file__))
 ```
-
----
 
 ## IV. Les modes d'ouverture
 
@@ -175,8 +167,6 @@ Le mode `w+` permet ici de lire **et** écrire dans le fichier, et comme le cont
 - **`xb`** : mode exclusif, qui permet de créer un fichier et d'y écrire, **mais ne
   l'écrase pas**.
 - **`wt`** : mode texte (le `t` est le comportement par défaut).
-
----
 
 ## V. Les outils de l'objet fichier
 
@@ -273,8 +263,6 @@ file.close()
 
 Sans le `\n` dans les chaînes, le fichier contiendrait `123` sur une seule ligne.
 
----
-
 ## VI. Encodage
 
 L'**encodage** est une méthode de représentation de caractères via un code numérique.
@@ -291,8 +279,6 @@ garantir un encodage commun. Dans le cas contraire, l'erreur typique est un
 ```
 UnicodeDecodeError: 'charmap' codec can't decode byte 0x81 in position 12: character maps to <undefined>
 ```
-
----
 
 ## VII. Séparation de ligne
 
@@ -320,8 +306,6 @@ Sortie obtenue :
 
 Le mode d'écriture utilise `\n` par défaut.
 
----
-
 ## VIII. Atelier
 
 Trois manipulations courtes, dans un même fichier de votre création, à faire dans
@@ -348,8 +332,6 @@ l'ordre — chacune réutilise ce que la précédente a écrit.
 - [ ] J'ai utilisé le mode `a`, pas `w`, pour l'ajout — et je sais ce que `w` aurait fait.
 - [ ] Tous mes fichiers sont ouverts avec un `with`, ou fermés explicitement.
 - [ ] J'ai précisé `encoding="utf-8"` quelque part au moins une fois, et je sais pourquoi.
-
----
 
 ## Points clés
 
