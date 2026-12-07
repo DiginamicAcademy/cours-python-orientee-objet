@@ -7,7 +7,7 @@ programme ne doit pas mourir là-dessus, et il ne doit pas le cacher non plus.
 Ce chapitre donne le vocabulaire et la mécanique pour traiter l'erreur imprévue
 comme un cas normal du programme.
 
-> 📖 [Objectifs et points clés](Objectifs-et-points-cles.md#05---les-exceptions) · [glossaire du cours](A-Glossaire-et-ressources.md).
+> 📖 Vocabulaire et acronymes : [glossaire du cours](A-Glossaire-et-ressources.md).
 
 ## I. Définition
 

@@ -7,7 +7,7 @@ chapitre donne les gestes de base : ouvrir, lire, écrire, refermer — et surt
 comprendre comment un fichier est réellement stocké, pour ne plus être surpris par
 un retour à la ligne.
 
-> 📖 [Objectifs et points clés](Objectifs-et-points-cles.md#07---les-fichiers) · [glossaire du cours](A-Glossaire-et-ressources.md).
+> 📖 Vocabulaire et acronymes : [glossaire du cours](A-Glossaire-et-ressources.md).
 
 ## I. Ouvrir un fichier
 

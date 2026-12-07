@@ -7,7 +7,7 @@ des conditions. Ce cours change de point de vue. Avant d'ouvrir l'éditeur, on
 regarde **ce qui rend un code facile à faire vivre** — et ce que la programmation
 orientée objet apporte pour y parvenir.
 
-> 📖 [Objectifs et points clés](Objectifs-et-points-cles.md#01---concepts-et-principes-de-programmation) · [glossaire du cours](A-Glossaire-et-ressources.md).
+> 📖 Vocabulaire et acronymes : [glossaire du cours](A-Glossaire-et-ressources.md).
 
 ## I. Deux manières de découper un programme
 

@@ -7,7 +7,7 @@ virgules, rien d'autre. C'est justement pour ça qu'il faut un module — parce 
 les virgules qui ne sont pas des séparateurs, les guillemets et les fins de ligne
 ont des règles, et qu'on ne les devine pas.
 
-> 📖 [Objectifs et points clés](Objectifs-et-points-cles.md#08---le-csv) · [glossaire du cours](A-Glossaire-et-ressources.md).
+> 📖 Vocabulaire et acronymes : [glossaire du cours](A-Glossaire-et-ressources.md).
 
 ## I. C'est quoi le CSV ?
 

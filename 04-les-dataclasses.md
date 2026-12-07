@@ -7,7 +7,7 @@ chaque fois : `__init__`, `__repr__`, `__eq__`, et parfois `__hash__`. Les
 dataclasses écrivent ces répétitions à votre place — sans supprimer les règles de
 validation, comme le montrera l'exercice.
 
-> 📖 [Objectifs et points clés](Objectifs-et-points-cles.md#04---les-dataclasses) · [glossaire du cours](A-Glossaire-et-ressources.md).
+> 📖 Vocabulaire et acronymes : [glossaire du cours](A-Glossaire-et-ressources.md).
 
 ## I. Ce qu'est une dataclass
 

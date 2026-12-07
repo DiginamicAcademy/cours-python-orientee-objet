@@ -100,7 +100,7 @@ après — le rendu se fait hors temps de présence.
   l'annexe porte un `A-`.
 - Chaque chapitre se lit seul et ne garde que son propos : les objectifs et
   les points clés sont regroupés dans
-  [Objectifs-et-points-cles.md](Objectifs-et-points-cles.md), avec un lien vers
+  `Objectifs-et-points-cles.md`, avec un lien vers
   le [glossaire du cours](A-Glossaire-et-ressources.md).
 - Les exercices sont **dans** les chapitres, là où la notion est enseignée, et leur
   correction se déplie sous l'énoncé.

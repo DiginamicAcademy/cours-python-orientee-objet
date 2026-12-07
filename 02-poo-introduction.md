@@ -9,7 +9,7 @@ un atelier de onze étapes. Les notions de la seconde moitié de l'atelier
 faites les étapes 1 à 6 aujourd'hui, reprenez les étapes 7 à 11 après le
 chapitre 03.
 
-> 📖 [Objectifs et points clés](Objectifs-et-points-cles.md#02---programmation-orientée-objet -les-briques-de-base) · [glossaire du cours](A-Glossaire-et-ressources.md).
+> 📖 Vocabulaire et acronymes : [glossaire du cours](A-Glossaire-et-ressources.md).
 
 ## I. De quoi parle-t-on ?
 

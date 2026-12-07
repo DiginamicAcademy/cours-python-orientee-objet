@@ -7,7 +7,7 @@ bibliothèque, un inventaire de jeu, une configuration, écrits dans un fichier 
 n'importe quelle autre application saura lire. Ce chapitre ferme la boucle — et
 l'exercice final mobilise tout le cours.
 
-> 📖 [Objectifs et points clés](Objectifs-et-points-cles.md#09---le-json) · [glossaire du cours](A-Glossaire-et-ressources.md).
+> 📖 Vocabulaire et acronymes : [glossaire du cours](A-Glossaire-et-ressources.md).
 
 ## I. C'est quoi le JSON ?
 

@@ -7,7 +7,7 @@ nommée à un problème que d'autres ont rencontré avant vous. Ce chapitre en o
 trois — Singleton, State, Factory Method — et l'exercice vous fait construire le
 dernier, pas à pas ou entièrement seul.
 
-> 📖 [Objectifs et points clés](Objectifs-et-points-cles.md#06---les-design-patterns) · [glossaire du cours](A-Glossaire-et-ressources.md).
+> 📖 Vocabulaire et acronymes : [glossaire du cours](A-Glossaire-et-ressources.md).
 
 ## I. C'est quoi un design pattern ?
 

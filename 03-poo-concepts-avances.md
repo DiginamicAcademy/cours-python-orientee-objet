@@ -7,7 +7,7 @@ pour ne pas répéter, la visibilité et l'encapsulation pour protéger, la surc
 pour adapter, l'abstraction pour imposer un contrat. Chacune a son utilité, et
 chacune son piège.
 
-> 📖 [Objectifs et points clés](Objectifs-et-points-cles.md#03---programmation-orientée-objet -concepts-avancés) · [glossaire du cours](A-Glossaire-et-ressources.md).
+> 📖 Vocabulaire et acronymes : [glossaire du cours](A-Glossaire-et-ressources.md).
 
 ## I. L'héritage
 
