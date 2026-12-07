@@ -13,7 +13,7 @@
 
 ## 2. Public visé
 
-Ce module s'adresse aux apprenants inscrits au titre RNCP37873, TP - Concepteur développeur d'applications, niveau 6, délivré par le Ministère du Travail et des Solidarités. Il constitue le module de programmation orientée objet en Python. Aucun bloc optionnel du titre n'est déclaré par le cours ; le module contribue aux blocs BC01 et BC02.
+Ce module s'adresse aux apprenants inscrits au titre RNCP37873, TP - Concepteur développeur d'applications, niveau 6, délivré par le Ministère du Travail et des Solidarités. Il constitue le module de programmation orientée objet en Python. Le cours ne déclare aucun bloc optionnel ; le module contribue aux blocs BC01 et BC02.
 
 ## 3. Prérequis
 
@@ -48,7 +48,7 @@ Les autres blocs et compétences du titre ne sont pas travaillés par ce module.
 
 ## 5. Programme minuté
 
-Les deux journées se déroulent de 9h00 à 12h30 et de 13h30 à 17h00, avec une pause déjeuner de 12h30 à 13h30. Les durées des chapitres reprennent celles annoncées dans le diaporama du cours ; les temps d'atelier accompagné servent à reprendre les exercices et à préparer le TP, dont le rendu se fait hors temps de présence.
+Les deux journées se déroulent de 9h00 à 12h30 et de 13h30 à 17h00, avec une pause déjeuner de 12h30 à 13h30. Les durées reprennent le calibrage du cours et les durées annoncées pour les exercices et les ateliers ; les temps d'atelier accompagné servent à reprendre les exercices et à préparer le TP, dont le rendu se fait hors temps de présence.
 
 ### Journée 1, poser les bases de l'objet
 
@@ -91,15 +91,15 @@ Les neuf chapitres totalisent 505 minutes, soit environ 8 h 25. Le TP noté ajou
 - La progression part de la lecture et d'ateliers guidés, puis conduit à des ateliers autonomes et à un TP réalisé depuis une page blanche, sans squelette ni données fournies.
 - Le TP de clôture applique l'ensemble du programme à un seul contexte ; le QCM évaluatif porte sur les neuf chapitres.
 - Des temps d'atelier accompagné permettent de reprendre les exercices et de préparer le TP.
-- Un diaporama de projection accompagne les chapitres en séance, avec les énoncés d'exercices et la durée allouée à chaque séquence.
-- Le découpage en deux journées est un parcours conseillé, pas un horaire imposé : les supports restent ouverts après la formation.
+- Un diaporama de projection accompagne les chapitres en séance, avec les énoncés d'exercices.
+- Le programme répartit les chapitres sur deux journées ; les supports restent ouverts après la formation, pour revenir sur chaque notion à son rythme.
 - La formation est animée par un formateur ou une formatrice, qui peut intervenir en présentiel ou à distance.
 
 ## 7. Moyens
 
 - Neuf chapitres, une annexe "Glossaire et ressources" et la fiche Objectifs et points clés, en Markdown dans le dépôt public du cours.
 - Support complet en PDF assemblé à chaque version du cours, dans la section Releases du dépôt public ; la fiche Objectifs et points clés reste consultable en ligne.
-- Diaporama de projection pour les séances, reprenant les notions, les énoncés d'exercices et les durées.
+- Diaporama de projection pour les séances, reprenant les notions et les énoncés d'exercices.
 - Exercices et corrections formatives intégrés aux chapitres ; sujet du TP, L'entreprise et ses comptes, distribué avec le cours.
 - Python 3.10 ou plus récent et un éditeur ; les exercices et le TP n'utilisent que la bibliothèque standard.
 - Outil d'évaluation en ligne / LMS pour le QCM évaluatif.
@@ -153,5 +153,5 @@ Les chapitres sont numérotés dans l'ordre de progression ; l'annexe porte un `
 ## 11. Mise à jour
 
 - Dernière mise à jour du syllabus : 7 décembre 2026.
-- Version du cours : v0.3.12.
+- Version du cours : v0.3.15.
 - Référentiel RNCP consulté le 7 décembre 2026 : https://www.francecompetences.fr/recherche/rncp/37873/.
