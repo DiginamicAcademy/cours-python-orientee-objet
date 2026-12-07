@@ -2,18 +2,12 @@
 
 # 06 - Les design patterns
 
-> Un design pattern n'est pas une bibliothèque à installer : c'est une réponse déjà
-> nommée à un problème que d'autres ont rencontré avant vous. Ce chapitre en ouvre
-> trois — Singleton, State, Factory Method — et l'exercice vous fait construire le
-> dernier, pas à pas ou entièrement seul.
-
-**Durée** ≈ 60 min (lecture ≈ 25 min + atelier 30 min + réflexion) · **Prérequis** : [chapitre 03 — abstraction et héritage](03-poo-concepts-avances.md), [chapitre 05 — lever une exception](05-les-exceptions.md)
-
-> 📖 Vocabulaire et acronymes : [glossaire du cours](A-Glossaire-et-ressources.md).
-
----
-
 ## Objectifs
+
+Un design pattern n'est pas une bibliothèque à installer : c'est une réponse déjà
+nommée à un problème que d'autres ont rencontré avant vous. Ce chapitre en ouvre
+trois — Singleton, State, Factory Method — et l'exercice vous fait construire le
+dernier, pas à pas ou entièrement seul.
 
 À l'issue de ce chapitre, vous serez capable de :
 
@@ -21,6 +15,8 @@
 - **Reconnaître** le Singleton et le pattern State dans du code existant.
 - **Écrire** une factory avec `@classmethod` qui refuse les paramètres invalides.
 - **Choisir** entre instancier une classe directement et passer par une méthode de création.
+
+> 📖 Vocabulaire et acronymes : [glossaire du cours](A-Glossaire-et-ressources.md).
 
 ---
 
@@ -729,66 +725,6 @@ traiter de votre côté :
   un `@classmethod` qui reçoit `cls`.
 - Le bénéfice d'une factory n'est pas de créer des objets — c'est de **centraliser les
   règles de création**, donc de ne les changer qu'à un seul endroit.
-
----
-
-## 🧠 Vérifiez vos acquis
-
-*Formatif, jamais noté. Répondez sans relire le chapitre. Les réponses se déplient juste après le séparateur : ce qui compte est de repérer où vous vacillez, pas de faire 5 sur 5.*
-
-**1.** Qu'est-ce qu'un design pattern, exactement ?
-
-- A. Une réponse générique et documentée à un problème de conception qui revient souvent dans un contexte donné
-- B. Une bibliothèque installable qui implémente les comportements les plus fréquents d'un projet
-- C. Un gabarit de projet imposé par le GoF, dont les vingt-trois fichiers se recopient
-- D. Une convention de nommage des classes, apparue dans les années 1960 en architecture
-
-**2.** Dans le code du Singleton, quel mécanisme empêche la création d'une seconde instance ?
-
-- A. Le constructeur `__init__`, qui refuse les arguments lors du second appel
-- B. La méthode `__new__`, qui renvoie l'instance déjà stockée dans `_instance` au lieu d'en fabriquer une neuve
-- C. L'attribut `_instance`, que Python protège en écriture une fois qu'il est rempli
-- D. Le décorateur `@staticmethod`, qui limite la classe à un seul appel par exécution
-
-**3.** Le pattern State répond surtout à quel inconvénient ?
-
-- A. Des classes filles trop nombreuses, que l'on regroupe dans une seule classe mère
-- B. Un contexte qui devrait tester son état dans chaque méthode pour savoir quoi faire
-- C. Des objets trop lourds à créer, que l'on met en cache dans l'état courant
-- D. Une hiérarchie d'héritage trop profonde, que l'on remplace par des exceptions
-
-**4.** Pourquoi `from_factory` est-elle écrite en `@classmethod` et non en `@staticmethod` ?
-
-- A. Parce qu'elle reçoit `cls` et peut renvoyer `cls(*args)`, y compris depuis une classe fille
-- B. Parce qu'une méthode statique n'a pas le droit d'appeler le constructeur de sa classe
-- C. Parce que le pattern Factory Method l'impose dans le catalogue du GoF, en Python comme ailleurs
-- D. Parce que la méthode doit être appelée depuis l'objet, et non depuis la classe
-
-**5.** *Question ouverte (4 lignes).* Votre application doit s'assurer qu'un seul objet `Connexion` existe, et doit pouvoir créer indifféremment un `CompteCourant` ou un `CompteEpargne` selon une donnée lue dans un fichier de configuration. Nommez le pattern adapté à chacun des deux besoins, puis expliquez en une phrase ce que le second n'apporte pas au premier.
-
----
-
-<details>
-<summary>Vérifier ses réponses</summary>
-
-### Réponses
-
-**1. A.** Un pattern est une solution **générique, réutilisable et documentée** à un problème récurrent — d'où l'intérêt d'un langage commun entre développeurs.
-**Pourquoi :** le chapitre insiste sur le caractère générique de la réponse ; un pattern ne se livre pas comme un code à coller, et le GoF est un catalogue de 23 patterns, pas un gabarit de projet.
-
-**2. B.** `__new__` précède `__init__` : c'est elle qui fabrique l'objet. En la détournant, on retourne l'instance existante au lieu d'en créer une nouvelle.
-**Pourquoi :** `_instance` n'est qu'un stockage ; rien en Python n'interdit son écriture, et ce n'est pas `__init__` qui décide de l'existence de l'objet.
-
-**3. B.** Sans State, le contexte porte des tests d'état dans chacune de ses méthodes ; avec State, il délègue à l'objet « état courant ».
-**Pourquoi :** c'est l'exemple du chapitre — la sonnerie garde une propriété privée de son état et une méthode pour le changer, et n'a plus à savoir dans quel état elle se trouve.
-
-**4. A.** `@classmethod` reçoit `cls`, la classe sur laquelle l'appel a été fait : `cls(*args)` construit le bon type, et la factory n'a pas à être réécrite dans chaque fille.
-**Pourquoi :** c'est ce qui distingue les deux décorateurs (chapitre 02) et ce qui rend la factory générique ; les autres réponses prêtent au GoF ou à Python des interdictions qui n'existent pas.
-
-**5.** Attendu : **Singleton** pour `Connexion` (une seule ressource partagée, accès global), **Factory Method** pour les comptes (un point d'entrée unique qui choisit la classe à instancier selon la configuration). Écart attendu : la factory centralise la **création de plusieurs types** d'objets, elle ne dit rien du **nombre** d'instances créées — appeler deux fois la factory produit deux objets, là où le Singleton garantit l'unicité.
-**Pourquoi :** les deux patterns sont tous les deux « créationnels » mais ne règlent pas la même chose : l'un borne l'existence à une instance, l'autre uniformise le point d'entrée de création.
-
-</details>
 
 ---
 

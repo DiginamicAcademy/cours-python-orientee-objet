@@ -2,18 +2,12 @@
 
 # 03 - Programmation orientée objet : concepts avancés
 
-> Quatre notions transforment une collection de classes en architecture : l'héritage
-> pour ne pas répéter, la visibilité et l'encapsulation pour protéger, la surcharge
-> pour adapter, l'abstraction pour imposer un contrat. Chacune a son utilité, et
-> chacune son piège.
-
-**Durée** ≈ 65 min (lecture ≈ 40 min + atelier 20 min + réflexion) · **Prérequis** : [chapitre 02 — les briques de base](02-poo-introduction.md)
-
-> 📖 Vocabulaire et acronymes : [glossaire du cours](A-Glossaire-et-ressources.md).
-
----
-
 ## Objectifs
+
+Quatre notions transforment une collection de classes en architecture : l'héritage
+pour ne pas répéter, la visibilité et l'encapsulation pour protéger, la surcharge
+pour adapter, l'abstraction pour imposer un contrat. Chacune a son utilité, et
+chacune son piège.
 
 À l'issue de ce chapitre, vous serez capable de :
 
@@ -21,6 +15,8 @@
 - **Appliquer** les trois niveaux de visibilité et écrire une classe encapsulée avec `@property`.
 - **Surcharger** une méthode héritée pour adapter son comportement.
 - **Déclarer** une classe abstraite avec le module `abc` et distinguer abstraction et surcharge.
+
+> 📖 Vocabulaire et acronymes : [glossaire du cours](A-Glossaire-et-ressources.md).
 
 ---
 
@@ -328,66 +324,6 @@ du chapitre 02 ne couvrait pas : une valeur négative ou nulle doit être refus
   et exiger une implémentation.
 - Une méthode qui affiche ne se réutilise pas dans une expression : retournez une
   valeur, laissez l'appelant afficher.
-
----
-
-## 🧠 Vérifiez vos acquis
-
-*Formatif, jamais noté. Répondez sans relire le chapitre. Les réponses se déplient juste après le séparateur : ce qui compte est de repérer où vous vacillez, pas de faire 5 sur 5.*
-
-**1.** Une classe fille définit son propre `__init__` sans appeler `super().__init__(...)`. Qu'observe-t-on ?
-
-- A. Les méthodes de la mère deviennent inaccessibles depuis la fille, car l'héritage est rompu
-- B. Les propriétés créées par la mère n'existent pas, et une méthode qui les lit lève une `AttributeError`
-- C. Python appelle le constructeur de la mère automatiquement, avec les mêmes arguments
-- D. Une `TypeError` immédiate à la définition de la classe fille, ce qui force à écrire `super()`
-
-**2.** Quelle est la différence réelle, en Python, entre `_age` et `__solde` ?
-
-- A. Aucune : les deux sont des conventions de style sans effet sur l'accès depuis l'extérieur
-- B. `_age` bloque l'accès depuis les classes filles, `__solde` l'autorise
-- C. `_age` est une convention laissant l'accès possible ; `__solde` est renommé en `_Visibility__solde` et n'est pas atteignable sous ce nom
-- D. `_age` est accessible seulement dans le même module, `__solde` seulement dans la classe
-
-**3.** Un setter `nom` contenant `self.nom = valeur` provoque…
-
-- A. Une `RecursionError`, car le setter rappelle lui-même sans fin
-- B. Une `AttributeError`, car la propriété n'existe pas encore à ce moment
-- C. L'affectation attendue, Python sachant éviter l'appel récursif d'un property
-- D. Une `TypeError`, car un setter ne peut pas recevoir la valeur en paramètre
-
-**4.** On retire le décorateur `@abstractmethod` de `Utilisateur` tout en gardant l'héritage de `ABC`. Que devient la classe ?
-
-- A. Elle reste abstraite, car hériter de `ABC` suffit à interdire l'instanciation
-- B. Elle devient instanciable, car sans méthode abstraite rien n'interdit la création d'un objet
-- C. Elle provoque une erreur à l'importation du module, le mélange étant interdit
-- D. Elle devient une interface, ce qui en Python exige `ABC` sans méthode concrète
-
-**5.** *Question ouverte (4 lignes).* Pour un gestionnaire de forms, on vous demande : une classe `Forme` dont on ne doit pas pouvoir créer d'objet, une méthode `surface()` que chaque forme devra fournir, et une `Rectangle` qui calcule sa surface. Écrivez en prose les éléments à placer dans chaque classe (héritages, décorateurs, méthodes), puis dites pourquoi `Forme` doit être abstraite plutôt que simplement déconseillée à l'instanciation.
-
----
-
-<details>
-<summary>Vérifier ses réponses</summary>
-
-### Réponses
-
-**1. B.** L'héritage des méthodes subsiste, mais l'initialisation de la mère n'est jamais exécutée : `self.nom` n'existe pas, et `get_full_name()` lève une `AttributeError`.
-**Pourquoi :** `super().__init__(...)` n'est pas automatique ; il rejoue explicitement la création des propriétés de la mère.
-
-**2. C.** `_age` reste lisible et écrivable depuis l'extérieur : le `_` est une convention d'usage. `__solde` est renommé (name mangling) en `_Visibility__solde`, et `visibilité.__solde` lève une `AttributeError`.
-**Pourquoi :** le chapitre insiste sur la particularité de Python — seul `__` a un effet effectif ; c'est ce qu'illustre `user._User__nom`, qui « fonctionne mais est une mauvaise pratique ».
-
-**3. A.** Écrire `self.nom = valeur` dans le setter déclenche à nouveau le setter : récursion jusqu'à la `RecursionError`.
-**Pourquoi :** la propriété `nom` **est** ce setter. La bonne écriture est l'affectation de l'attribut caché, `self.__nom = valeur`.
-
-**4. B.** Une classe héritant de `ABC` sans aucune méthode abstraite s'instancie normalement : c'est la présence d'une méthode abstraite qui bloque l'instanciation.
-**Pourquoi :** d'où la règle du chapitre — pour rendre une classe abstraite, il lui faut **au moins une** méthode décorée `@abstractmethod`, en plus de l'héritage de `ABC`.
-
-**5.** Attendu : `class Forme(ABC)`, avec au moins une méthode `surface()` décorée `@abstractmethod` (corps `pass`) ; `class Rectangle(Forme)` qui implémente `surface()` avec son calcul propre, et qui porte ses propres attributs (`largeur`, `hauteur`) dans son constructeur. Justification attendue : une forme sans type n'a pas de surface calculable — autoriser `Forme()` reviendrait à laisser créer des objets inertes, là où l'abstraction rend l'erreur impossible à l'exécution au lieu de la déconseiller.
-**Pourquoi :** c'est exactement l'argument du chapitre contre les « objets amalgame » : une classe abstraite n'est pas un conseil, c'est une interdiction d'instanciation assortie d'un contrat d'implémentation.
-
-</details>
 
 ---
 

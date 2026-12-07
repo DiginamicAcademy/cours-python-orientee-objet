@@ -2,18 +2,12 @@
 
 # 04 - Les dataclasses
 
-> Une classe qui ne fait que porter des données, c'est quatre méthodes recopiées à
-> chaque fois : `__init__`, `__repr__`, `__eq__`, et parfois `__hash__`. Les
-> dataclasses écrivent ces répétitions à votre place — sans supprimer les règles de
-> validation, comme le montrera l'exercice.
-
-**Durée** ≈ 45 min (lecture ≈ 15 min + atelier 25 min + réflexion) · **Prérequis** : [chapitre 02 — les briques de base](02-poo-introduction.md), [chapitre 03 — encapsulation](03-poo-concepts-avances.md)
-
-> 📖 Vocabulaire et acronymes : [glossaire du cours](A-Glossaire-et-ressources.md).
-
----
-
 ## Objectifs
+
+Une classe qui ne fait que porter des données, c'est quatre méthodes recopiées à
+chaque fois : `__init__`, `__repr__`, `__eq__`, et parfois `__hash__`. Les
+dataclasses écrivent ces répétitions à votre place — sans supprimer les règles de
+validation, comme le montrera l'exercice.
 
 À l'issue de ce chapitre, vous serez capable de :
 
@@ -21,6 +15,8 @@
 - **Écrire** une dataclass annotée, avec une valeur par défaut et une propriété de classe.
 - **Utiliser** `__post_init__` pour exécuter un traitement à la construction.
 - **Combiner** dataclass et encapsulation quand une valeur doit être contrôlée.
+
+> 📖 Vocabulaire et acronymes : [glossaire du cours](A-Glossaire-et-ressources.md).
 
 ---
 
@@ -304,66 +300,6 @@ traiter de votre côté :
   ne l'est pas.
 - Une dataclass **ne protège rien** : dès qu'une valeur doit être contrôlée, on garde
   le champ privé et on écrit la règle dans un setter.
-
----
-
-## 🧠 Vérifiez vos acquis
-
-*Formatif, jamais noté. Répondez sans relire le chapitre. Les réponses se déplient juste après le séparateur : ce qui compte est de repérer où vous vacillez, pas de faire 5 sur 5.*
-
-**1.** Que génère automatiquement un `@dataclass` sur une classe déclarée avec des champs annotés ?
-
-- A. Un constructeur, un affichage lisible et une comparaison, soit `__init__`, `__repr__` et `__eq__`
-- B. Un constructeur et un destructeur, afin de libérer la mémoire des objets de données
-- C. Une validation automatique des types déclarés, qui refuse une valeur mal typée
-- D. Une immuabilité par défaut, qui interdit de modifier un champ après la création
-
-**2.** Pourquoi écrire `nombre_instance: ClassVar[int] = 0` plutôt que `nombre_instance: int = 0` ?
-
-- A. Parce que `ClassVar` interdit l'écriture de la propriété depuis une instance
-- B. Parce que sans `ClassVar`, la dataclass en ferait un champ exigé par le constructeur
-- C. Parce que `ClassVar` est obligatoire dès qu'une classe possède une propriété de classe
-- D. Parce que `ClassVar` rend le compteur plus rapide à incrémenter que `self`
-
-**3.** Dans une dataclass, où placer le comptage des instances créées ?
-
-- A. Dans le constructeur généré, en ajoutant une ligne après les affectations
-- B. Dans `__post_init__`, appelée par la dataclass après le remplissage des champs
-- C. Dans `__repr__`, puisque c'est la méthode qui affiche les objets
-- D. Dans une méthode `@staticmethod`, appelée manuellement par l'appelant à chaque création
-
-**4.** Une dataclass déclare `age: int`. On passe `Contact(..., age="vingt")`. Que se passe-t-il ?
-
-- A. Une `TypeError` est levée, l'annotation étant vérifiée à l'exécution
-- B. L'objet est créé avec `age` égal à `"vingt"` : l'annotation documente, elle ne valide pas
-- C. La valeur est convertie automatiquement, comme le ferait `int("vingt")`
-- D. Le constructeur généré refuse la création et retourne `None` silencieusement
-
-**5.** *Question ouverte (4 lignes).* Vous stockez dans une dataclass un numéro de téléphone qui doit comporter exactement 10 chiffres. Décrivez où vous placez la règle, ce que vous déclarez comme champ, et ce que vous changez dans le constructeur pour que la règle s'applique **aussi** à la création. Une phrase par point.
-
----
-
-<details>
-<summary>Vérifier ses réponses</summary>
-
-### Réponses
-
-**1. A.** Le décorateur écrit `__init__` (remplir les champs), `__repr__` (affichage lisible) et `__eq__` (comparaison champ à champ).
-**Pourquoi :** c'est la définition donnée au chapitre — la dataclass supprime la répétition de ces méthodes, et rien de plus.
-
-**2. B.** Sans `ClassVar`, l'annotation est lue comme un champ : le constructeur généré exigerait un argument `nombre_instance`, et chaque objet recevrait sa propre valeur.
-**Pourquoi :** `ClassVar` dit exactement l'inverse d'un champ : « ceci appartient à la classe ». Les autres réponses prêtent à `ClassVar` des pouvoirs de contrôle ou de performance qu'il n'a pas.
-
-**3. B.** `__post_init__` est le crochet prévu pour un traitement d'après-construction ; c'est ce que fait l'exemple du chapitre.
-**Pourquoi :** on ne peut pas écrire dans un constructeur généré, et `__repr__` n'est pas un lieu d'initialisation ; une méthode statique appelée à la main serait oubliée à la première instanciation.
-
-**4. B.** Les annotations de types ne sont pas vérifiées à l'exécution par la dataclass : `"vingt"` est accepté tel quel.
-**Pourquoi :** d'où la section IV — une dataclass ne contrôle rien ; si la valeur doit être contrainte, c'est un setter (ou `__post_init__`) qui porte la règle.
-
-**5.** Attendu : un champ privé (`_telephone: str`) dans la dataclass ; la règle (10 caractères et `isdigit()`) écrite dans un setter `@telephone.setter` ; et, pour qu'elle s'applique à la création, le passage par la propriété — donc `__post_init__` qui réaffecte `self.telephone = self._telephone`, ou l'abandon de la dataclass au profit d'un `__init__` classique écrivant `self.telephone = telephone`.
-**Pourquoi :** c'est la limite montrée au chapitre : le constructeur généré écrit dans l'attribut, donc il court-circuite le setter ; soit on rejoue l'affectation par la propriété après construction, soit on reprend la main sur le constructeur.
-
-</details>
 
 ---
 

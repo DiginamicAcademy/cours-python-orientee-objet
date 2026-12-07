@@ -2,18 +2,12 @@
 
 # 01 - Concepts et principes de programmation
 
-> Vous savez déjà écrire des programmes à l'impérative : des variables, des fonctions,
-> des conditions. Ce cours change de point de vue. Avant d'ouvrir l'éditeur, on
-> regarde **ce qui rend un code facile à faire vivre** — et ce que la programmation
-> orientée objet apporte pour y parvenir.
-
-**Durée** ≈ 30 min (lecture ≈ 18 min + atelier 6 min + réflexion) · **Prérequis** : cours Python impératif (variables, types, fonctions, structures de contrôle)
-
-> 📖 Vocabulaire et acronymes : [glossaire du cours](A-Glossaire-et-ressources.md).
-
----
-
 ## Objectifs
+
+Vous savez déjà écrire des programmes à l'impérative : des variables, des fonctions,
+des conditions. Ce cours change de point de vue. Avant d'ouvrir l'éditeur, on
+regarde **ce qui rend un code facile à faire vivre** — et ce que la programmation
+orientée objet apporte pour y parvenir.
 
 À l'issue de ce chapitre, vous serez capable de :
 
@@ -21,6 +15,8 @@
 - **Justifier** le choix de la POO par rapport à une écriture purement impérative.
 - **Nommer** les cinq principes SOLID et les résumer en une phrase chacun.
 - **Reconnaître** les principes **KISS** (Keep It Simple, Stupid), **DRY** (Don't Repeat Yourself), **YAGNI** (You Aren't Gonna Need It) et la loi de Demeter dans un code existant.
+
+> 📖 Vocabulaire et acronymes : [glossaire du cours](A-Glossaire-et-ressources.md).
 
 ---
 
@@ -166,66 +162,6 @@ dans ce chapitre.
   existant : ce sont des diagnostics, pas des dogmes.
 - Un programme qui marche n'est pas un programme réussi : il doit rester
   **compréhensible et modifiable**.
-
----
-
-## 🧠 Vérifiez vos acquis
-
-*Formatif, jamais noté. Répondez sans relire le chapitre. Les réponses se déplient juste après le séparateur : ce qui compte est de repérer où vous vacillez, pas de faire 4 sur 4.*
-
-**1.** Qu'est-ce qui distingue fondamentalement une écriture orientée objet d'une écriture impérative ?
-
-- A. Le découpage du programme par objets portant données et comportements, au lieu d'une suite d'instructions sur un état
-- B. L'usage obligatoire de bibliothèques externes et de fichiers de configuration séparés
-- C. Le remplacement des variables par des constantes globales partagées entre tous les modules
-- D. Une vitesse d'exécution supérieure, parce que le code objet est compilé avant d'être lancé
-
-**2.** Une classe `Utilisateur` contient la logique de création du compte **et** l'écriture de logs dans un fichier. Quel principe SOLID est ici mis à mal ?
-
-- A. Le principe O (Open/Closed), parce que la classe pourrait être étendue sans être modifiée
-- B. Le principe D (Dependency Inversion), parce que la classe dépend d'une abstraction
-- C. Le principe S (Single Responsibility), parce que la classe cumule deux rôles distincts
-- D. Le principe I (Interface Segregation), parce que la classe n'implémente aucune interface
-
-**3.** Un collègue ajoute « pour la suite » un paramètre, deux branches conditionnelles et une classe utilitaire que rien n'utilise aujourd'hui. Quel principe est visé ?
-
-- A. KISS, parce que la simplicité est une force
-- B. YAGNI, parce qu'il n'ajoutez que ce qui est nécessaire
-- C. DRY, parce qu'il ne faut pas répéter du code identique
-- D. La loi de Demeter, parce qu'une classe ne parle qu'à ses proches
-
-**4.** Pourquoi la loi de Demeter recommande-t-elle de ne parler qu'à ses proches collaborateurs ?
-
-- A. Pour réduire le couplage entre composants et rendre le système plus robuste
-- B. Pour accélérer l'exécution en évitant les appels de méthode trop profonds
-- C. Pour rendre le code plus court et donc plus simple à relire le lendemain
-- D. Pour empêcher les classes filles d'écraser les méthodes héritées
-
-**5.** *Question ouverte (3-4 lignes).* Reprenez le script impératif auquel vous avez pensé dans l'atelier du début du chapitre. Nommez deux entités pertinentes à extraire en classes, et dites pour chacune une donnée et un comportement. Justifiez brièvement pourquoi ce découpage vous paraît naturel.
-
----
-
-<details>
-<summary>Vérifier ses réponses</summary>
-
-### Réponses
-
-**1. A.** La différence de fond est l'axe de découpage : par objets (données + comportements) plutôt que par instructions successives sur un état.
-**Pourquoi :** le chapitre oppose le raisonnement en verbes (impératif) au raisonnement en noms (objet) ; les deux paradigmes cohabitent, seule l'organisation logique change.
-
-**2. C.** Le principe S (Single Responsibility) est violé : la classe a deux raisons de changer, la gestion du compte et la stratégie de log.
-**Pourquoi :** « une classe ne doit avoir qu'un seul rôle » ; séparer les deux permet de faire évoluer l'une sans toucher l'autre.
-
-**3. B.** YAGNI : on n'ajoute pas ce dont on n'a pas encore besoin.
-**Pourquoi :** anticiper des fonctionnalités hypothétiques ajoute de la complexité et rend le code plus fragile — même si le code « ne gêne personne » en apparence.
-
-**4. A.** La loi de Demeter limite le couplage : une chaîne d'appels longue casse dès qu'un maillon intermédiaire change.
-**Pourquoi :** le chapitre la présente comme un moyen de diminuer le couplage entre les composants et de renforcer la robustesse du système, pas comme une question de performance.
-
-**5.** Attendu : deux entités nommées par des noms (pas des verbes), chacune décrite par une donnée portée et un comportement disponible, avec un critère de découpage explicite — ce qui change ensemble est regroupé, ce qui change séparément est séparé.
-**Pourquoi :** c'est la traduction concrète du passage des verbes aux noms ; un découpage se justifie par la responsabilité de chaque entité, pas par le nombre de lignes.
-
-</details>
 
 ---
 

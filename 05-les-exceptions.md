@@ -2,18 +2,12 @@
 
 # 05 - Les exceptions
 
-> Une division par zéro, un fichier absent, une saisie au lieu d'un nombre : le
-> programme ne doit pas mourir là-dessus, et il ne doit pas le cacher non plus.
-> Ce chapitre donne le vocabulaire et la mécanique pour traiter l'erreur imprévue
-> comme un cas normal du programme.
-
-**Durée** ≈ 65 min (lecture ≈ 25 min + atelier 35 min + réflexion) · **Prérequis** : [chapitre 03 — encapsulation et validation](03-poo-concepts-avances.md)
-
-> 📖 Vocabulaire et acronymes : [glossaire du cours](A-Glossaire-et-ressources.md).
-
----
-
 ## Objectifs
+
+Une division par zéro, un fichier absent, une saisie au lieu d'un nombre : le
+programme ne doit pas mourir là-dessus, et il ne doit pas le cacher non plus.
+Ce chapitre donne le vocabulaire et la mécanique pour traiter l'erreur imprévue
+comme un cas normal du programme.
 
 À l'issue de ce chapitre, vous serez capable de :
 
@@ -21,6 +15,8 @@
 - **Capturer** une exception avec `try` / `except`, avec ou sans message.
 - **Lever** une exception explicite avec `raise` au bon moment.
 - **Garantir** une libération de ressource avec `finally` et **nommer** les exceptions usuelles.
+
+> 📖 Vocabulaire et acronymes : [glossaire du cours](A-Glossaire-et-ressources.md).
 
 ---
 
@@ -387,66 +383,6 @@ def __init__(self, message="La valeur ne peut pas être négative."):
   sécurité qui ne se pose qu'en loggeant l'erreur.
 - Distinguer « pas de résultat » d'un « résultat nul » : `if resultat is not None:`
   plutôt que `if resultat:`.
-
----
-
-## 🧠 Vérifiez vos acquis
-
-*Formatif, jamais noté. Répondez sans relire le chapitre. Les réponses se déplient juste après le séparateur : ce qui compte est de repérer où vous vacillez, pas de faire 5 sur 5.*
-
-**1.** Un bloc `try` de cinq lignes lève une exception à la troisième. Que devient l'exécution ?
-
-- A. Les lignes 4 et 5 sont exécutées, puis le bloc `except` correspondant
-- B. Les lignes 4 et 5 sont ignorées et le bloc `except` du type correspondant est exécuté
-- C. Le programme s'arrête immédiatement, quel que soit le `except` écrit ensuite
-- D. Python rejoue le bloc `try` depuis le début, avec la correction apportée par l'`except`
-
-**2.** Pourquoi écrire `except FileNotFoundError` plutôt que `except Exception` autour d'un `open()` ?
-
-- A. Parce que `Exception` est une classe abstraite qu'il est interdit de capturer directement
-- B. Parce qu'un `except` large avale aussi les erreurs voisines non prévues et masque les vrais bugs
-- C. Parce que `FileNotFoundError` est la seule exception qu'un `open()` puisse jamais lever
-- D. Parce qu'un `except` précis est exécuté plus vite qu'un `except` général, ce qui compte en boucle
-
-**3.** Un bloc `finally` est présent autour d'un traitement de fichier. Quand ses instructions s'exécutent-elles ?
-
-- A. Uniquement quand une exception a été levée dans le `try`
-- B. Uniquement quand aucune exception n'a été levée dans le `try`
-- C. Dans tous les cas, qu'il y ait eu une exception, qu'elle ait été capturée ou non
-- D. Seulement si le bloc `except` s'est exécuté avec succès lui aussi
-
-**4.** Une classe `ValeurNegativeException` est déclarée sans hériter d'`Exception`. Que se passe-t-il au `raise` ?
-
-- A. Rien de particulier : Python accepte de lever n'importe quelle classe
-- B. Une `TypeError` est levée, car on ne peut lever que des instances dérivant de `BaseException`
-- C. Le `except ValeurNegativeException` la capture quand même, l'héritage n'étant qu'une convention
-- D. Une `SyntaxError` empêche le module d'être importé, la classe étant mal déclarée
-
-**5.** *Question ouverte (4 lignes).* Vous écrivez `lire_config(chemin)` qui lit un fichier JSON de configuration. Indiquez, en les nommant, les trois erreurs distinctes que l'appelant peut vouloir traiter différemment, et dites pour chacune quel `except` vous écririez. Terminez par ce que vous feriez du fichier ouvert, et avec quel bloc.
-
----
-
-<details>
-<summary>Vérifier ses réponses</summary>
-
-### Réponses
-
-**1. B.** Dès l'exception, le bloc `try` est abandonné : les lignes suivantes ne s'exécutent pas, et la main passe au `except` du type correspondant.
-**Pourquoi :** « les instructions placées dans le bloc `try` sont exécutées les premières. Si une exception est levée, le reste du bloc est ignoré et le bloc `except` est exécuté ».
-
-**2. B.** Un `except Exception` capture tout, y compris les `TypeError` et `NameError` d'à côté : le programme continue avec un état faux et le débogage devient difficile.
-**Pourquoi :** le chapitre recommande l'exception la plus spécifique possible, et ne permet le filet de sécurité que s'il **loggue** l'exception imprévue.
-
-**3. C.** Le bloc `finally` s'exécute quelle que soit la suite des événements — c'est précisément pour cela qu'on y met le nettoyage des ressources (`fichier.close()`).
-**Pourquoi :** un `except` n'est pas déclenché si aucune exception n'est levée ; seul `finally` garantit le passage, y compris quand l'exception se propage plus haut.
-
-**4. B.** `raise` n'accepte que des instances de classes dérivant de `BaseException` ; une classe qui n'en dérive pas provoque une `TypeError` au moment du `raise`.
-**Pourquoi :** toutes les exceptions héritent de `BaseException` ; c'est ce lien qui leur permet d'être levées et capturées par `except`.
-
-**5.** Attendu, avec des noms d'exceptions exactes et des traitements distincts : `FileNotFoundError` si le chemin est absent (créer un fichier par défaut, ou prévenir l'utilisateur) ; `json.JSONDecodeError` si le contenu n'est pas du JSON valide (signaler que le fichier est corrompu plutôt que de repartir de zéro) ; `PermissionError` si la lecture est refusée (demander l'accès, ne pas écraser). Pour le fichier ouvert : le refermer dans un bloc `finally`, ou — meilleure pratique vue au chapitre 07 — utiliser `with open(...)`, qui s'en charge.
-**Pourquoi :** ces trois échecs ont trois remédiations différentes ; les fondre dans un `except Exception` unique supprimerait le choix. Le `finally` est le bloc qui garantit la fermeture, `with` en est la forme condensée.
-
-</details>
 
 ---
 

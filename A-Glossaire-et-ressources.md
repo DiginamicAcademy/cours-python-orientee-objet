@@ -228,8 +228,7 @@ L'inventaire exhaustif est dans la documentation officielle (lien plus bas).
 ## Dans ce cours
 
 - Les exercices de chaque chapitre sont **intégrés aux chapitres 01 à 09**,
-  avec leur correction formative à déplier en fin de chapitre ; l'auto-évaluation
-  « Vérifiez vos acquis » clôture chaque chapitre.
+  avec leur correction formative à déplier en fin de chapitre.
 - Le **TP de fin de cours** est un rendu à part entière : il attend dans le
   dossier `tp/` du dépôt et mobilise tout le programme — héritage,
   encapsulation, design pattern, exceptions et JSON.

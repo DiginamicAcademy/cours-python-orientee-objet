@@ -2,18 +2,12 @@
 
 # 09 - Le JSON
 
-> Le JSON est ce qui permet à vos objets de survivre à la fin du programme : une
-> bibliothèque, un inventaire de jeu, une configuration, écrits dans un fichier que
-> n'importe quelle autre application saura lire. Ce chapitre ferme la boucle — et
-> l'exercice final mobilise tout le cours.
-
-**Durée** ≈ 55 min (lecture ≈ 20 min + atelier 30 min + réflexion) · **Prérequis** : [chapitre 07 — les fichiers](07-les-fichiers.md), [chapitre 08 — le CSV](08-le-csv.md)
-
-> 📖 Vocabulaire et acronymes : [glossaire du cours](A-Glossaire-et-ressources.md).
-
----
-
 ## Objectifs
+
+Le JSON est ce qui permet à vos objets de survivre à la fin du programme : une
+bibliothèque, un inventaire de jeu, une configuration, écrits dans un fichier que
+n'importe quelle autre application saura lire. Ce chapitre ferme la boucle — et
+l'exercice final mobilise tout le cours.
 
 À l'issue de ce chapitre, vous serez capable de :
 
@@ -21,6 +15,8 @@
 - **Nommer** les correspondances de types entre Python et JSON, et leurs limites.
 - **Sérialiser** une classe que vous avez écrite, avec un `to_dict` et un `from_dict`.
 - **Enchaîner** chargement en début de programme et sauvegarde à chaque modification.
+
+> 📖 Vocabulaire et acronymes : [glossaire du cours](A-Glossaire-et-ressources.md).
 
 ---
 
@@ -573,66 +569,6 @@ et `Goblin` / `Dragon` dérivent de `Monstre`. Le nom de chaque créature se dé
   sérialise que des dictionnaires.
 - Le fichier de sortie est l'**entrée** du prochain lancement : traitez l'absence du
   fichier, et tolérez une clé manquante.
-
----
-
-## 🧠 Vérifiez vos acquis
-
-*Formatif, jamais noté. Répondez sans relire le chapitre. Les réponses se déplient juste après le séparateur : ce qui compte est de repérer où vous vacillez, pas de faire 5 sur 5.*
-
-**1.** Vous voulez écrire un dictionnaire dans un fichier JSON. Quelle méthode utilisez-vous ?
-
-- A. `json.dumps()`, car c'est la méthode de sérialisation, puis on referme le fichier
-- B. `json.dump()`, car sans le `s` la méthode prend en charge l'objet fichier ouvert
-- C. `json.loads()`, car le fichier contient déjà du texte à convertir
-- D. `json.dump(data)`, qui crée le fichier tout seul, chemin compris
-
-**2.** `json.dumps({"a": (1, 2), "b": {1: "x"}})` puis `json.loads(...)` sur le résultat. Que retrouve-t-on ?
-
-- A. Exactement la même structure, le JSON conservant les types d'origine
-- B. Une liste à la place du tuple, et la clé `"1"` en texte au lieu de l'entier 1
-- C. Une `TypeError`, le tuple n'étant pas un type sérialisable
-- D. Une liste à la place du tuple, mais la clé entière restaurée telle quelle
-
-**3.** Un programme qui démarre appelle `json.load()` sur son fichier de configuration, qui n'a jamais été créé. Que se passe-t-il ?
-
-- A. Un dictionnaire vide est retourné, le fichier étant considéré comme vide
-- B. Une `FileNotFoundError` est levée, qu'il faut donc capturer au démarrage
-- C. Le fichier est créé automatiquement, prêt à recevoir la première sauvegarde
-- D. Une `JSONDecodeError`, le fichier absent étant illisible par définition
-
-**4.** Pourquoi une classe comme `Livre` ne se sérialise-t-elle pas directement en JSON ?
-
-- A. Parce que le JSON ne représente pas les méthodes, et ne connaît que ses propres types
-- B. Parce que les attributs d'instance sont privés et donc illisibles depuis `json`
-- C. Parce qu'il faut d'abord décorer la classe avec un `@dataclass`
-- D. Parce que `json.dump` refuse toute classe qui n'est pas définie dans le module principal
-
-**5.** *Question ouverte (4 lignes).* Votre bibliothèque enregistre ses livres dans `bibliotheque.json`. Vous renommez la clé `annee_publication` en `parution` dans le code, sans toucher au fichier existant. Décrivez ce qui se passe au chargement, puis ce que vous écririez pour que le programme survive aux deux formats, et nommez la méthode JSON qui lit une clé qui pourrait manquer.
-
----
-
-<details>
-<summary>Vérifier ses réponses</summary>
-
-### Réponses
-
-**1. B.** `dump` (sans `s`) prend un objet fichier ouvert et y écrit le JSON ; `dumps` produit une chaîne qu'il faudrait ensuite écrire soi-même.
-**Pourquoi :** le `s` signifie *string* ; `dump` ne crée pas le fichier, c'est `open()` qui le fait, d'où le `with` du chapitre.
-
-**2. B.** Le tuple ressort en **liste** (le JSON n'a pas de tuple) et les clés de dictionnaire sont nécessairement des **chaînes**, donc `1` devient `"1"`.
-**Pourquoi :** c'est la section IV.A — le JSON ne se souvient pas du type d'origine ; seule la valeur est conservée, pas sa représentation Python.
-
-**3. B.** `json.load` ouvre et lit : sans fichier, c'est une `FileNotFoundError` — jamais un dictionnaire vide ni une erreur de décodage.
-**Pourquoi :** c'est le premier lancement, cas normal de la vie d'un programme ; d'où le `try` / `except FileNotFoundError` de `charger_bibliotheque` dans l'exercice.
-
-**4. A.** Le JSON décrit des **données** : objets, tableaux, chaînes, nombres, booléens, `null`. Une classe porte aussi des méthodes, un type, une hiérarchie — rien de tout cela n'existe en JSON.
-**Pourquoi :** d'où `to_dict` / `from_dict`, qui décrivent explicitement ce qui part et ce qui revient ; `@dataclass` ne change rien à l'affaire (`json` ne la connaît pas non plus).
-
-**5.** Attendu : au chargement, `livre_data["annee_publication"]` lève une `KeyError` sur l'ancien fichier, car la clé n'existe plus dans le code — ou, selon le sens du renommage, `donnees["parution"]` lève une `KeyError` sur l'ancien fichier ; la parade est `donnees.get("parution", donnees.get("annee_publication", None))` (ou un `try/except KeyError`) pour accepter les deux écritures ; la méthode citée est `dict.get()`, qui retourne une valeur par défaut au lieu de lever.
-**Pourquoi :** le fichier JSON est un contrat entre deux exécutions du programme ; casser un nom de clé est un changement **cassant**, et `get()` est l'outil prévu pour tolérer une clé absente.
-
-</details>
 
 ---
 

@@ -1934,5 +1934,5 @@ Un fichier qui ne démarre pas ne peut pas être corrigé : lancez chaque scrip
 - Le CSV transporte un tableau de chaînes ; le JSON transporte un modèle, imbriqué.
 - Une classe ne se sérialise pas toute seule : `to_dict`, `from_dict`, et un fichier traité comme un contrat.
 
-Chaque chapitre se termine par « Vérifiez vos acquis » - formatif, jamais noté. Tout le vocabulaire est dans l'annexe `A-Glossaire-et-ressources.md`.
+Tout le vocabulaire est dans l'annexe `A-Glossaire-et-ressources.md`.
 

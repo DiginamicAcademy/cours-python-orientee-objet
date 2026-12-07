@@ -2,18 +2,14 @@
 
 # 02 - Programmation orientée objet : les briques de base
 
-> Une classe, un constructeur, des méthodes : trois mots suffisent à écrire votre
-> premier objet. Ce chapitre pose ces briques une par une, puis on les empile dans
-> un atelier de onze étapes. Les notions de la seconde moitié de l'atelier
-> (héritage, encapsulation, abstraction) sont détaillées au chapitre suivant :
-> faites les étapes 1 à 6 aujourd'hui, reprenez les étapes 7 à 11 après le
-> chapitre 03.
-
-**Durée** ≈ 95 min (lecture ≈ 35 min + atelier 50 min + réflexion) · **Prérequis** : [chapitre 01 — concepts et principes](01-concepts-et-principes-de-programmation.md)
-
----
-
 ## Objectifs
+
+Une classe, un constructeur, des méthodes : trois mots suffisent à écrire votre
+premier objet. Ce chapitre pose ces briques une par une, puis on les empile dans
+un atelier de onze étapes. Les notions de la seconde moitié de l'atelier
+(héritage, encapsulation, abstraction) sont détaillées au chapitre suivant :
+faites les étapes 1 à 6 aujourd'hui, reprenez les étapes 7 à 11 après le
+chapitre 03.
 
 À l'issue de ce chapitre, vous serez capable de :
 
@@ -528,66 +524,6 @@ assumés, à corriger de votre côté :
   sert de **factory**.
 - `__str__` décide de l'affichage, `__eq__` décide de la comparaison ; sans eux, Python
   affiche l'identité et compare l'identité.
-
----
-
-## 🧠 Vérifiez vos acquis
-
-*Formatif, jamais noté. Répondez sans relire le chapitre. Les réponses se déplient juste après le séparateur : ce qui compte est de repérer où vous vacillez, pas de faire 5 sur 5.*
-
-**1.** Que se passe-t-il si on écrit `self.nombre_instance += 1` dans le constructeur, là où le chapitre écrit `User.nombre_instance += 1` ?
-
-- A. Rien de visible : Python remonte à la classe quand l'attribut n'existe pas sur l'instance
-- B. Chaque objet crée sa propre propriété `nombre_instance` à 1, et le compteur de la classe ne bouge plus
-- C. Une `AttributeError` est levée, car la propriété statique n'a pas été déclarée sur l'objet
-- D. La classe entière est recréée à chaque instanciation, ce qui réinitialise le compteur
-
-**2.** Pourquoi une méthode de classe (`@classmethod`) convient-elle mieux qu'une méthode statique pour servir de factory ?
-
-- A. Parce qu'elle reçoit `cls` et peut créer l'instance sans connaître le nom littéral de la classe
-- B. Parce qu'elle est plus rapide : elle évite la création de l'objet `self` à chaque appel
-- C. Parce qu'une méthode statique ne peut pas du tout retourner un objet de sa classe
-- D. Parce qu'elle est automatiquement appelée par Python lorsqu'on instancie la classe
-
-**3.** Une classe `Compte` ne définit ni `__str__` ni `__repr__`. Que affiche `print(mon_compte)` ?
-
-- A. La liste des attributs d'instance, sous la forme d'un dictionnaire
-- B. Le nom de la classe suivi de l'emplacement mémoire de l'objet, du type `<__main__.Compte object at 0x...>`
-- C. Une `TypeError`, car Python exige une méthode d'affichage pour toute classe
-- D. La chaîne vide, tant qu'aucune méthode magique n'a été implémentée
-
-**4.** Deux instances `Youtuber("A", 100)` et `Youtuber("B", 100)` sont créées avec le `__eq__` du chapitre. Que renvoie `a == b` ?
-
-- A. False, car les noms de chaîne diffèrent et l'identité des objets aussi
-- B. True, car `__eq__` ne compare que `nb_abonnes`, et il est identique ici
-- C. True, car deux objets créés dans le même module sont toujours égaux
-- D. False, car Python compare d'abord l'identité quel que soit le `__eq__` défini
-
-**5.** *Question ouverte (3-4 lignes).* Pour un jeu, vous voulez un compteur global du nombre de joueurs créés, une fonction utilitaire qui formate un pseudo sans toucher à un objet, et une entrée `Joueur.from_pseudo("...")` qui crée le joueur. Répartissez ces trois éléments entre propriété d'instance, propriété statique, méthode d'instance, `@staticmethod` et `@classmethod`, et justifiez chaque choix en une demi-phrase.
-
----
-
-<details>
-<summary>Vérifier ses réponses</summary>
-
-### Réponses
-
-**1. B.** `self.nombre_instance += 1` lit la valeur de la classe (1 pour 0 au premier tour) puis écrit le résultat **sur l'instance** : chaque objet se retrouve avec son propre compteur à 1, et `User.nombre_instance` reste à 0.
-**Pourquoi :** la propriété statique appartient à la classe ; y toucher par `self` crée une propriété d'instance qui masque la propriété de classe sans la mettre à jour.
-
-**2. A.** `@classmethod` reçoit `cls`, la classe sur laquelle l'appel a été fait : la factory peut écrire `return cls(...)` et fonctionne telle quelle depuis une classe fille.
-**Pourquoi :** c'est précisément ce que fait `create_zizou` dans le chapitre ; une méthode statique devrait citer le nom littéral de la classe et casserait dès l'apparition d'une sous-classe.
-
-**3. B.** Sans `__str__` ni `__repr__`, Python retombe sur l'affichage par défaut : le module, le nom de la classe et l'adresse de l'objet.
-**Pourquoi :** c'est ce que l'on compare dans le chapitre sur les dataclasses — l'affichage d'un objet ordinaire est peu intelligible, d'où `__str__` ou la dataclass.
-
-**4. B.** `__eq__` a été redéfini pour comparer `nb_abonnes` seulement : les deux objets ont 100 abonnés, ils sont donc égaux au sens de la classe.
-**Pourquoi :** redéfinir `__eq__` remplace la comparaison par identité ; le nom de chaîne n'entre pas dans la règle choisie.
-
-**5.** Attendu : compteur global en **propriété statique** (incrémentée dans `__init__` sur le nom de la classe) ; formatage du pseudo en **`@staticmethod`** (aucun besoin de l'objet ni de la classe) ; `from_pseudo` en **`@classmethod`** (elle construit une instance, donc a besoin de `cls`). Une justification vaut même si l'élève garde le formatage en fonction hors classe : ce qui est attendu est le critère — « ai-je besoin de l'objet, de la classe, ou de rien ? ».
-**Pourquoi :** le chapitre range les trois outils selon ce qu'ils reçoivent — `self`, `cls`, ou rien — et non selon ce qu'ils calculent.
-
-</details>
 
 ---
 

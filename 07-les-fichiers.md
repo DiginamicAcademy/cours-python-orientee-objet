@@ -2,18 +2,12 @@
 
 # 07 - Les fichiers
 
-> Tant que les données vivent dans une variable, elles meurent avec le programme. Ce
-> chapitre donne les gestes de base : ouvrir, lire, écrire, refermer — et surtout
-> comprendre comment un fichier est réellement stocké, pour ne plus être surpris par
-> un retour à la ligne.
-
-**Durée** ≈ 60 min (lecture ≈ 25 min + atelier 30 min) · **Prérequis** : [chapitre 05 — les exceptions](05-les-exceptions.md)
-
-> 📖 Vocabulaire et acronymes : [glossaire du cours](A-Glossaire-et-ressources.md).
-
----
-
 ## Objectifs
+
+Tant que les données vivent dans une variable, elles meurent avec le programme. Ce
+chapitre donne les gestes de base : ouvrir, lire, écrire, refermer — et surtout
+comprendre comment un fichier est réellement stocké, pour ne plus être surpris par
+un retour à la ligne.
 
 À l'issue de ce chapitre, vous serez capable de :
 
@@ -21,6 +15,8 @@
 - **Garantir** la fermeture d'un fichier avec `with`.
 - **Déplacer** le curseur avec `seek()` et `tell()`, et lire ligne par ligne.
 - **Expliquer** l'encodage et la gestion universelle des fins de ligne.
+
+> 📖 Vocabulaire et acronymes : [glossaire du cours](A-Glossaire-et-ressources.md).
 
 ---
 
@@ -369,66 +365,6 @@ l'ordre — chacune réutilise ce que la précédente a écrit.
   chaînes.
 - Un fichier n'est que des octets : **précisez l'encodage**, et sachez que Python
   convertit les fins de ligne sauf si vous posez `newline=""`.
-
----
-
-## 🧠 Vérifiez vos acquis
-
-*Formatif, jamais noté. Répondez sans relire le chapitre. Les réponses se déplient juste après le séparateur : ce qui compte est de repérer où vous vacillez, pas de faire 5 sur 5.*
-
-**1.** Un fichier de dix lignes est ouvert en mode `w` dans un `with`, et rien n'y est écrit. Que devient le fichier à la sortie du bloc ?
-
-- A. Il reste inchangé, puisqu'aucune écriture n'a eu lieu
-- B. Il est vidé, car le mode `w` écrase le contenu dès l'ouverture
-- C. Il est supprimé du disque, aucune écriture n'ayant validé sa présence
-- D. Il est recopié dans le buffer, puis restauré à la fermeture du fichier
-
-**2.** Pourquoi `with open(...) as f` est-il préféré à `f = open(...)` suivi de `f.close()` ?
-
-- A. Parce qu'il ferme le fichier même si une exception est levée dans le bloc
-- B. Parce qu'il évite la lecture du fichier en mémoire, ce qui le rend plus rapide
-- C. Parce qu'il autorise le mode `w` sans écraser le contenu existant
-- D. Parce qu'il applique automatiquement l'encodage `utf-8` à la lecture
-
-**3.** `readlines()` sur un fichier de trois lignes renvoie…
-
-- A. Une chaîne unique contenant tout le contenu, avec les `\n` conservés
-- B. Une liste de trois chaînes, chacune se terminant par son `\n`
-- C. Une liste de trois chaînes, nettoyées de leur `\n` par Python
-- D. Un itérateur qui ne peut être parcouru qu'une fois, et qui renvoie des octets
-
-**4.** On appelle `writelines(["1", "2", "3"])`. Ce que contient le fichier ensuite :
-
-- A. Trois lignes, `writelines` ajoutant le séparateur entre les éléments
-- B. Une seule ligne, `123`, car la méthode n'ajoute aucun retour à la ligne
-- C. Une erreur de type, la méthode exigeant des chaînes terminant par `\n`
-- D. Trois lignes, mais seulement si le fichier a été ouvert en mode `a`
-
-**5.** *Question ouverte (4 lignes).* Un collègue vous envoie un fichier `comptes.txt` créé sous Windows ; votre script Linux lit le fichier sans `newline=""` et affiche des lignes qui semblent correctes, mais son script, lancé sur le même fichier, lève un `UnicodeDecodeError` mentionnant `charmap`. Expliquez d'où vient l'erreur, ce que vous changez dans `open()`, et si la gestion universelle des fins de ligne aurait pu quelque chose ici.
-
----
-
-<details>
-<summary>Vérifier ses réponses</summary>
-
-### Réponses
-
-**1. B.** Le mode `w` vide le fichier **à l'ouverture**, indépendamment de toute écriture : à la sortie du bloc, le fichier existe mais est vide.
-**Pourquoi :** le chapitre est explicite — « si le fichier n'existe pas, il est créé ; sinon, il est vidé avant l'écriture ». Pour ne rien perdre, on ouvre en `r`, ou en `a` si on veut ajouter.
-
-**2. A.** Le `with` joue le rôle d'un `finally` : la fermeture a lieu à la sortie du bloc, que le bloc se termine normalement ou par une exception.
-**Pourquoi :** avec un `close()` à la main, la ligne est sautée dès qu'une exception remonte, et le buffer peut ne pas être écrit. Les autres réponses attribuent au `with` des effets (vitesse, encodage, préservation) qu'il n'a pas.
-
-**3. B.** Une liste d'une chaîne par ligne, **avec** le `\n` final conservé — d'où le `end=""` dans les exemples pour éviter une ligne vide.
-**Pourquoi :** c'est ce que montre la section V.B ; ce sont ces `\n` que l'on voit dans un `repr()`, et que l'on retire soi-même avec `strip()` si on ne veut que le texte.
-
-**4. B.** `writelines` écrit les chaînes les unes après les autres, sans rien ajouter : le fichier contient `123` sur une seule ligne.
-**Pourquoi :** la méthode écrit une itérable de chaînes, elle ne formatte rien ; le séparateur est à mettre **dans** les chaînes (`["1\n", "2\n", "3\n"]`).
-
-**5.** Attendu : l'erreur vient de l'**encodage**, pas des fins de ligne — le script du collègue utilise l'encodage par défaut de son système (`charmap`, c'est-à-dire un code page Windows) sur un fichier écrit en UTF-8 ; la correction est de passer `encoding="utf-8"` (et de le faire des deux côtés) ; la gestion universelle des fins de ligne n'aurait rien changé, car elle convertit `\r\n` en `\n`, elle ne devine pas un encodage.
-**Pourquoi :** le chapitre sépare les deux mécanismes : `encoding=` règle la lecture des octets en caractères, `newline=` règle la conversion des fins de ligne. Confondre les deux est l'erreur classique sur ce message.
-
-</details>
 
 ---
 
