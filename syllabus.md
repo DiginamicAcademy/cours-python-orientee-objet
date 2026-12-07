@@ -55,9 +55,11 @@ Les deux journées se déroulent de 9h00 à 12h30 et de 13h30 à 17h00, avec une
 | Horaire | Phase | Durée | Contenu |
 | --- | --- | --- | --- |
 | 9h00 à 9h30 | Chapitre 01, Concepts et principes de programmation | 30 min | POO et impératif, principes SOLID, KISS, DRY, YAGNI, loi de Demeter |
-| 9h30 à 11h05 | Chapitre 02, Programmation orientée objet : les briques de base | 95 min | classe, constructeur, propriétés d'instance et de classe, méthodes d'instance, statiques et de classe, `__str__`, `__eq__` ; atelier de la classe `Animal`, étapes 1 à 6 |
+| 9h30 à 10h15 | Chapitre 02, Programmation orientée objet : les briques de base, lecture | 45 min | classe, constructeur, propriétés d'instance et de classe, méthodes d'instance, statiques et de classe, `__str__`, `__eq__` |
+| 10h15 à 11h05 | Chapitre 02, atelier de la classe `Animal`, étapes 1 à 6 | 50 min | mise en pratique des briques de base, étape par étape |
 | 11h05 à 11h15 | Pause | 10 min | |
-| 11h15 à 12h20 | Chapitre 03, Programmation orientée objet : concepts avancés | 65 min | héritage, `super()`, visibilité, encapsulation, `@property`, surcharge, abstraction avec `abc` ; atelier `Animal`, étapes 7 à 11 |
+| 11h15 à 12h00 | Chapitre 03, Programmation orientée objet : concepts avancés, lecture | 45 min | héritage, `super()`, visibilité, encapsulation, `@property`, surcharge, abstraction avec `abc` |
+| 12h00 à 12h20 | Chapitre 03, atelier `Animal`, étapes 7 à 11 | 20 min | héritage, encapsulation, surcharge, abstraction et factory sur la classe `Animal` |
 | 12h20 à 12h30 | Bilan de la matinée et questions | 10 min | |
 | 12h30 à 13h30 | Pause déjeuner | 60 min | |
 | 13h30 à 14h15 | Chapitre 04, Les dataclasses | 45 min | champs annotés, `ClassVar`, `__post_init__`, dataclass et encapsulation ; exercice de gestion de contacts |
@@ -101,7 +103,7 @@ Les neuf chapitres totalisent 505 minutes, soit environ 8 h 25. Le TP noté ajou
 - Exercices et corrections formatives intégrés aux chapitres ; sujet du TP, L'entreprise et ses comptes, distribué avec le cours.
 - Python 3.10 ou plus récent et un éditeur ; les exercices et le TP n'utilisent que la bibliothèque standard.
 - Outil d'évaluation en ligne / LMS pour le QCM évaluatif.
-- Un formateur ou une formatrice anime les séances ; selon le mode retenu (mixte), elles peuvent avoir lieu en présentiel, à distance ou en mode mixte.
+- Un formateur ou une formatrice anime les séances ; le mode mixte permet de les tenir en présentiel, à distance ou selon une combinaison des deux.
 
 ## 8. Modalités d'évaluation
 
@@ -111,7 +113,7 @@ Les exercices et ateliers des chapitres ne sont jamais notés. Leur correction s
 
 ### TP noté, L'entreprise et ses comptes
 
-Trois exercices exigés et un exercice bonus, rendus sous forme d'un fichier par exercice, exécutables avec Python 3.10 ou plus. Le TP se fait hors temps de présence, en environ 2 heures. La grille de notation prévoit 4 points pour l'exercice 1, 6 points pour l'exercice 2 et 10 points pour l'exercice 3 ; le bonus apporte 5 points, la note étant plafonnée à 20. La répartition des points est communiquée par le formateur ou la formatrice au moment du rendu. La correction du TP n'est pas publiée.
+Trois exercices exigés et un exercice bonus, rendus sous forme d'un fichier par exercice, exécutables avec Python 3.10 ou plus. Le TP se fait hors temps de présence, en environ 2 heures. La répartition des points entre les exercices est communiquée par le formateur ou la formatrice au moment du rendu ; le bonus peut apporter des points, la note restant plafonnée à 20. La correction du TP n'est pas publiée.
 
 ### QCM évaluatif
 
@@ -129,15 +131,15 @@ Le support de cours est disponible en Markdown dans le dépôt public et en PDF 
 
 Les chapitres sont numérotés dans l'ordre de progression ; l'annexe porte un `A-`. Chaque ressource est reliée aux objectifs pédagogiques numérotés de la section 4.
 
-- **Chapitre 01, Concepts et principes de programmation.** Deux manières de découper un programme, raisons de choisir la POO, principes SOLID, KISS, DRY, YAGNI et loi de Demeter. Il contribue à l'objectif 1 et fournit le vocabulaire utilisé par les chapitres suivants.
-- **Chapitre 02, Programmation orientée objet : les briques de base.** Classe, constructeur `__init__`, propriétés d'instance et de classe, méthodes d'instance, statiques et de classe, `__str__` et `__eq__` ; atelier de la classe `Animal`, étapes 1 à 6. Il contribue à l'objectif 2 ; l'atelier se poursuit au chapitre 03 pour l'objectif 4.
-- **Chapitre 03, Programmation orientée objet : concepts avancés.** Héritage, `super()`, visibilité, encapsulation avec `@property`, surcharge et classes abstraites avec `abc` ; reprise de l'atelier `Animal`, étapes 7 à 11. Il contribue aux objectifs 3 et 4.
-- **Chapitre 04, Les dataclasses.** Champs annotés, `ClassVar`, `__post_init__` et combinaison avec l'encapsulation ; exercice de gestion de contacts. Il contribue à l'objectif 5 et prolonge l'objectif 3.
-- **Chapitre 05, Les exceptions.** `try`, `except`, `raise`, `finally`, hiérarchie des exceptions et exception personnalisée ; exercices calculatrice et exception personnalisée. Il contribue à l'objectif 6.
-- **Chapitre 06, Les design patterns.** Définition d'un pattern, Singleton, State et Factory Method ; exercice `VehiculeFactory` avec version accompagnée. Il contribue à l'objectif 7 et mobilise l'objectif 4.
-- **Chapitre 07, Les fichiers.** Modes d'ouverture, `with`, `seek()` et `tell()`, encodage et fins de ligne ; atelier de manipulation et liste de vérification. Il contribue à l'objectif 8.
-- **Chapitre 08, Le CSV.** Règles du format, `reader`, `DictReader`, `writer`, `DictWriter`, `delimiter`, `quotechar` et `newline` ; atelier de lecture et d'écriture d'un fichier CSV et liste de vérification. Il contribue à l'objectif 8.
-- **Chapitre 09, Le JSON.** `dumps` / `loads`, `dump` / `load`, correspondances de types et `to_dict` / `from_dict` ; exercice de bibliothèque persistée et bonus Texte RPG. Il contribue à l'objectif 8 et remobilise les objectifs 2, 4 et 6 ; le bonus Texte RPG mobilise en plus les objectifs 3 et 7.
+- **Chapitre 01, Concepts et principes de programmation.** Deux manières de découper un programme, raisons de choisir la POO, principes SOLID, KISS, DRY, YAGNI et loi de Demeter. Il contribue à l'objectif 1 : les apprenants justifient la POO et nomment les principes qui rendent un code facile à faire vivre ; il fournit aussi le vocabulaire utilisé par les chapitres suivants.
+- **Chapitre 02, Programmation orientée objet : les briques de base.** Classe, constructeur `__init__`, propriétés d'instance et de classe, méthodes d'instance, statiques et de classe, `__str__` et `__eq__` ; atelier de la classe `Animal`, étapes 1 à 6. Il contribue à l'objectif 2 : les apprenants écrivent une classe complète, avec ses méthodes et ses méthodes magiques ; l'atelier se poursuit au chapitre 03 pour l'objectif 4.
+- **Chapitre 03, Programmation orientée objet : concepts avancés.** Héritage, `super()`, visibilité, encapsulation avec `@property`, surcharge et classes abstraites avec `abc` ; reprise de l'atelier `Animal`, étapes 7 à 11. Il contribue aux objectifs 3 et 4 : les apprenants encapsulent une valeur sensible et organisent des classes en hiérarchie, jusqu'à la classe abstraite.
+- **Chapitre 04, Les dataclasses.** Champs annotés, `ClassVar`, `__post_init__` et combinaison avec l'encapsulation ; exercice de gestion de contacts. Il contribue à l'objectif 5 et prolonge l'objectif 3 : les apprenants écrivent une dataclass annotée et mesurent ce qu'une dataclass ne protège pas.
+- **Chapitre 05, Les exceptions.** `try`, `except`, `raise`, `finally`, hiérarchie des exceptions et exception personnalisée ; exercices calculatrice et exception personnalisée. Il contribue à l'objectif 6 : les apprenants lèvent et capturent une exception au bon endroit, jusqu'à l'exception personnalisée.
+- **Chapitre 06, Les design patterns.** Définition d'un pattern, Singleton, State et Factory Method ; exercice `VehiculeFactory` avec version accompagnée. Il contribue à l'objectif 7 et mobilise l'objectif 4 : les apprenants reconnaissent et utilisent trois patterns sur des hiérarchies de classes.
+- **Chapitre 07, Les fichiers.** Modes d'ouverture, `with`, `seek()` et `tell()`, encodage et fins de ligne ; atelier de manipulation et liste de vérification. Il contribue à l'objectif 8 : les apprenants lisent et écrivent des fichiers, en choisissant le mode et l'encodage.
+- **Chapitre 08, Le CSV.** Règles du format, `reader`, `DictReader`, `writer`, `DictWriter`, `delimiter`, `quotechar` et `newline` ; atelier de lecture et d'écriture d'un fichier CSV et liste de vérification. Il contribue à l'objectif 8 : les apprenants lisent et écrivent du CSV avec le module `csv`.
+- **Chapitre 09, Le JSON.** `dumps` / `loads`, `dump` / `load`, correspondances de types et `to_dict` / `from_dict` ; exercice de bibliothèque persistée et bonus Texte RPG. Il contribue à l'objectif 8 et remobilise les objectifs 2, 4 et 6 : les apprenants sérialisent une classe qu'ils ont écrite ; le bonus Texte RPG mobilise en plus les objectifs 3 et 7.
 - **TP noté, L'entreprise et ses comptes.** Trois exercices exigés (fiche d'entreprise, connexion à la base, clients et comptes) et un bonus (catalogue de films et terminal). Il mobilise les objectifs 2, 3, 5, 6, 7 et 8, en particulier l'encapsulation, les dataclasses, les factories, les exceptions et le JSON.
 - **Annexe, Glossaire et ressources.** Acronymes, termes techniques, tableaux des méthodes et documentation de référence. Elle sert tous les objectifs en donnant le vocabulaire et les références du cours.
 - **Objectifs et points clés.** Fiche qui rassemble, chapitre par chapitre, les objectifs et les points clés du cours ; elle reste à consulter en ligne et n'entre pas dans le support PDF. Elle sert tous les objectifs en donnant les repères de révision.
@@ -151,5 +153,5 @@ Les chapitres sont numérotés dans l'ordre de progression ; l'annexe porte un `
 ## 11. Mise à jour
 
 - Dernière mise à jour du syllabus : 7 décembre 2026.
-- Version du cours : v0.3.5.
-- Référentiel RNCP consulté le 7 décembre 2026 : https://www.francecompetences.fr/recherche/rncp/37873/
+- Version du cours : v0.3.10.
+- Référentiel RNCP consulté le 7 décembre 2026 : https://www.francecompetences.fr/recherche/rncp/37873/.
