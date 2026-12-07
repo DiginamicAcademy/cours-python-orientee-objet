@@ -44,6 +44,8 @@ Le module travaille les compétences suivantes du référentiel :
 - **BC01, Développer une application sécurisée : Développer des composants métier.** Les apprenants écrivent des classes métier complètes, encapsulent les données sensibles, contrôlent les valeurs à la création comme à la modification, composent des objets et implémentent les méthodes magiques attendues.
 - **BC02, Concevoir et développer une application sécurisée organisée en couches : Définir l'architecture logicielle d'une application.** Les apprenants appliquent les principes SOLID, KISS, DRY, YAGNI et la loi de Demeter, organisent des classes en hiérarchies, définissent des abstractions et mettent en œuvre les design patterns Singleton, State et Factory Method.
 
+Les autres blocs et compétences du titre ne sont pas travaillés par ce module.
+
 ## 5. Programme minuté
 
 Les deux journées se déroulent de 9h00 à 12h30 et de 13h30 à 17h00, avec une pause déjeuner de 12h30 à 13h30. Les durées des chapitres reprennent celles annoncées dans le diaporama du cours ; les temps d'atelier accompagné servent à reprendre les exercices et à préparer le TP, dont le rendu se fait hors temps de présence.
@@ -58,7 +60,7 @@ Les deux journées se déroulent de 9h00 à 12h30 et de 13h30 à 17h00, avec une
 | 11h15 à 12h20 | Chapitre 03, Programmation orientée objet : concepts avancés | 65 min | héritage, `super()`, visibilité, encapsulation, `@property`, surcharge, abstraction avec `abc` ; atelier `Animal`, étapes 7 à 11 |
 | 12h20 à 12h30 | Bilan de la matinée et questions | 10 min | |
 | 12h30 à 13h30 | Pause déjeuner | 60 min | |
-| 13h30 à 14h15 | Chapitre 04, Les dataclasses | 45 min | champs annotés, `ClassVar`, `__post_init__`, combinaison avec l'encapsulation ; exercice de gestion de contacts |
+| 13h30 à 14h15 | Chapitre 04, Les dataclasses | 45 min | champs annotés, `ClassVar`, `__post_init__`, dataclass et encapsulation ; exercice de gestion de contacts |
 | 14h15 à 15h20 | Chapitre 05, Les exceptions | 65 min | `try`, `except`, `raise`, `finally`, hiérarchie des exceptions, exception personnalisée ; exercices calculatrice et exception personnalisée |
 | 15h20 à 15h35 | Pause | 15 min | |
 | 15h35 à 17h00 | Atelier de consolidation et préparation du TP | 85 min | reprise des exercices des chapitres 01 à 05, questions et préparation du TP |
