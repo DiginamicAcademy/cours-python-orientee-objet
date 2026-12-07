@@ -2,21 +2,12 @@
 
 # 09 - Le JSON
 
-## Objectifs
-
 Le JSON est ce qui permet à vos objets de survivre à la fin du programme : une
 bibliothèque, un inventaire de jeu, une configuration, écrits dans un fichier que
 n'importe quelle autre application saura lire. Ce chapitre ferme la boucle — et
 l'exercice final mobilise tout le cours.
 
-À l'issue de ce chapitre, vous serez capable de :
-
-- **Lire et écrire** du JSON depuis une chaîne (`dumps` / `loads`) et depuis un fichier (`dump` / `load`).
-- **Nommer** les correspondances de types entre Python et JSON, et leurs limites.
-- **Sérialiser** une classe que vous avez écrite, avec un `to_dict` et un `from_dict`.
-- **Enchaîner** chargement en début de programme et sauvegarde à chaque modification.
-
-> 📖 Vocabulaire et acronymes : [glossaire du cours](A-Glossaire-et-ressources.md).
+> 📖 [Objectifs et points clés](Objectifs-et-points-cles.md#09---le-json) · [glossaire du cours](A-Glossaire-et-ressources.md).
 
 ## I. C'est quoi le JSON ?
 
@@ -528,22 +519,6 @@ et `Goblin` / `Dragon` dérivent de `Monstre`. Le nom de chaque créature se dé
 - Une classe abstraite apparaît quand **deux** classes se répètent — pas avant.
 
 </details>
-
-## Points clés
-
-- Le JSON est un format **léger, imbriquable, universel** : il représente un modèle,
-  pas seulement un tableau.
-- `dumps` / `loads` sur une **chaîne**, `dump` / `load` sur un **fichier** ; `indent=4`
-  rend le fichier lisible.
-- Huit types Python traversent le JSON sans rien faire ; `set`, `complex`, `datetime`,
-  `Decimal`, `bytes` et **vos classes** lèvent une `TypeError` sans conversion de votre
-  part.
-- Un tuple devient une liste, une clé entière devient du texte : le JSON ne retient pas
-  vos types.
-- Pour persister une classe, on écrit **`to_dict`** et **`from_dict`** : le JSON ne
-  sérialise que des dictionnaires.
-- Le fichier de sortie est l'**entrée** du prochain lancement : traitez l'absence du
-  fichier, et tolérez une clé manquante.
 
 ---
 

@@ -2,21 +2,12 @@
 
 # 04 - Les dataclasses
 
-## Objectifs
-
 Une classe qui ne fait que porter des données, c'est quatre méthodes recopiées à
 chaque fois : `__init__`, `__repr__`, `__eq__`, et parfois `__hash__`. Les
 dataclasses écrivent ces répétitions à votre place — sans supprimer les règles de
 validation, comme le montrera l'exercice.
 
-À l'issue de ce chapitre, vous serez capable de :
-
-- **Reconnaître** le cas d'usage d'une dataclass : une classe portée par ses données.
-- **Écrire** une dataclass annotée, avec une valeur par défaut et une propriété de classe.
-- **Utiliser** `__post_init__` pour exécuter un traitement à la construction.
-- **Combiner** dataclass et encapsulation quand une valeur doit être contrôlée.
-
-> 📖 Vocabulaire et acronymes : [glossaire du cours](A-Glossaire-et-ressources.md).
+> 📖 [Objectifs et points clés](Objectifs-et-points-cles.md#04---les-dataclasses) · [glossaire du cours](A-Glossaire-et-ressources.md).
 
 ## I. Ce qu'est une dataclass
 
@@ -266,19 +257,6 @@ traiter de votre côté :
   condition que la valeur transite par la propriété et non par l'attribut brut.
 
 </details>
-
-## Points clés
-
-- Une **dataclass** déclare des champs annotés et génère `__init__`, `__repr__` et
-  `__eq__` : elle supprime la répétition, pas la conception.
-- `ClassVar[int]` signale une **propriété de classe** : elle ne devient pas un champ
-  du constructeur.
-- `__post_init__(self)` s'exécute **après** le remplissage des champs : compteurs,
-  champs dérivés, validations.
-- L'affichage d'une dataclass est lisible par défaut ; celui d'une classe ordinaire
-  ne l'est pas.
-- Une dataclass **ne protège rien** : dès qu'une valeur doit être contrôlée, on garde
-  le champ privé et on écrit la règle dans un setter.
 
 ---
 

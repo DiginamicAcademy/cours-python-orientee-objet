@@ -2,21 +2,12 @@
 
 # 01 - Concepts et principes de programmation
 
-## Objectifs
-
 Vous savez déjà écrire des programmes à l'impérative : des variables, des fonctions,
 des conditions. Ce cours change de point de vue. Avant d'ouvrir l'éditeur, on
 regarde **ce qui rend un code facile à faire vivre** — et ce que la programmation
 orientée objet apporte pour y parvenir.
 
-À l'issue de ce chapitre, vous serez capable de :
-
-- **Définir** la **POO** (programmation orientée objet) et ce qu'elle modélise.
-- **Justifier** le choix de la POO par rapport à une écriture purement impérative.
-- **Nommer** les cinq principes SOLID et les résumer en une phrase chacun.
-- **Reconnaître** les principes **KISS** (Keep It Simple, Stupid), **DRY** (Don't Repeat Yourself), **YAGNI** (You Aren't Gonna Need It) et la loi de Demeter dans un code existant.
-
-> 📖 Vocabulaire et acronymes : [glossaire du cours](A-Glossaire-et-ressources.md).
+> 📖 [Objectifs et points clés](Objectifs-et-points-cles.md#01---concepts-et-principes-de-programmation) · [glossaire du cours](A-Glossaire-et-ressources.md).
 
 ## I. Deux manières de découper un programme
 
@@ -138,18 +129,6 @@ Ces notions seront accompagnées de cas concrets, d'exercices et d'illustrations
 pratiques. Elles vous permettront de concevoir des programmes robustes, lisibles et
 facilement maintenables, en appliquant les principes de qualité logicielle évoqués
 dans ce chapitre.
-
-## Points clés
-
-- La POO découpe un programme par **objets** (données + comportements), l'impératif
-  par **fonctions** (instructions sur un état).
-- Une classe est un **patron**, un objet en est une **instance**.
-- **SOLID** : une responsabilité par classe, extensible sans modification,
-  substitution cohérente, petites interfaces, dépendance aux abstractions.
-- **KISS**, **DRY**, **YAGNI** et la **loi de Demeter** se repèrent dans un code
-  existant : ce sont des diagnostics, pas des dogmes.
-- Un programme qui marche n'est pas un programme réussi : il doit rester
-  **compréhensible et modifiable**.
 
 ---
 

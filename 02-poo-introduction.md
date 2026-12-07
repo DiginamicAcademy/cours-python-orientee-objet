@@ -2,8 +2,6 @@
 
 # 02 - Programmation orientée objet : les briques de base
 
-## Objectifs
-
 Une classe, un constructeur, des méthodes : trois mots suffisent à écrire votre
 premier objet. Ce chapitre pose ces briques une par une, puis on les empile dans
 un atelier de onze étapes. Les notions de la seconde moitié de l'atelier
@@ -11,12 +9,7 @@ un atelier de onze étapes. Les notions de la seconde moitié de l'atelier
 faites les étapes 1 à 6 aujourd'hui, reprenez les étapes 7 à 11 après le
 chapitre 03.
 
-À l'issue de ce chapitre, vous serez capable de :
-
-- **Écrire** une classe Python avec un constructeur `__init__` et des méthodes.
-- **Distinguer** une propriété d'instance, une propriété statique et un attribut de classe.
-- **Choisir** entre méthode d'instance, méthode statique (`@staticmethod`) et méthode de classe (`@classmethod`).
-- **Personnaliser** l'affichage et la comparaison d'un objet avec les méthodes magiques `__str__` et `__eq__`.
+> 📖 [Objectifs et points clés](Objectifs-et-points-cles.md#02---programmation-orientée-objet -les-briques-de-base) · [glossaire du cours](A-Glossaire-et-ressources.md).
 
 ## I. De quoi parle-t-on ?
 
@@ -480,19 +473,6 @@ assumés, à corriger de votre côté :
 - Une factory (`@classmethod`) est le point d'entrée naturel des règles de création.
 
 </details>
-
-## Points clés
-
-- Une **classe** est un patron, un **objet** en est une instance ; `self` désigne
-  l'objet en cours dans une méthode d'instance.
-- `__init__` est appelé à chaque instanciation : c'est là que vivent les propriétés
-  d'instance, et les règles de création.
-- Une **propriété statique** appartient à la classe (`User.nombre_instance`), pas à
-  `self` : c'est ce qui permet de compter les instances.
-- `@staticmethod` range une fonction dans la classe ; `@classmethod` reçoit `cls` et
-  sert de **factory**.
-- `__str__` décide de l'affichage, `__eq__` décide de la comparaison ; sans eux, Python
-  affiche l'identité et compare l'identité.
 
 ---
 

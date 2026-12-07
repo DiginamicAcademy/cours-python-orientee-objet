@@ -2,21 +2,12 @@
 
 # 05 - Les exceptions
 
-## Objectifs
-
 Une division par zéro, un fichier absent, une saisie au lieu d'un nombre : le
 programme ne doit pas mourir là-dessus, et il ne doit pas le cacher non plus.
 Ce chapitre donne le vocabulaire et la mécanique pour traiter l'erreur imprévue
 comme un cas normal du programme.
 
-À l'issue de ce chapitre, vous serez capable de :
-
-- **Reconnaître** une exception et savoir qu'elle est un objet d'une classe dédiée.
-- **Capturer** une exception avec `try` / `except`, avec ou sans message.
-- **Lever** une exception explicite avec `raise` au bon moment.
-- **Garantir** une libération de ressource avec `finally` et **nommer** les exceptions usuelles.
-
-> 📖 Vocabulaire et acronymes : [glossaire du cours](A-Glossaire-et-ressources.md).
+> 📖 [Objectifs et points clés](Objectifs-et-points-cles.md#05---les-exceptions) · [glossaire du cours](A-Glossaire-et-ressources.md).
 
 ## I. Définition
 
@@ -344,21 +335,6 @@ def __init__(self, message="La valeur ne peut pas être négative."):
   partie de l'API de l'exception.
 
 </details>
-
-## Points clés
-
-- Une exception est un **événement inattendu** qui interrompt le cours normal du
-  programme ; **non gérée, elle se propage** jusqu'à l'arrêt du programme.
-- En Python, une exception est un **objet** d'une classe héritant d'`Exception`,
-  elle-même héritant de `BaseException`.
-- `try` encercle le code à risque, `except` réagit ; `as` donne accès au message ;
-  `finally` s'exécute **dans tous les cas**.
-- `raise` provoque une exception délibérée — c'est l'outil d'une fonction qui refuse
-  des arguments invalides.
-- Capturer **le type le plus précis possible** : `except Exception` est un filet de
-  sécurité qui ne se pose qu'en loggeant l'erreur.
-- Distinguer « pas de résultat » d'un « résultat nul » : `if resultat is not None:`
-  plutôt que `if resultat:`.
 
 ---
 

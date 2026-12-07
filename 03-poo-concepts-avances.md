@@ -2,21 +2,12 @@
 
 # 03 - Programmation orientée objet : concepts avancés
 
-## Objectifs
-
 Quatre notions transforment une collection de classes en architecture : l'héritage
 pour ne pas répéter, la visibilité et l'encapsulation pour protéger, la surcharge
 pour adapter, l'abstraction pour imposer un contrat. Chacune a son utilité, et
 chacune son piège.
 
-À l'issue de ce chapitre, vous serez capable de :
-
-- **Organiser** des classes en hiérarchie mère/fille et réutiliser un constructeur avec `super()`.
-- **Appliquer** les trois niveaux de visibilité et écrire une classe encapsulée avec `@property`.
-- **Surcharger** une méthode héritée pour adapter son comportement.
-- **Déclarer** une classe abstraite avec le module `abc` et distinguer abstraction et surcharge.
-
-> 📖 Vocabulaire et acronymes : [glossaire du cours](A-Glossaire-et-ressources.md).
+> 📖 [Objectifs et points clés](Objectifs-et-points-cles.md#03---programmation-orientée-objet -concepts-avancés) · [glossaire du cours](A-Glossaire-et-ressources.md).
 
 ## I. L'héritage
 
@@ -295,21 +286,6 @@ abstraction, factory).
 
 Une fois ces étapes validées, ajoutez dans le setter `age` la règle que la correction
 du chapitre 02 ne couvrait pas : une valeur négative ou nulle doit être refusée.
-
-## Points clés
-
-- L'héritage factorise les comportements ; `super().__init__(...)` réutilise
-  l'initialisation de la mère.
-- Visibilité en Python : `public` partout par défaut, `_` = convention `protected`,
-  `__` = `private` effectif (avec `NomClasse__attribut` pour forcer l'accès).
-- Encapsulation = propriétés `private` + `@property` / `@nom.setter` ; on valide dans
-  le setter et on **passe par le setter** dans le constructeur.
-- Dans un setter, on affecte l'attribut caché, jamais la propriété : sinon récursion
-  infinie.
-- Surcharger = redéfinir une méthode héritée ; abstraire = interdire l'instanciation
-  et exiger une implémentation.
-- Une méthode qui affiche ne se réutilise pas dans une expression : retournez une
-  valeur, laissez l'appelant afficher.
 
 ---
 

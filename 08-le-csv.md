@@ -2,21 +2,12 @@
 
 # 08 - Le CSV
 
-## Objectifs
-
 Le CSV est le format de données le plus simple qui existe : des lignes, des
 virgules, rien d'autre. C'est justement pour ça qu'il faut un module — parce que
 les virgules qui ne sont pas des séparateurs, les guillemets et les fins de ligne
 ont des règles, et qu'on ne les devine pas.
 
-À l'issue de ce chapitre, vous serez capable de :
-
-- **Énoncer** les règles qui font qu'un fichier est (ou n'est pas) un CSV valide.
-- **Lire** un CSV avec `csv.reader` et avec `csv.DictReader`, et choisir l'un ou l'autre.
-- **Écrire** un CSV avec `csv.writer` et `csv.DictWriter`, en-tête compris.
-- **Poser** `delimiter`, `quotechar` et `newline` au bon moment.
-
-> 📖 Vocabulaire et acronymes : [glossaire du cours](A-Glossaire-et-ressources.md).
+> 📖 [Objectifs et points clés](Objectifs-et-points-cles.md#08---le-csv) · [glossaire du cours](A-Glossaire-et-ressources.md).
 
 ## I. C'est quoi le CSV ?
 
@@ -232,19 +223,6 @@ notes au fichier de données.
 - [ ] Les deux lectures (`reader` et `DictReader`) affichent la même information.
 - [ ] Le prénom contenant une virgule ressort en **un seul** champ, entre guillemets dans le fichier.
 - [ ] Je sais dire pourquoi `newline=""` ou `newline="\n"` est nécessaire à l'écriture.
-
-## Points clés
-
-- Un CSV est du **texte brut tabulaire** : des enregistrements, des champs, un
-  délimiteur, une ligne d'en-tête facultative mais attendue.
-- Les règles d'or (une ligne = des données, pas de texte avant/après, virgule =
-  séparateur) sont la raison d'être du module `csv` : il gère ce que `split()` rate.
-- `csv.reader` donne des **listes indexées**, `csv.DictReader` des **dictionnaires
-  indexés par l'en-tête** ; seul `DictReader` consomme l'en-tête tout seul.
-- À l'écriture, `csv.writer` ajoute `\r\n` et gère les guillemets ; posez `newline`
-  pour garder la main sur les fins de ligne.
-- Le CSV ne transporte **aucun type** : tout est chaîne. Au-delà du tableau de
-  valeurs, on passe au JSON.
 
 ---
 

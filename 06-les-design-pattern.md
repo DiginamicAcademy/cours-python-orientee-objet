@@ -2,21 +2,12 @@
 
 # 06 - Les design patterns
 
-## Objectifs
-
 Un design pattern n'est pas une bibliothèque à installer : c'est une réponse déjà
 nommée à un problème que d'autres ont rencontré avant vous. Ce chapitre en ouvre
 trois — Singleton, State, Factory Method — et l'exercice vous fait construire le
 dernier, pas à pas ou entièrement seul.
 
-À l'issue de ce chapitre, vous serez capable de :
-
-- **Définir** un design pattern et dire ce qu'il n'est pas (une bibliothèque, une recette).
-- **Reconnaître** le Singleton et le pattern State dans du code existant.
-- **Écrire** une factory avec `@classmethod` qui refuse les paramètres invalides.
-- **Choisir** entre instancier une classe directement et passer par une méthode de création.
-
-> 📖 Vocabulaire et acronymes : [glossaire du cours](A-Glossaire-et-ressources.md).
+> 📖 [Objectifs et points clés](Objectifs-et-points-cles.md#06---les-design-patterns) · [glossaire du cours](A-Glossaire-et-ressources.md).
 
 ## I. C'est quoi un design pattern ?
 
@@ -690,19 +681,6 @@ traiter de votre côté :
   respecter.
 
 </details>
-
-## Points clés
-
-- Un design pattern est une **solution récurrente nommée**, pas un bout de code à
-  coller : ce qui se réutilise est la structure et le rôle.
-- **Singleton** : une seule instance, garantie par `__new__`, accès global — utile
-  pour une ressource partagée, gêné dès qu'il faut repartir de zéro.
-- **State** : le contexte délègue à un objet d'état ; le même geste change d'effet
-  quand l'état change, sans gerbe de `if` dans le contexte.
-- **Factory Method** : un point d'entrée unique de création, naturalisé en Python par
-  un `@classmethod` qui reçoit `cls`.
-- Le bénéfice d'une factory n'est pas de créer des objets — c'est de **centraliser les
-  règles de création**, donc de ne les changer qu'à un seul endroit.
 
 ---
 

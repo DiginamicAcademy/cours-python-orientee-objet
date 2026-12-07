@@ -2,21 +2,12 @@
 
 # 07 - Les fichiers
 
-## Objectifs
-
 Tant que les données vivent dans une variable, elles meurent avec le programme. Ce
 chapitre donne les gestes de base : ouvrir, lire, écrire, refermer — et surtout
 comprendre comment un fichier est réellement stocké, pour ne plus être surpris par
 un retour à la ligne.
 
-À l'issue de ce chapitre, vous serez capable de :
-
-- **Ouvrir** un fichier avec le bon mode et savoir ce que chaque lettre du mode change.
-- **Garantir** la fermeture d'un fichier avec `with`.
-- **Déplacer** le curseur avec `seek()` et `tell()`, et lire ligne par ligne.
-- **Expliquer** l'encodage et la gestion universelle des fins de ligne.
-
-> 📖 Vocabulaire et acronymes : [glossaire du cours](A-Glossaire-et-ressources.md).
+> 📖 [Objectifs et points clés](Objectifs-et-points-cles.md#07---les-fichiers) · [glossaire du cours](A-Glossaire-et-ressources.md).
 
 ## I. Ouvrir un fichier
 
@@ -332,21 +323,6 @@ l'ordre — chacune réutilise ce que la précédente a écrit.
 - [ ] J'ai utilisé le mode `a`, pas `w`, pour l'ajout — et je sais ce que `w` aurait fait.
 - [ ] Tous mes fichiers sont ouverts avec un `with`, ou fermés explicitement.
 - [ ] J'ai précisé `encoding="utf-8"` quelque part au moins une fois, et je sais pourquoi.
-
-## Points clés
-
-- `open()` renvoie un **objet fichier** (classe `io`) ; on le manipule via un alias
-  évocateur, et on le **referme**.
-- `with … as` ferme le fichier automatiquement, **y compris en cas d'exception** :
-  c'est la forme recommandée.
-- Le mode décide de tout : `r` lit, `w` **vide puis écrit**, `a` ajoute à la fin, `x`
-  crée sans écraser, `+` ajoute la capacité inverse, `b` passe en binaire.
-- `readline()` consomme une ligne, `readlines()` retourne une liste de lignes **avec**
-  leur `\n` ; `seek()` déplace, `tell()` informe.
-- `writelines()` n'ajoute **aucun** saut de ligne : les `\n` sont à écrire dans les
-  chaînes.
-- Un fichier n'est que des octets : **précisez l'encodage**, et sachez que Python
-  convertit les fins de ligne sauf si vous posez `newline=""`.
 
 ---
 
