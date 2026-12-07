@@ -13,7 +13,7 @@
 
 ## 2. Public visé
 
-Ce module s'adresse aux apprenants inscrits au titre RNCP37873, TP - Concepteur développeur d'applications, niveau 6, délivré par le Ministère du Travail et des Solidarités. Il constitue le module de programmation orientée objet en Python. Aucun bloc optionnel du titre n'est déclaré par le cours.
+Ce module s'adresse aux apprenants inscrits au titre RNCP37873, TP - Concepteur développeur d'applications, niveau 6, délivré par le Ministère du Travail et des Solidarités. Il constitue le module de programmation orientée objet en Python. Aucun bloc optionnel du titre n'est déclaré par le cours ; le module contribue aux blocs BC01 et BC02.
 
 ## 3. Prérequis
 
@@ -30,7 +30,7 @@ Ce module s'adresse aux apprenants inscrits au titre RNCP37873, TP - Concepteur 
 
 1. **Justifier** la programmation orientée objet face à une écriture purement impérative, et nommer les principes qui rendent un code facile à faire vivre.
 2. **Écrire** une classe Python : constructeur `__init__`, propriétés d'instance, méthodes d'instance, statiques et de classe, affichage et comparaison avec `__str__` et `__eq__`.
-3. **Encapsuler** une valeur sensible : niveaux de visibilité, lecture par `@property`, écriture contrôlée.
+3. **Encapsuler** une valeur sensible : trois niveaux de visibilité, lecture par `@property`, écriture contrôlée.
 4. **Organiser** des classes en hiérarchie : héritage, `super()`, surcharge d'une méthode héritée, classe abstraite avec le module `abc`.
 5. **Écrire** une dataclass annotée, avec une valeur par défaut, un `__post_init__` et une factory en `@classmethod`.
 6. **Lever** et **capturer** une exception au bon endroit, jusqu'à l'exception personnalisée que le métier exige.
@@ -87,12 +87,14 @@ Les neuf chapitres totalisent 505 minutes, soit environ 8 h 25. Le TP noté ajou
 - La progression part de la lecture et d'ateliers courts, puis conduit à des ateliers de 20 à 50 minutes et à un TP réalisé depuis une page blanche, sans squelette ni données fournies.
 - Le TP de clôture applique l'ensemble du programme à un seul contexte ; le QCM évaluatif porte sur les neuf chapitres.
 - Des temps d'atelier accompagné permettent de reprendre les exercices et de préparer le TP.
+- Un diaporama de projection accompagne les chapitres en séance, avec les énoncés d'exercices.
 - La formation est animée par un formateur ou une formatrice, qui peut intervenir en présentiel ou à distance.
 
 ## 7. Moyens
 
 - Neuf chapitres et une annexe "Glossaire et ressources", en Markdown dans le dépôt public du cours.
 - Support complet en PDF assemblé à chaque version du cours, dans la section Releases du dépôt public.
+- Diaporama de projection pour les séances, reprenant les notions et les énoncés d'exercices.
 - Exercices et corrections formatives intégrés aux chapitres ; sujet du TP dans le dossier `tp/`.
 - Python 3.10 ou plus récent et un éditeur ; les exercices et le TP n'utilisent que la bibliothèque standard.
 - Outil d'évaluation en ligne / LMS pour le QCM évaluatif.
@@ -145,5 +147,5 @@ Les chapitres sont numérotés dans l'ordre de progression ; l'annexe porte un `
 ## 11. Mise à jour
 
 - Dernière mise à jour du syllabus : 7 décembre 2026.
-- Version du cours : v0.2.1.
+- Version du cours : v0.3.
 - Référentiel RNCP consulté le 7 décembre 2026 : https://www.francecompetences.fr/recherche/rncp/37873/
