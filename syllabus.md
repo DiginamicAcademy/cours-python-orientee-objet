@@ -46,7 +46,7 @@ Le module travaille les compétences suivantes du référentiel :
 
 ## 5. Programme minuté
 
-Les deux journées se déroulent de 9h00 à 12h30 et de 13h30 à 17h00, avec une pause déjeuner de 12h30 à 13h30. Les durées des chapitres reprennent celles annoncées dans le cours ; les temps d'atelier accompagné servent à reprendre les exercices et à préparer le TP, dont le rendu se fait hors temps de présence.
+Les deux journées se déroulent de 9h00 à 12h30 et de 13h30 à 17h00, avec une pause déjeuner de 12h30 à 13h30. Les durées des chapitres reprennent celles annoncées dans le diaporama du cours ; les temps d'atelier accompagné servent à reprendre les exercices et à préparer le TP, dont le rendu se fait hors temps de présence.
 
 ### Journée 1, poser les bases de l'objet
 
@@ -82,33 +82,33 @@ Les neuf chapitres totalisent 505 minutes, soit environ 8 h 25. Le TP noté ajou
 
 ## 6. Méthodes pédagogiques
 
-- Chaque chapitre s'ouvre sur ses objectifs, développe la notion, propose un ou plusieurs exercices avec leur correction dépliable, puis se termine par les points clés et une auto-évaluation formative "Vérifiez vos acquis".
-- Les exercices sont intégrés aux chapitres, à l'endroit où la notion est enseignée. Leur durée est indiquée dans l'énoncé.
-- La progression part de la lecture et d'ateliers courts, puis conduit à des ateliers de 20 à 50 minutes et à un TP réalisé depuis une page blanche, sans squelette ni données fournies.
+- Chaque chapitre s'ouvre sur ses objectifs, développe la notion, propose un ou plusieurs exercices ou ateliers, puis se termine par les points clés.
+- Les exercices sont intégrés aux chapitres, à l'endroit où la notion est enseignée. Dans les chapitres 02, 04, 05, 06 et 09, leur correction se déplie sous l'énoncé. Le chapitre 03 reprend les étapes 7 à 11 de l'atelier du chapitre 02 ; les chapitres 07 et 08 proposent une liste de vérification avant leurs points clés.
+- La progression part de la lecture et d'ateliers guidés, puis conduit à des ateliers autonomes et à un TP réalisé depuis une page blanche, sans squelette ni données fournies.
 - Le TP de clôture applique l'ensemble du programme à un seul contexte ; le QCM évaluatif porte sur les neuf chapitres.
 - Des temps d'atelier accompagné permettent de reprendre les exercices et de préparer le TP.
-- Un diaporama de projection accompagne les chapitres en séance, avec les énoncés d'exercices.
+- Un diaporama de projection accompagne les chapitres en séance, avec les énoncés d'exercices et la durée allouée à chaque séquence.
 - La formation est animée par un formateur ou une formatrice, qui peut intervenir en présentiel ou à distance.
 
 ## 7. Moyens
 
 - Neuf chapitres et une annexe "Glossaire et ressources", en Markdown dans le dépôt public du cours.
 - Support complet en PDF assemblé à chaque version du cours, dans la section Releases du dépôt public.
-- Diaporama de projection pour les séances, reprenant les notions et les énoncés d'exercices.
-- Exercices et corrections formatives intégrés aux chapitres ; sujet du TP dans le dossier `tp/`.
+- Diaporama de projection pour les séances, reprenant les notions, les énoncés d'exercices et les durées.
+- Exercices et corrections formatives intégrés aux chapitres ; sujet du TP, L'entreprise et ses comptes, distribué avec le cours.
 - Python 3.10 ou plus récent et un éditeur ; les exercices et le TP n'utilisent que la bibliothèque standard.
 - Outil d'évaluation en ligne / LMS pour le QCM évaluatif.
 - Un formateur ou une formatrice anime les séances ; selon le mode retenu (mixte), elles peuvent avoir lieu en présentiel, à distance ou en mode mixte.
 
 ## 8. Modalités d'évaluation
 
-### Auto-évaluation formative
+### Exercices formatifs
 
-Les questions "Vérifiez vos acquis" de chaque chapitre ne sont jamais notées ; leurs réponses se déplient après l'énoncé.
+Les exercices et ateliers des chapitres ne sont jamais notés. Leur correction se déplie sous l'énoncé dans les chapitres 02, 04, 05, 06 et 09 ; le chapitre 03 renvoie à la correction de l'atelier du chapitre 02, et les chapitres 07 et 08 proposent une liste de vérification. Le sujet du TP comporte une auto-évaluation à cocher avant le rendu, elle non plus notée.
 
 ### TP noté, L'entreprise et ses comptes
 
-Trois exercices exigés et un exercice bonus, rendus sous forme d'un fichier par exercice, exécutables avec Python 3.10 ou plus. Le TP se fait hors temps de présence, en environ 2 heures. Le barème prévu est de 4 points pour l'exercice 1, 6 points pour l'exercice 2 et 10 points pour l'exercice 3 ; le bonus apporte 5 points, la note étant plafonnée à 20. La correction du TP n'est pas publiée.
+Trois exercices exigés et un exercice bonus, rendus sous forme d'un fichier par exercice, exécutables avec Python 3.10 ou plus. Le TP se fait hors temps de présence, en environ 2 heures. La grille de notation prévoit 4 points pour l'exercice 1, 6 points pour l'exercice 2 et 10 points pour l'exercice 3 ; le bonus apporte 5 points, la note étant plafonnée à 20. La répartition des points est communiquée par le formateur au moment du rendu. La correction du TP n'est pas publiée.
 
 ### QCM évaluatif
 
@@ -132,8 +132,8 @@ Les chapitres sont numérotés dans l'ordre de progression ; l'annexe porte un `
 - **Chapitre 04, Les dataclasses.** Champs annotés, `ClassVar`, `__post_init__` et combinaison avec l'encapsulation ; exercice de gestion de contacts. Il contribue à l'objectif 5 et prolonge l'objectif 3.
 - **Chapitre 05, Les exceptions.** `try`, `except`, `raise`, `finally`, hiérarchie des exceptions et exception personnalisée ; exercices calculatrice et exception personnalisée. Il contribue à l'objectif 6.
 - **Chapitre 06, Les design patterns.** Définition d'un pattern, Singleton, State et Factory Method ; exercice `VehiculeFactory` avec version accompagnée. Il contribue à l'objectif 7 et mobilise l'objectif 4.
-- **Chapitre 07, Les fichiers.** Modes d'ouverture, `with`, `seek()` et `tell()`, encodage et fins de ligne ; atelier de manipulation. Il contribue à l'objectif 8.
-- **Chapitre 08, Le CSV.** Règles du format, `reader`, `DictReader`, `writer`, `DictWriter`, `delimiter`, `quotechar` et `newline` ; atelier `contacts.csv`. Il contribue à l'objectif 8.
+- **Chapitre 07, Les fichiers.** Modes d'ouverture, `with`, `seek()` et `tell()`, encodage et fins de ligne ; atelier de manipulation et liste de vérification. Il contribue à l'objectif 8.
+- **Chapitre 08, Le CSV.** Règles du format, `reader`, `DictReader`, `writer`, `DictWriter`, `delimiter`, `quotechar` et `newline` ; atelier `contacts.csv` et liste de vérification. Il contribue à l'objectif 8.
 - **Chapitre 09, Le JSON.** `dumps` / `loads`, `dump` / `load`, correspondances de types et `to_dict` / `from_dict` ; exercice de bibliothèque persistée et bonus Texte RPG. Il contribue à l'objectif 8 et remobilise les objectifs 2, 4 et 6 ; le bonus Texte RPG mobilise en plus les objectifs 3 et 7.
 - **TP noté, L'entreprise et ses comptes.** Trois exercices exigés (fiche d'entreprise, connexion à la base, clients et comptes) et un bonus (catalogue de films et terminal). Il mobilise les objectifs 2, 3, 5, 6, 7 et 8, en particulier l'encapsulation, les dataclasses, les factories, les exceptions et le JSON.
 - **Annexe, Glossaire et ressources.** Acronymes, termes techniques, tableaux des méthodes et documentation de référence. Elle sert tous les objectifs en donnant le vocabulaire et les références du cours.
@@ -147,5 +147,5 @@ Les chapitres sont numérotés dans l'ordre de progression ; l'annexe porte un `
 ## 11. Mise à jour
 
 - Dernière mise à jour du syllabus : 7 décembre 2026.
-- Version du cours : v0.3.
+- Version du cours : v0.3.2.
 - Référentiel RNCP consulté le 7 décembre 2026 : https://www.francecompetences.fr/recherche/rncp/37873/
