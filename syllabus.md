@@ -1,31 +1,25 @@
-# Syllabus — Python orienté objet
+# Syllabus du module Python orienté objet
 
 ## 1. Fiche signalétique
 
 | Champ | Valeur |
 | --- | --- |
 | Intitulé | Python orienté objet |
-| Titre RNCP | RNCP37873 — TP - Concepteur développeur d'applications (niveau 6) |
-| Bloc visé | Aucun bloc optionnel déclaré |
+| Titre RNCP | RNCP37873, TP - Concepteur développeur d'applications, niveau 6, délivré par le Ministère du Travail et des Solidarités |
+| Bloc visé | Aucun bloc optionnel déclaré. Le module contribue aux blocs BC01 et BC02 du titre. |
 | Durée | 2 jours, soit 14 heures |
-| Version du support | v0.2 du cours public (commit `d74c51c`) |
-| Mise à jour | 3 décembre 2026 |
+| Mode de déroulement | Mixte : la formation peut se dérouler en présentiel, en distanciel ou en mode mixte |
+| Encadrement | Formateur ou formatrice |
 
 ## 2. Public visé
 
-Ce module s'adresse aux apprenants inscrits au titre **RNCP37873 — TP - Concepteur
-développeur d'applications (niveau 6)**. Il y constitue le module de programmation
-orientée objet en Python. Aucun bloc optionnel du titre n'est spécifiquement visé par
-la déclaration du cours.
+Ce module s'adresse aux apprenants inscrits au titre RNCP37873, TP - Concepteur développeur d'applications, niveau 6, délivré par le Ministère du Travail et des Solidarités. Il constitue le module de programmation orientée objet en Python. Aucun bloc optionnel du titre n'est déclaré par le cours.
 
 ## 3. Prérequis
 
-- Avoir suivi le cours **Python impératif**, ou disposer de l'équivalent : variables et
-  types, fonctions, listes, dictionnaires, conditions et boucles.
-- Aucune connaissance préalable de la programmation orientée objet n'est supposée : le
-  chapitre 01 part de zéro.
-- **Python 3.10 ou plus récent.** Le TP s'appuie sur des écritures apparues à cette
-  version (`match` / `case`, `X | None`).
+- Avoir suivi le cours Python impératif, ou disposer de l'équivalent : variables et types, fonctions, listes, dictionnaires, conditions et boucles.
+- Aucune connaissance préalable de la programmation orientée objet n'est supposée : le chapitre 01 part de zéro.
+- Python 3.10 ou plus récent. Le TP s'appuie sur des écritures apparues à cette version (`match` / `case`, `X | None`).
 - Un poste avec Python et un éditeur installés, vus dans le cours impératif.
 
 ## 4. Objectifs pédagogiques et contribution au bloc
@@ -34,138 +28,122 @@ la déclaration du cours.
 
 À l'issue du module, les apprenants seront capables de :
 
-- **Justifier** la programmation orientée objet face à une écriture purement impérative,
-  et nommer les principes qui rendent un code facile à faire vivre.
-- **Écrire** une classe Python : constructeur `__init__`, propriétés d'instance,
-  méthodes d'instance, statiques et de classe, affichage et comparaison avec `__str__`
-  et `__eq__`.
-- **Encapsuler** une valeur sensible : niveaux de visibilité, lecture par `@property`,
-  écriture contrôlée.
-- **Organiser** des classes en hiérarchie : héritage, `super()`, surcharge d'une méthode
-  héritée, classe abstraite avec le module `abc`.
-- **Écrire** une dataclass annotée, avec une valeur par défaut, un `__post_init__` et une
-  factory en `@classmethod`.
-- **Lever** et **capturer** une exception au bon endroit, jusqu'à l'exception
-  personnalisée que le métier exige.
-- **Reconnaître** et **utiliser** trois design patterns : Singleton, State, Factory
-  Method.
-- **Lire et écrire** des fichiers, du CSV et du JSON, et persister une classe écrite
-  dans le module.
+1. **Justifier** la programmation orientée objet face à une écriture purement impérative, et nommer les principes qui rendent un code facile à faire vivre.
+2. **Écrire** une classe Python : constructeur `__init__`, propriétés d'instance, méthodes d'instance, statiques et de classe, affichage et comparaison avec `__str__` et `__eq__`.
+3. **Encapsuler** une valeur sensible : niveaux de visibilité, lecture par `@property`, écriture contrôlée.
+4. **Organiser** des classes en hiérarchie : héritage, `super()`, surcharge d'une méthode héritée, classe abstraite avec le module `abc`.
+5. **Écrire** une dataclass annotée, avec une valeur par défaut, un `__post_init__` et une factory en `@classmethod`.
+6. **Lever** et **capturer** une exception au bon endroit, jusqu'à l'exception personnalisée que le métier exige.
+7. **Reconnaître** et **utiliser** trois design patterns : Singleton, State, factory (Factory Method).
+8. **Lire et écrire** des fichiers, du CSV et du JSON, et persister une classe que vous avez écrite.
 
 ### Contribution au titre RNCP37873
 
 Le module travaille les compétences suivantes du référentiel :
 
-- **BC01 — Développer une application sécurisée : Développer des composants métier.**
-  Les apprenants écrivent des classes métier complètes, encapsulent les données
-  sensibles, contrôlent les valeurs à la création comme à la modification, composent des
-  objets et implémentent les méthodes magiques attendues.
-- **BC02 — Concevoir et développer une application sécurisée organisée en couches :
-  Définir l'architecture logicielle d'une application.** Les apprenants appliquent les
-  principes SOLID, KISS, DRY, YAGNI et la loi de Demeter, organisent des classes en
-  hiérarchies, définissent des abstractions et mettent en œuvre les design patterns
-  Singleton, State et Factory Method.
+- **BC01, Développer une application sécurisée : Développer des composants métier.** Les apprenants écrivent des classes métier complètes, encapsulent les données sensibles, contrôlent les valeurs à la création comme à la modification, composent des objets et implémentent les méthodes magiques attendues.
+- **BC02, Concevoir et développer une application sécurisée organisée en couches : Définir l'architecture logicielle d'une application.** Les apprenants appliquent les principes SOLID, KISS, DRY, YAGNI et la loi de Demeter, organisent des classes en hiérarchies, définissent des abstractions et mettent en œuvre les design patterns Singleton, State et Factory Method.
 
 ## 5. Programme minuté
 
-Le découpage en deux journées est un **parcours conseillé, pas un horaire imposé** : les
-supports restent ouverts après la formation et chacun avance à son rythme. Les durées
-sont celles annoncées en tête de chaque chapitre — lecture, atelier et réflexion
-compris.
+Les deux journées se déroulent de 9h00 à 12h30 et de 13h30 à 17h00, avec une pause déjeuner de 12h30 à 13h30. Les durées des chapitres reprennent celles annoncées dans le cours ; les temps d'atelier accompagné servent à reprendre les exercices et à préparer le TP, dont le rendu se fait hors temps de présence.
 
-### Journée 1 — poser les bases de l'objet (300 min)
+### Journée 1, poser les bases de l'objet
 
-| # | Chapitre | Contenu | Durée |
+| Horaire | Phase | Durée | Contenu |
 | --- | --- | --- | --- |
-| 01 | Concepts et principes de programmation | POO et impératif, principes SOLID, KISS, DRY, YAGNI, loi de Demeter | 30 min |
-| 02 | Programmation orientée objet : les briques de base | classe, constructeur, propriétés, méthodes d'instance, statiques et de classe, `__str__`, `__eq__` ; exercice de la classe `Animal` (50 min) | 95 min |
-| 03 | Programmation orientée objet : concepts avancés | héritage, `super()`, visibilité, encapsulation, `@property`, surcharge, abstraction avec `abc` ; atelier de reprise de l'exercice `Animal` (20 min) | 65 min |
-| 04 | Les dataclasses | champs annotés, `ClassVar`, `__post_init__`, combinaison avec l'encapsulation ; exercice de gestion de contacts (25 min) | 45 min |
-| 05 | Les exceptions | `try`, `except`, `raise`, `finally`, hiérarchie des exceptions, exception personnalisée ; exercices calculatrice et exception personnalisée (35 min) | 65 min |
-| | **Total journée 1** | | **300 min** |
+| 9h00 à 9h30 | Chapitre 01, Concepts et principes de programmation | 30 min | POO et impératif, principes SOLID, KISS, DRY, YAGNI, loi de Demeter |
+| 9h30 à 11h05 | Chapitre 02, Programmation orientée objet : les briques de base | 95 min | classe, constructeur, propriétés, méthodes d'instance, statiques et de classe, `__str__`, `__eq__` ; atelier de la classe `Animal` |
+| 11h05 à 11h15 | Pause | 10 min | |
+| 11h15 à 12h20 | Chapitre 03, Programmation orientée objet : concepts avancés | 65 min | héritage, `super()`, visibilité, encapsulation, `@property`, surcharge, abstraction avec `abc` ; reprise de l'atelier `Animal` |
+| 12h20 à 12h30 | Bilan de la matinée et questions | 10 min | |
+| 12h30 à 13h30 | Pause déjeuner | 60 min | |
+| 13h30 à 14h15 | Chapitre 04, Les dataclasses | 45 min | champs annotés, `ClassVar`, `__post_init__`, combinaison avec l'encapsulation ; exercice de gestion de contacts |
+| 14h15 à 15h20 | Chapitre 05, Les exceptions | 65 min | `try`, `except`, `raise`, `finally`, hiérarchie des exceptions, exception personnalisée ; exercices calculatrice et exception personnalisée |
+| 15h20 à 15h35 | Pause | 15 min | |
+| 15h35 à 17h00 | Atelier de consolidation et préparation du TP | 85 min | reprise des exercices des chapitres 01 à 05, questions et préparation du TP |
 
-### Journée 2 — faire vivre et faire durer (205 min)
+### Journée 2, faire vivre et faire durer
 
-| # | Chapitre | Contenu | Durée |
+| Horaire | Phase | Durée | Contenu |
 | --- | --- | --- | --- |
-| 06 | Les design patterns | définition d'un pattern, Singleton, State, Factory Method ; exercice `VehiculeFactory` (30 min) | 60 min |
-| 07 | Les fichiers | modes d'ouverture, `with`, `seek()` et `tell()`, encodage, fins de ligne | 60 min |
-| 08 | Le CSV | règles du format, `csv.reader`, `csv.DictReader`, `csv.writer`, `csv.DictWriter`, `delimiter`, `quotechar`, `newline` | 30 min |
-| 09 | Le JSON | `dumps` / `loads`, `dump` / `load`, sérialisation d'une classe ; exercice de bibliothèque persistée (30 min), bonus Texte RPG | 55 min |
-| | **Total journée 2** | | **205 min** |
+| 9h00 à 10h00 | Chapitre 06, Les design patterns | 60 min | définition d'un pattern, Singleton, State, Factory Method ; exercice `VehiculeFactory` |
+| 10h00 à 10h05 | Pause | 5 min | |
+| 10h05 à 11h05 | Chapitre 07, Les fichiers | 60 min | modes d'ouverture, `with`, `seek()` et `tell()`, encodage, fins de ligne ; atelier de manipulation |
+| 11h05 à 11h35 | Chapitre 08, Le CSV | 30 min | règles du format, `csv.reader`, `csv.DictReader`, `csv.writer`, `csv.DictWriter`, `delimiter`, `quotechar`, `newline` ; atelier `contacts.csv` |
+| 11h35 à 12h30 | Chapitre 09, Le JSON | 55 min | `dumps` / `loads`, `dump` / `load`, types, `to_dict` / `from_dict` ; exercice de bibliothèque persistée et bonus Texte RPG |
+| 12h30 à 13h30 | Pause déjeuner | 60 min | |
+| 13h30 à 13h55 | QCM évaluatif | 25 min | 15 items sur les neuf chapitres |
+| 13h55 à 15h25 | Atelier de consolidation | 90 min | reprise des exercices des chapitres 06 à 09 et questions |
+| 15h25 à 15h40 | Pause | 15 min | |
+| 15h40 à 17h00 | Préparation du TP et révisions | 80 min | préparation du TP, révisions et questions ; le rendu du TP se fait hors temps de présence |
 
-### TP de clôture
-
-| Sujet | Contenu | Durée |
-| --- | --- | --- |
-| TP noté — L'entreprise et ses comptes | encapsulation, dataclass et factory, clients et comptes bancaires ; exercices 1 à 3 exigés (90 min), exercice 4 bonus (30 min) | ≈ 2 h, rendu hors temps de présence |
-
-Les neuf chapitres totalisent **≈ 8 h 25** (505 min) ; le TP ajoute **≈ 2 h**, hors
-temps de présence.
+Les neuf chapitres totalisent 505 minutes, soit environ 8 h 25. Le TP noté ajoute environ 2 heures, hors temps de présence. Le QCM évaluatif dure 25 minutes.
 
 ## 6. Méthodes pédagogiques
 
-- Chaque chapitre s'ouvre sur ses objectifs, développe la notion, propose un ou plusieurs
-  exercices avec leur correction dépliable, puis se termine par les points clés et une
-  auto-évaluation formative « Vérifiez vos acquis ».
-- Les exercices sont intégrés aux chapitres, à l'endroit où la notion est enseignée. Leur
-  durée est indiquée dans l'énoncé.
-- La progression part de la lecture et d'ateliers courts, puis conduit à des ateliers de
-  20 à 50 minutes et à un TP réalisé depuis une page blanche, sans squelette ni données
-  fournies.
-- Le TP de clôture applique l'ensemble du programme à un seul contexte ; le QCM
-  évaluatif porte sur les neuf chapitres.
+- Chaque chapitre s'ouvre sur ses objectifs, développe la notion, propose un ou plusieurs exercices avec leur correction dépliable, puis se termine par les points clés et une auto-évaluation formative "Vérifiez vos acquis".
+- Les exercices sont intégrés aux chapitres, à l'endroit où la notion est enseignée. Leur durée est indiquée dans l'énoncé.
+- La progression part de la lecture et d'ateliers courts, puis conduit à des ateliers de 20 à 50 minutes et à un TP réalisé depuis une page blanche, sans squelette ni données fournies.
+- Le TP de clôture applique l'ensemble du programme à un seul contexte ; le QCM évaluatif porte sur les neuf chapitres.
+- Des temps d'atelier accompagné permettent de reprendre les exercices et de préparer le TP.
+- La formation est animée par un formateur ou une formatrice, qui peut intervenir en présentiel ou à distance.
 
 ## 7. Moyens
 
-- Neuf chapitres et une annexe « Glossaire et ressources », en Markdown dans le dépôt
-  public du cours.
-- Support complet en PDF assemblé à chaque version du cours, dans la section *Releases*
-  du dépôt public.
-- Exercices et corrections formatives intégrés aux chapitres ; sujet du TP dans le
-  dossier `tp/`.
-- Python 3.10 ou plus récent et un éditeur ; les exercices et le TP n'utilisent que la
-  bibliothèque standard.
-- QCM exporté au format Moodle pour la session d'évaluation.
+- Neuf chapitres et une annexe "Glossaire et ressources", en Markdown dans le dépôt public du cours.
+- Support complet en PDF assemblé à chaque version du cours, dans la section Releases du dépôt public.
+- Exercices et corrections formatives intégrés aux chapitres ; sujet du TP dans le dossier `tp/`.
+- Python 3.10 ou plus récent et un éditeur ; les exercices et le TP n'utilisent que la bibliothèque standard.
+- Outil d'évaluation en ligne / LMS pour le QCM évaluatif.
+- Un formateur ou une formatrice anime les séances ; selon le mode retenu (mixte), elles peuvent avoir lieu en présentiel, à distance ou en mode mixte.
 
 ## 8. Modalités d'évaluation
 
-- **Auto-évaluation formative.** Les questions « Vérifiez vos acquis » de chaque chapitre
-  ne sont jamais notées ; leurs réponses se déplient après l'énoncé.
-- **TP noté — L'entreprise et ses comptes.** Trois exercices exigés et un exercice bonus,
-  rendus sous forme d'un fichier par exercice, exécutables avec Python 3.10 ou plus. Le
-  TP se fait hors temps de présence, en environ 2 heures. Le barème prévu est de 4 points
-  pour l'exercice 1, 6 points pour l'exercice 2 et 10 points pour l'exercice 3 ; le bonus
-  apporte 5 points, la note étant plafonnée à 20. La correction du TP n'est pas publiée.
-- **QCM évaluatif.** 15 items, 25 minutes, 1 point par item. Le seuil de réussite est de
-  0,7, soit 11 bonnes réponses sur 15 (10,5/20). La note sur 20 s'obtient en multipliant
-  le nombre de bonnes réponses par 4/3. Aucun item n'est éliminatoire et une réponse
-  fausse ne retire pas de point.
-- **Choix de la note.** Le formateur choisit, au moment de saisir les notes, celle du TP
-  ou celle du QCM qu'il remonte au bulletin.
+### Auto-évaluation formative
+
+Les questions "Vérifiez vos acquis" de chaque chapitre ne sont jamais notées ; leurs réponses se déplient après l'énoncé.
+
+### TP noté, L'entreprise et ses comptes
+
+Trois exercices exigés et un exercice bonus, rendus sous forme d'un fichier par exercice, exécutables avec Python 3.10 ou plus. Le TP se fait hors temps de présence, en environ 2 heures. Le barème prévu est de 4 points pour l'exercice 1, 6 points pour l'exercice 2 et 10 points pour l'exercice 3 ; le bonus apporte 5 points, la note étant plafonnée à 20. La correction du TP n'est pas publiée.
+
+### QCM évaluatif
+
+15 items, 25 minutes, 1 point par item. Le seuil de réussite est de 0,7, soit 11 bonnes réponses sur 15 (10,5/20). La note sur 20 s'obtient en multipliant le nombre de bonnes réponses par 4/3. Aucun item n'est éliminatoire et une réponse fausse ne retire pas de point. Le QCM est administré par l'outil d'évaluation en ligne / LMS.
+
+### Choix de la note
+
+Le formateur choisit, au moment de saisir les notes, celle du TP ou celle du QCM qu'il remonte au bulletin.
 
 ## 9. Accessibilité
 
-Le support de cours est disponible en Markdown dans le dépôt public et en PDF dans les
-*Releases* ; le PDF se lit hors connexion. Les exercices et le TP s'exécutent avec
-Python 3.10 ou plus récent et la bibliothèque standard, sans dépendance externe.
+Le support de cours est disponible en Markdown dans le dépôt public et en PDF dans les Releases ; le PDF se lit hors connexion. Les exercices et le TP s'exécutent avec Python 3.10 ou plus récent et la bibliothèque standard, sans dépendance externe. La formation peut se dérouler en présentiel, en distanciel ou en mode mixte ; l'encadrement est assuré par un formateur ou une formatrice.
 
 ## 10. Ressources
 
-- Dépôt public du cours : <https://github.com/DiginamicAcademy/cours-python-orientee-objet>
-- Glossaire et ressources du cours : annexe `A-Glossaire-et-ressources.md` du dépôt
-  public.
-- Fiche France Compétences du titre : <https://www.francecompetences.fr/recherche/rncp/37873/>
-- Catalogue des design patterns : <https://refactoring.guru/fr/design-patterns/catalog>
-- Documentation Python officielle : [dataclasses](https://docs.python.org/fr/3/library/dataclasses.html),
-  [exceptions](https://docs.python.org/fr/3/tutorial/errors.html),
-  [json](https://docs.python.org/fr/3/library/json.html),
-  [csv](https://docs.python.org/fr/3/library/csv.html),
-  [open()](https://docs.python.org/fr/3/library/functions.html#open),
-  [abc](https://docs.python.org/fr/3/library/abc.html).
+Les chapitres sont numérotés dans l'ordre de progression ; l'annexe porte un `A-`. Chaque ressource est reliée aux objectifs pédagogiques numérotés de la section 4.
+
+- **Chapitre 01, Concepts et principes de programmation.** Deux manières de découper un programme, raisons de choisir la POO, principes SOLID, KISS, DRY, YAGNI et loi de Demeter. Il contribue à l'objectif 1 et fournit le vocabulaire utilisé par les chapitres suivants.
+- **Chapitre 02, Programmation orientée objet : les briques de base.** Classe, constructeur `__init__`, propriétés d'instance et de classe, méthodes d'instance, statiques et de classe, `__str__` et `__eq__` ; atelier de la classe `Animal` en onze étapes. Il contribue à l'objectif 2 et prépare l'objectif 4, dont les étapes 7 à 11 sont reprises au chapitre 03.
+- **Chapitre 03, Programmation orientée objet : concepts avancés.** Héritage, `super()`, visibilité, encapsulation avec `@property`, surcharge et classes abstraites avec `abc` ; reprise de l'atelier `Animal`. Il contribue aux objectifs 3 et 4.
+- **Chapitre 04, Les dataclasses.** Champs annotés, `ClassVar`, `__post_init__` et combinaison avec l'encapsulation ; exercice de gestion de contacts. Il contribue à l'objectif 5 et prolonge l'objectif 3.
+- **Chapitre 05, Les exceptions.** `try`, `except`, `raise`, `finally`, hiérarchie des exceptions et exception personnalisée ; exercices calculatrice et exception personnalisée. Il contribue à l'objectif 6.
+- **Chapitre 06, Les design patterns.** Définition d'un pattern, Singleton, State et Factory Method ; exercice `VehiculeFactory` avec version accompagnée. Il contribue à l'objectif 7 et mobilise l'objectif 4.
+- **Chapitre 07, Les fichiers.** Modes d'ouverture, `with`, `seek()` et `tell()`, encodage et fins de ligne ; atelier de manipulation. Il contribue à l'objectif 8.
+- **Chapitre 08, Le CSV.** Règles du format, `reader`, `DictReader`, `writer`, `DictWriter`, `delimiter`, `quotechar` et `newline` ; atelier `contacts.csv`. Il contribue à l'objectif 8.
+- **Chapitre 09, Le JSON.** `dumps` / `loads`, `dump` / `load`, correspondances de types et `to_dict` / `from_dict` ; exercice de bibliothèque persistée et bonus Texte RPG. Il contribue à l'objectif 8 et remobilise les objectifs 2, 4 et 6 ; le bonus Texte RPG mobilise en plus les objectifs 3 et 7.
+- **TP noté, L'entreprise et ses comptes.** Trois exercices exigés (fiche d'entreprise, connexion à la base, clients et comptes) et un bonus (catalogue de films et terminal). Il mobilise les objectifs 2, 3, 5, 6, 7 et 8, en particulier l'encapsulation, les dataclasses, les factories, les exceptions et le JSON.
+- **Annexe, Glossaire et ressources.** Acronymes, termes techniques, tableaux des méthodes et documentation de référence. Elle sert tous les objectifs en donnant le vocabulaire et les références du cours.
+
+### Références
+
+- Fiche France Compétences du titre : https://www.francecompetences.fr/recherche/rncp/37873/
+- Documentation Python officielle : https://docs.python.org/fr/3/library/dataclasses.html, https://docs.python.org/fr/3/tutorial/errors.html, https://docs.python.org/fr/3/library/json.html, https://docs.python.org/fr/3/library/csv.html, https://docs.python.org/fr/3/library/functions.html#open, https://docs.python.org/fr/3/library/abc.html
+- Catalogue des design patterns : https://refactoring.guru/fr/design-patterns/catalog
 
 ## 11. Mise à jour
 
-Ce syllabus décrit la **version v0.2** du cours public (commit `d74c51c`). Il a été mis à
-jour le **3 décembre 2026**. Les documents pédagogiques sont régénérés à chaque version
-publiée du cours ; `RNCP.yaml` porte la date de génération correspondante.
+- Dernière mise à jour du syllabus : 7 décembre 2026.
+- Version du cours : v0.2.1.
+- Référentiel RNCP consulté le 7 décembre 2026 : https://www.francecompetences.fr/recherche/rncp/37873/
