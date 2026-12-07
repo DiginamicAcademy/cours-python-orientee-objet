@@ -548,16 +548,6 @@ del moto     # Objet Moto est détruit.
 
 </details>
 
-**Avant d'ouvrir la correction**, vérifiez que :
-
-- [ ] `Vehicule` est abstraite : `Vehicule("Toyota", "Camry", 2022)` lève une `TypeError`.
-- [ ] `Voiture` et `Moto` héritent de `Vehicule` sans redéclarer marque, modèle, année, vitesse.
-- [ ] `Vehicule.accelerer` est décorée `@abstractmethod`, et chaque fille la redéfinit à sa manière.
-- [ ] `arreter` mise à 0 la vitesse, sans être réécrite dans les classes filles.
-- [ ] `from_factory` est une méthode de classe, et `Voiture.from_factory(...)` renvoie bien une `Voiture`.
-- [ ] Ma voiture porte son nombre de portes, et ma moto seule sait faire des acrobaties.
-- [ ] Une vitesse négative ou un nombre de portes invalide est refusé, pas stocké.
-
 <details>
 <summary>Voir une correction possible</summary>
 

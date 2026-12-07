@@ -263,16 +263,6 @@ except ValeurNegativeException as e:
     print(e)  # Affiche "La valeur ne peut pas être négative."
 ```
 
-**Avant d'ouvrir la correction**, vérifiez que :
-
-- [ ] Ma calculatrice retourne bien un résultat, et n'affiche pas seulement un message.
-- [ ] Une division par zéro ne fait pas s'arrêter le programme.
-- [ ] Une opération inconnue (`"%"`) est signalée au lieu d'être ignorée en silence.
-- [ ] Une saisie non numérique (`"abc"`) est capturée par un `except` explicite.
-- [ ] Ma classe `ValeurNegativeException` hérite de `Exception` et transmet son message.
-- [ ] Le `print(e)` affiche la phrase demandée, et non un message générique.
-- [ ] `verifier_valeur(-5)` interrompt le `try` : la ligne suivante n'est pas exécutée.
-
 <details>
 <summary>Voir une correction possible</summary>
 

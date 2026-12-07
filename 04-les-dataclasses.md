@@ -171,15 +171,6 @@ Le but de l'exercice est d'utiliser des dataclasses `Contact` et `Groupe`.
   détail au [chapitre 08](08-le-csv.md) : faites-le d'abord avec ce que vous savez
   déjà faire sur les fichiers.
 
-**Avant d'ouvrir la correction**, vérifiez que :
-
-- [ ] Mes deux dataclasses sont chacune dans leur fichier et s'importent proprement.
-- [ ] `Groupe` reçoit une liste vide à la création, et deux groupes ne partagent pas la même liste.
-- [ ] Ajouter puis lister un contact affiche nom, prénom, mail et téléphone.
-- [ ] Supprimer un contact qui n'est pas dans le groupe ne fait pas planter le programme.
-- [ ] Un mail sans `@` ne passe pas, et le message de refus est lisible.
-- [ ] Mon `main.py` crée un groupe, y ajoute un contact, le liste, le retire, reliste.
-
 <details>
 <summary>Voir une correction possible</summary>
 

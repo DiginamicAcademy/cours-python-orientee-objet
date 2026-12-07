@@ -385,17 +385,6 @@ Maintenant, les sous-classes doivent la redéfinir pour devenir des classes conc
 instancie un `Chien`, affiche son nom, son âge, son cri, le nombre total d'animaux,
 puis teste votre `from_factory` avec un nom valide et avec un nom trop court.
 
-**Avant d'ouvrir la correction**, vérifiez que :
-
-- [ ] Ma classe `Animal` possède bien un constructeur à deux paramètres et une méthode `crier`.
-- [ ] `population` est incrémentée dans le constructeur **au niveau de la classe**, pas de `self`.
-- [ ] `nombre_animaux` est décorée `@staticmethod` et renvoie un entier.
-- [ ] `print(mon_animal)` affiche la description demandée grâce à `__str__`.
-- [ ] `Chien` hérite de `Animal` et redéfinit `crier` sans réécrire le reste.
-- [ ] `_nom` et `_age` ne sont pas atteignables directement depuis l'extérieur, mais passent par des getters/setters.
-- [ ] `Animal(...)` lève une erreur tant que `crier` n'est pas implémentée dans une classe fille.
-- [ ] `from_factory` refuse un nom de moins de 3 caractères et un âge négatif ou nul.
-
 <details>
 <summary>Voir une correction possible</summary>
 

@@ -230,17 +230,6 @@ bibliothèque devient une **liste de dictionnaires**, qui devient un fichier JSO
 10. Améliorez l'interface utilisateur du programme principal en ajoutant des options
     pour effectuer ces opérations.
 
-**Avant d'ouvrir la correction**, vérifiez que :
-
-- [ ] `Livre` sait afficher ses trois informations, et `Bibliotheque` sait lister ses livres.
-- [ ] Retirer un livre qui n'y est pas affiche un message au lieu de planter.
-- [ ] `LivreEmpruntable` hérite de `Livre`, démarre à `disponible = True`, et l'affiche.
-- [ ] Emprunter un livre déjà emprunté est refusé ; retourner un livre en rayon l'est aussi.
-- [ ] Le programme démarre sans erreur **même si `bibliotheque.json` n'existe pas**.
-- [ ] Après un ajout, je peux ouvrir le fichier à la main et y lire mon livre.
-- [ ] Après un redémarrage, mes livres sont rechargés, avec leur état de disponibilité.
-- [ ] Une recherche par titre renvoie le livre trouvé, et un message clair sinon.
-
 <details>
 <summary>Voir une correction possible</summary>
 
