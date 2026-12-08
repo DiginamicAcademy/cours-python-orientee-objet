@@ -165,6 +165,6 @@ Une précaution, qui vaut pour tous les patterns : si le choix tient en deux cas
 stables, un `if` reste plus simple (KISS, chapitre 01). Le pattern se justifie quand
 la famille s'étend, ou quand le choix doit être fait à l'exécution.
 
-
+---
 
 [← Chapitre précédent](05-les-exceptions.md) · [Sommaire](Readme.md) · [Chapitre suivant →](07-les-fichiers.md)
