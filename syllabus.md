@@ -157,5 +157,5 @@ Les chapitres sont numérotés dans l'ordre de progression ; l'annexe porte un `
 ## 11. Mise à jour
 
 - Dernière mise à jour du syllabus : 8 décembre 2026.
-- Version du cours : v1.0.2.
+- Version du cours : v1.0.4.
 - Référentiel RNCP consulté le 8 décembre 2026 : https://www.francecompetences.fr/recherche/rncp/37873/.
