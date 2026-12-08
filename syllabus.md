@@ -8,14 +8,14 @@
 | Titre RNCP | RNCP37873, TP - Concepteur développeur d'applications |
 | Niveau | Niveau 6 |
 | Certificateur | Ministère du Travail et des Solidarités |
-| Blocs travaillés | Aucun bloc optionnel n'est déclaré. Le module contribue aux blocs BC01, Développer une application sécurisée, et BC02, Concevoir et développer une application sécurisée organisée en couches. |
+| Blocs travaillés | Aucun bloc optionnel n'est déclaré. Le module contribue aux blocs RNCP37873BC01, Développer une application sécurisée, et RNCP37873BC02, Concevoir et développer une application sécurisée organisée en couches. |
 | Durée | 2 jours, soit 14 heures |
 | Mode de déroulement | Mixte : la formation peut se dérouler en présentiel, en distanciel ou en mode mixte |
 | Encadrement | Formateur ou formatrice |
 
 ## 2. Public visé
 
-Ce module s'adresse aux apprenants inscrits au titre RNCP37873, TP - Concepteur développeur d'applications, niveau 6, délivré par le Ministère du Travail et des Solidarités. Il constitue le module de programmation orientée objet en Python. Aucun bloc optionnel n'est déclaré ; le module contribue aux blocs BC01 et BC02.
+Ce module s'adresse aux apprenants inscrits au titre RNCP37873, TP - Concepteur développeur d'applications, niveau 6, délivré par le Ministère du Travail et des Solidarités. Il constitue le module de programmation orientée objet en Python. Aucun bloc optionnel n'est déclaré ; le module contribue aux blocs RNCP37873BC01 et RNCP37873BC02.
 
 ## 3. Prérequis
 
@@ -43,25 +43,23 @@ Ce module s'adresse aux apprenants inscrits au titre RNCP37873, TP - Concepteur 
 
 Le module travaille les compétences suivantes du référentiel :
 
-- **BC01, Développer une application sécurisée : Développer des composants métier.** Les apprenants écrivent des classes métier complètes, encapsulent les données sensibles, contrôlent les valeurs à la création comme à la modification, composent des objets et implémentent les méthodes magiques attendues.
-- **BC02, Concevoir et développer une application sécurisée organisée en couches : Définir l'architecture logicielle d'une application.** Les apprenants appliquent les principes SOLID, KISS, DRY, YAGNI et la loi de Demeter, organisent des classes en hiérarchies, définissent des abstractions et mettent en œuvre les design patterns Singleton, Strategy et Factory Method.
+- **RNCP37873BC01, Développer une application sécurisée : Développer des composants métier.** Les apprenants écrivent des classes métier complètes, encapsulent les données sensibles, contrôlent les valeurs à la création comme à la modification, composent des objets et implémentent les méthodes magiques attendues.
+- **RNCP37873BC02, Concevoir et développer une application sécurisée organisée en couches : Définir l'architecture logicielle d'une application.** Les apprenants appliquent les principes SOLID, KISS, DRY, YAGNI et la loi de Demeter, organisent des classes en hiérarchies, définissent des abstractions et mettent en œuvre les design patterns Singleton, Strategy et Factory Method.
 
 Les autres blocs et compétences du titre ne sont pas travaillés par ce module.
 
 ## 5. Programme minuté
 
-Les deux journées se déroulent de 9h00 à 12h30 et de 13h30 à 17h00, avec une pause déjeuner de 12h30 à 13h30. Les durées reprennent le calibrage du cours et les durées annoncées pour les exercices et les ateliers ; les temps d'atelier accompagné servent à reprendre les exercices et à préparer le TP, dont le rendu se fait hors temps de présence.
+Les deux journées se déroulent de 9h00 à 12h30 et de 13h30 à 17h00, avec une pause déjeuner de 12h30 à 13h30. Les durées des chapitres reprennent le calibrage du cours ; les temps d'atelier accompagné servent à reprendre les exercices et à préparer le TP, dont le rendu se fait hors temps de présence.
 
 ### Journée 1, poser les bases de l'objet
 
 | Horaire | Phase | Durée | Contenu |
 | --- | --- | --- | --- |
 | 9h00 à 9h30 | Chapitre 01, Concepts et principes de programmation | 30 min | POO et impératif, principes SOLID, KISS, DRY, YAGNI, loi de Demeter |
-| 9h30 à 10h15 | Chapitre 02, Programmation orientée objet : les briques de base, lecture | 45 min | classe, constructeur, attributs d'instance et de classe, méthodes d'instance, statiques et de classe, `__str__`, `__eq__`, factory en `@classmethod` |
-| 10h15 à 11h05 | Chapitre 02, exercice de la classe `Animal`, étapes 1 à 6 | 50 min | mise en pratique des briques de base, étape par étape |
+| 9h30 à 11h05 | Chapitre 02, Programmation orientée objet : les briques de base | 95 min | classe, constructeur, attributs d'instance et de classe, méthodes d'instance, statiques et de classe, `__str__`, `__eq__`, factory en `@classmethod` ; exercice de la classe `Animal`, étapes 1 à 6 |
 | 11h05 à 11h15 | Pause | 10 min | |
-| 11h15 à 12h00 | Chapitre 03, Programmation orientée objet : concepts avancés, lecture | 45 min | héritage, `super()`, visibilité, encapsulation, `@property`, surcharge, abstraction avec `abc` |
-| 12h00 à 12h20 | Chapitre 03, exercice `Animal`, étapes 7 à 11 | 20 min | héritage, encapsulation, surcharge, abstraction et factory sur la classe `Animal` |
+| 11h15 à 12h20 | Chapitre 03, Programmation orientée objet : concepts avancés | 65 min | héritage, `super()`, visibilité, encapsulation, `@property`, surcharge, abstraction avec `abc` ; exercice `Animal`, étapes 7 à 11 |
 | 12h20 à 12h30 | Bilan de la matinée et questions | 10 min | |
 | 12h30 à 13h30 | Pause déjeuner | 60 min | |
 | 13h30 à 14h15 | Chapitre 04, Les dataclasses (facultatif) | 45 min | champs annotés, `ClassVar`, `__post_init__`, dataclass et encapsulation ; exercice de gestion de contacts |
@@ -91,7 +89,7 @@ Les neuf chapitres totalisent 505 minutes lorsqu'ils sont tous suivis, soit envi
 ## 6. Méthodes pédagogiques
 
 - Chaque chapitre développe une notion et, sauf le chapitre 06, propose un ou plusieurs exercices ou manipulations ; les objectifs et les points clés du cours sont rassemblés dans la fiche Objectifs et points clés.
-- Les exercices sont intégrés aux chapitres, à l'endroit où la notion est enseignée. Dans les chapitres 02, 04, 05 et 09, leur correction se déplie sous l'énoncé. Le chapitre 03 reprend les étapes 7 à 11 de l'exercice du chapitre 02 et renvoie à sa correction. Les chapitres 07 et 08 proposent des manipulations avec une liste de vérification. Les chapitres 02 et 04 proposent en outre des points de contrôle à vérifier avant d'ouvrir la correction ; le chapitre 06 ne comporte pas d'exercice.
+- Les exercices sont intégrés aux chapitres, à l'endroit où la notion est enseignée. Dans les chapitres 02, 04, 05 et 09, leur correction se déplie sous l'énoncé ; le chapitre 03 reprend les étapes 7 à 11 de l'exercice du chapitre 02 et renvoie à sa correction ; les chapitres 07 et 08 proposent des manipulations avec une liste de vérification ; les chapitres 02 et 04 proposent en outre des points de contrôle à vérifier avant d'ouvrir la correction. Le chapitre 06 ne comporte pas d'exercice.
 - Le chapitre 04 est facultatif ; son exercice est repris à l'étape 5 de l'exercice du chapitre 08, qui se saute avec lui.
 - La progression part de la lecture et d'exercices guidés, puis conduit à des exercices autonomes et à un TP réalisé depuis une page blanche, sans squelette ni données fournies.
 - Le TP de clôture applique l'ensemble du programme à un seul contexte ; le QCM évaluatif porte sur les neuf chapitres.
@@ -137,7 +135,7 @@ Le support de cours est disponible en Markdown dans le dépôt public et en PDF 
 Les chapitres sont numérotés dans l'ordre de progression ; l'annexe porte un `A-`. Chaque ressource est reliée aux objectifs pédagogiques numérotés de la section 4.
 
 - **Chapitre 01, Concepts et principes de programmation.** Deux manières de découper un programme, raisons de choisir la POO, principes SOLID, KISS, DRY, YAGNI et loi de Demeter. Il contribue à l'objectif 1 : les apprenants justifient la POO et nomment les principes qui rendent un code facile à faire vivre ; il fournit aussi le vocabulaire utilisé par les chapitres suivants.
-- **Chapitre 02, Programmation orientée objet : les briques de base.** Classe, constructeur `__init__`, attributs d'instance et attributs de classe, méthodes d'instance, statiques et de classe, `__str__` et `__eq__` ; factory en `@classmethod`, qui présente Factory Method ; exercice de la classe `Animal`, étapes 1 à 6, avec quatre points de contrôle avant la correction. Il contribue à l'objectif 2 : les apprenants écrivent une classe complète, avec ses méthodes et ses méthodes magiques ; l'exercice se poursuit au chapitre 03 pour l'objectif 4, et la factory sert l'objectif 7.
+- **Chapitre 02, Programmation orientée objet : les briques de base.** Classe, constructeur `__init__`, attributs d'instance et attributs de classe, méthodes d'instance, statiques et de classe, `__str__` et `__eq__` ; factory en `@classmethod`, qui présente Factory Method ; exercice de la classe `Animal` en onze étapes, dont les étapes 1 à 6 sont travaillées ici, avec quatre points de contrôle avant la correction. Il contribue à l'objectif 2 : les apprenants écrivent une classe complète, avec ses méthodes et ses méthodes magiques ; l'exercice se poursuit au chapitre 03 pour l'objectif 4, et la factory sert l'objectif 7.
 - **Chapitre 03, Programmation orientée objet : concepts avancés.** Héritage, `super()`, visibilité, encapsulation avec `@property`, surcharge et classes abstraites avec `abc` ; reprise de l'exercice `Animal`, étapes 7 à 11. Il contribue aux objectifs 3 et 4 : les apprenants encapsulent une valeur sensible et organisent des classes en hiérarchie, jusqu'à la classe abstraite.
 - **Chapitre 04, Les dataclasses.** Champs annotés, `ClassVar`, `__post_init__` et combinaison avec l'encapsulation ; exercice de gestion de contacts, avec trois points à vérifier avant la correction. Chapitre facultatif, il contribue à l'objectif 5 et prolonge l'objectif 3 : les apprenants écrivent une dataclass annotée et mesurent ce qu'une dataclass ne protège pas.
 - **Chapitre 05, Les exceptions.** `try`, `except`, `raise`, `finally`, hiérarchie des exceptions et exception personnalisée ; exercices calculatrice et exception personnalisée, et conséquence d'une exception qui n'hérite pas d'`Exception`. Il contribue à l'objectif 6 : les apprenants lèvent et capturent une exception au bon endroit, jusqu'à l'exception personnalisée.
@@ -159,5 +157,5 @@ Les chapitres sont numérotés dans l'ordre de progression ; l'annexe porte un `
 ## 11. Mise à jour
 
 - Dernière mise à jour du syllabus : 8 décembre 2026.
-- Version du cours : v0.4.0.
+- Version du cours : v1.0.0.
 - Référentiel RNCP consulté le 8 décembre 2026 : https://www.francecompetences.fr/recherche/rncp/37873/.
