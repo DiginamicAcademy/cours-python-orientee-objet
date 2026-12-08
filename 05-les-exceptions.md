@@ -119,7 +119,7 @@ finally:
 
 ### E. Le filet de sécurité
 
-> [!WARNING] À manier avec précaution
+> ⚠️ **À manier avec précaution.**
 > Vous pouvez utiliser `try/except` avec `Exception` pour agir comme un filet de
 > sécurité, pour rattraper une exception qui pourrait ne pas avoir été prévue.
 >

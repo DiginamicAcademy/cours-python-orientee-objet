@@ -6,11 +6,9 @@
 
 ## 0. Introduction
 
-Un design pattern n'est pas une bibliothèque à installer : c'est une réponse déjà
-nommée à un problème que d'autres ont rencontré avant vous. Ce chapitre en ouvre
-trois — Singleton, Strategy, Factory Method — et l'exercice vous fait construire le
-dernier, pas à pas ou entièrement seul.
-dernier, pas à pas ou entièrement seul.
+Un design pattern n'est pas une bibliothèque à installer : c'est une réponse déjà
+nommée à un problème que d'autres ont rencontré avant vous. Ce chapitre en étudie
+deux — Singleton et Strategy — sur deux situations concrètes.
 
 > 📖 Vocabulaire et acronymes : [glossaire du cours](A-Glossaire-et-ressources.md).
 
@@ -19,8 +17,6 @@ Au programme :
 - [I. C'est quoi un design pattern ?](#06-i-cest-quoi-un-design-pattern)
 - [II. Singleton](#06-ii-singleton)
 - [III. Strategy](#06-iii-strategy)
-- [IV. Factory Method](#06-iv-factory-method)
-- [V. Exercice](#06-v-exercice)
 
 <a id="06-i-cest-quoi-un-design-pattern"></a>
 

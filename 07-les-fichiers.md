@@ -45,7 +45,7 @@ L'alias est une variable qui référence l'objet de la classe `io` afin de pouvo
 utiliser ses méthodes et attributs. Il doit être évocateur. Exemples :
 `alias_texte_rapide`, `alias_ecriture`, `alias_lecture_ligne`.
 
-> [!TIP] À retenir
+> 💡 **À retenir.**
 > Il ne faut surtout pas oublier le `.close()` ou le `with`.
 
 ### B. Les paramètres
@@ -129,7 +129,7 @@ sinon, **il est vidé** avant l'écriture. Si le chemin n'existe pas, une
 Le mode **`r`** ouvre un fichier en lecture. Si le fichier n'existe pas, une
 `FileNotFoundError` est levée.
 
-> [!TIP] Un `with` n'écrase pas un `with`
+> 💡 **Un `with` n'écrase pas un `with`.**
 > Un fichier ouvert en mode `w` dans un bloc `with` sera vidé. Un autre bloc `with`
 > ouvert plus tard sur le même fichier ne le videra pas si le premier est déjà fermé :
 > ce qui écrase, c'est le mode, pas le `with`.

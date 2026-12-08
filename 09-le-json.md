@@ -183,7 +183,7 @@ sans avoir à la réécrire.
 C'est exactement le raisonnement à l'œuvre dans l'exercice : la liste des livres d'une
 bibliothèque devient une **liste de dictionnaires**, qui devient un fichier JSON.
 
-> [!TIP] Un fichier, un contrat
+> 💡 **Un fichier, un contrat.**
 > Le fichier JSON que produit votre programme devient une donnée d'entrée de son
 > exécution suivante. Si vous changez un nom de clé, l'ancien fichier ne se charge
 > plus : prévoyez le coup (`donnees.get("disponible", True)` plutôt que
@@ -415,12 +415,12 @@ Cet exercice est un **bonus** : il va plus loin que le chapitre et se
 poursuit pendant le TP ou à la maison. Il mobilise tout le cours — héritage,
 abstraction, encapsulation, factory, exceptions, fichiers, JSON.
 
-> [!INFO] MVP
+> ℹ️ **MVP.**
 > **MVP** (Minimum Viable Product, produit minimal viable) : il faut rendre au plus vite
 > le MVP au client, puis itérer sur le code pour ajouter des fonctionnalités et corriger
 > les bugs.
 
-> [!TIP] Méthodologie de travail
+> 💡 **Méthodologie de travail.**
 > Avant de commencer, faites une première représentation en pseudo-UML (Unified Modeling
 > Language) afin de structurer votre pensée, et donc votre code.
 
@@ -458,7 +458,7 @@ abstraction, encapsulation, factory, exceptions, fichiers, JSON.
 15. Implémentez un système de sauvegarde et de chargement de la partie, permettant au
     joueur de revenir à sa progression précédente.
 
-> [!INFO] Objet et équipement
+> ℹ️ **Objet et équipement.**
 > Ils sont lâchés aléatoirement par les monstres à leur mort.
 
 <details>

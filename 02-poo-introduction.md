@@ -120,7 +120,7 @@ son résultat n'existe plus une fois la ligne passée. C'est exactement pour cel
 `__str__` existe (section VIII) : décrire l'objet une fois, et laisser Python décider où
 et quand l'afficher.
 
-<a id="02-v-les-propriétés-statiques"></a>
+<a id="02-v-les-attributs-de-classe"></a>
 
 ## V. Les attributs de classe
 

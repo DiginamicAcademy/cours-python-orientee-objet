@@ -78,7 +78,7 @@ Enfin, la visibilité `private` rend la propriété ou méthode accessible uniqu
 l'intérieur de la classe dans laquelle elle a été construite. Pour déclarer une
 propriété ou méthode `private`, vous pouvez la préfixer par `__`.
 
-> [!WARNING] Particularité de Python
+> ⚠️ **Particularité de Python.**
 > En Python, seul le `__` permet de définir une propriété ou méthode en `private`.
 > Le `_` n'est qu'une convention pour signaler une propriété ou méthode `protected`.
 > Sinon, toutes les propriétés et méthodes sont en `public`.
@@ -279,7 +279,7 @@ fille pour modifier son comportement. Cela permet à la classe fille de personna
 d'étendre le comportement hérité de la classe mère sans nécessairement ajouter de
 nouvelles méthodes abstraites.
 
-> [!INFO] Les interfaces
+> ℹ️ **Les interfaces.**
 > Concept que l'on ne retrouve pas tel quel en Python.
 >
 > Le meilleur mot pour le représenter est un **contrat** : tous les attributs et toutes

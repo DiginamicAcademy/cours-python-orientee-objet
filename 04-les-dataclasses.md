@@ -149,7 +149,7 @@ Le but de l'exercice est d'utiliser des dataclasses `Contact` et `Groupe`.
 - Créez une nouvelle dataclass `Groupe` avec les attributs `nom_groupe` et une
   `liste_contacts`. Placez cette dataclass dans un fichier nommé `groupe.py`.
 
-> [!TIP] Bonus
+> 💡 **Bonus.**
 > Assurez-vous que l'adresse e-mail est valide et que le numéro de téléphone suit un
 > format correct.
 >

@@ -153,7 +153,7 @@ fichier.__next__() # retourne la même valeur et l'incrémente
 le curseur est donc **déjà** sur la deuxième ligne. On peut aussi ignorer la première
 ligne en l'affectant à une variable : `en_tete = next(fichier)`.
 
-> [!TIP] En-tête automatique
+> 💡 **En-tête automatique.**
 > `csv.DictReader` conserve la première ligne en mémoire pour la réutiliser comme
 > en-tête.
 
