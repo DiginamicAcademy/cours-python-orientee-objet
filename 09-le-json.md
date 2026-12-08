@@ -18,7 +18,7 @@ Au programme :
 - [III. Sérialiser et désérialiser un fichier](#09-iii-sérialiser-et-désérialiser-un-fichier)
 - [IV. La correspondance des types](#09-iv-la-correspondance-des-types)
 - [V. Sérialiser ses propres objets](#09-v-sérialiser-ses-propres-objets)
-- [VI. Ateliers](#09-vi-ateliers)
+- [VI. Exercices](#09-vi-exercices-guides)
 
 <a id="09-i-cest-quoi-le-json"></a>
 
@@ -159,12 +159,12 @@ section IV.A. Le pont standard est un aller-retour **objet ↔ dictionnaire** :
 
 ```python
 class Livre:
-    def __init__(self, titre, auteur, annee_publication):
+    def __init__(self, titre: str, auteur: str, annee_publication: int) -> None:
         self.titre = titre
         self.auteur = auteur
         self.annee_publication = annee_publication
 
-    def to_dict(self):
+    def to_dict(self) -> dict:
         return {
             "titre": self.titre,
             "auteur": self.auteur,
@@ -172,7 +172,7 @@ class Livre:
         }
 
     @classmethod
-    def from_dict(cls, donnees):
+    def from_dict(cls, donnees: dict) -> "Livre":
         return cls(donnees["titre"], donnees["auteur"], donnees["annee_publication"])
 ```
 
@@ -189,13 +189,13 @@ bibliothèque devient une **liste de dictionnaires**, qui devient un fichier JSO
 > plus : prévoyez le coup (`donnees.get("disponible", True)` plutôt que
 > `donnees["disponible"]`).
 
-<a id="09-vi-ateliers"></a>
+<a id="09-vi-exercices-guides"></a>
 
-## VI. Ateliers
+## VI. Exercices
 
 ## Exercices
 
-### Exercice 1 — Une bibliothèque persistée en JSON
+### Exercice 5 — Une bibliothèque persistée en JSON
 
 **MVP — version minimale.**
 
@@ -251,12 +251,12 @@ Fichiers : `livre.py`, `livre_empruntable.py`, `bibliotheque.py`, `main.py`,
 
 ```python
 class Livre:
-    def __init__(self, titre, auteur, annee_publication):
+    def __init__(self, titre: str, auteur: str, annee_publication: int) -> None:
         self.titre = titre
         self.auteur = auteur
         self.annee_publication = annee_publication
 
-    def afficher_details(self):
+    def afficher_details(self) -> None:
         print(f"Titre: {self.titre}")
         print(f"Auteur: {self.auteur}")
         print(f"Année de publication: {self.annee_publication}")
@@ -268,11 +268,11 @@ class Livre:
 from livre import Livre
 
 class LivreEmpruntable(Livre):
-    def __init__(self, titre, auteur, annee_publication):
+    def __init__(self, titre: str, auteur: str, annee_publication: int) -> None:
         super().__init__(titre, auteur, annee_publication)
         self.disponible = True
 
-    def afficher_details(self):
+    def afficher_details(self) -> None:
         disponibilite = "disponible" if self.disponible else "emprunté"
         print(f"Titre: {self.titre} - Auteur: {self.auteur} - "
               f"Année de publication: {self.annee_publication} - État: {disponibilite}")
@@ -286,24 +286,24 @@ from livre import Livre
 from livre_empruntable import LivreEmpruntable
 
 class Bibliotheque:
-    def __init__(self):
+    def __init__(self) -> None:
         self.livres = []
 
-    def ajouter_livre(self, livre):
+    def ajouter_livre(self, livre: Livre) -> None:
         self.livres.append(livre)
 
-    def retirer_livre(self, titre):
+    def retirer_livre(self, titre: str) -> None:
         for livre in self.livres:
             if livre.titre == titre:
                 self.livres.remove(livre)
                 return
         print(f"Le livre avec le titre '{titre}' n'est pas dans la bibliothèque.")
 
-    def lister_livres(self):
+    def lister_livres(self) -> None:
         for livre in self.livres:
             livre.afficher_details()
 
-    def emprunter_livre(self, titre):
+    def emprunter_livre(self, titre: str) -> None:
         for livre in self.livres:
             if (livre.titre == titre
                     and isinstance(livre, LivreEmpruntable)
@@ -313,7 +313,7 @@ class Bibliotheque:
                 return
         print(f"Le livre avec le titre '{titre}' n'est pas disponible pour l'emprunt.")
 
-    def retourner_livre(self, titre):
+    def retourner_livre(self, titre: str) -> None:
         for livre in self.livres:
             if (livre.titre == titre
                     and isinstance(livre, LivreEmpruntable)
@@ -323,7 +323,7 @@ class Bibliotheque:
                 return
         print(f"Le livre avec le titre '{titre}' ne peut pas être retourné.")
 
-    def charger_bibliotheque(self):
+    def charger_bibliotheque(self) -> None:
         try:
             with open("bibliotheque.json", "r") as fichier_json:
                 data = json.load(fichier_json)
@@ -344,7 +344,7 @@ class Bibliotheque:
         except FileNotFoundError:
             print("Le fichier 'bibliotheque.json' n'existe pas. La bibliothèque est vide.")
 
-    def sauvegarder_bibliotheque(self):
+    def sauvegarder_bibliotheque(self) -> None:
         data = []
         for livre in self.livres:
             livre_data = {
@@ -409,7 +409,7 @@ traiter de votre côté :
 
 </details>
 
-### Exercice 2 — Bonus : Texte RPG (hors temps)
+### Exercice 6 — Bonus : Texte RPG (hors temps)
 
 Cet exercice est un **bonus** : il va plus loin que le chapitre et se
 poursuit pendant le TP ou à la maison. Il mobilise tout le cours — héritage,
@@ -471,12 +471,12 @@ c'est volontaire, c'est la première itération :
 import random
 
 class Personnage:
-    def __init__(self, nom, points_de_vie, points_attaque):
+    def __init__(self, nom: str, points_de_vie: int, points_attaque: int) -> None:
         self.nom = nom
         self.points_de_vie = points_de_vie
         self.points_attaque = points_attaque
 
-    def attaquer(self, cible):
+    def attaquer(self, cible) -> None:
         degats = random.randint(0, self.points_attaque)
         cible.points_de_vie -= degats
         print(f"{self.nom} attaque {cible.nom} et lui inflige {degats} points de dégâts."
@@ -484,7 +484,7 @@ class Personnage:
 
 
 class Ennemi:
-    def __init__(self, nom, points_de_vie):
+    def __init__(self, nom: str, points_de_vie: int) -> None:
         self.nom = nom
         self.points_de_vie = points_de_vie
 

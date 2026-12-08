@@ -60,8 +60,8 @@ que des liens vérifiés.
 - **Dependency Inversion Principle** (principe d'inversion des dépendances) — on
   dépend des abstractions, pas des détails concrets (chapitre 01).
 - **Design pattern** (patron de conception) — une solution générique à un
-  problème de conception récurrent ; le cours en travaille trois : Singleton,
-  State et Factory Method (chapitre 06).
+  problème de conception récurrent ; le cours en travaille deux : Singleton et
+  Strategy (chapitre 06).
 - **Encapsulation** — rendre les données privées (`__attribut`) et n'y permettre
   l'accès que par des méthodes contrôlées : getters et setters.
 - **Encodage** — la correspondance octets-caractères d'un fichier texte ; on le
@@ -71,7 +71,8 @@ que des liens vérifiés.
 - **Exception** — un objet erreur levé pendant l'exécution ; on la lève avec
   `raise`, on la capture avec `try`/`except` ; toutes héritent de
   `BaseException`.
-- **Factory Method** — patron créateur : une méthode unique (ici `from_factory`)
+- **Factory Method** — patron créationnel : une méthode de classe unique qui centralise
+  la construction (chapitre 02, `from_ligne`).
   choisit quelle classe instancier selon le contexte.
 - **Fin de ligne** — `\r\n` sous Windows, `\n` sous Linux ; `open()` les
   convertit en lecture, `newline=` reprend la main (indispensable en CSV).
@@ -113,9 +114,10 @@ que des liens vérifiés.
   dans les fichiers.
 - **Singleton** — patron créateur qui garantit un seul exemplaire d'une classe,
   avec un point d'accès global (chapitre 06).
-- **State** — patron de comportement : l'objet change de comportement en
-  échangeant l'objet d'état auquel il délègue, au lieu d'empiler des `if`.
-- **Surcharge (redéfinition)** — redéfinir dans la classe fille une méthode
+- **Strategy** — patron de comportement : une famille d'algorithmes derrière un
+  même contrat ; le contexte délègue à celui qu'on lui donne, et changer
+  d'algorithme ne touche pas le contexte.
+- **Surcharge (redéfinition, override)** — redonner un corps, dans la classe fille, à une méthode
   héritée de la mère pour en modifier le comportement.
 - **Visibilité (public, protected, private)** — public : accessible partout ;
   `_protégé` : convention de la classe et de ses héritières ; `__privé` :

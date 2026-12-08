@@ -6,7 +6,7 @@
 
 Une classe, un constructeur, des méthodes : trois mots suffisent à écrire votre
 premier objet. Ce chapitre pose ces briques une par une, puis on les empile dans
-un atelier de onze étapes. Les notions de la seconde moitié de l'atelier
+un exercice de onze étapes. Les notions de la seconde moitié de l'exercice
 (héritage, encapsulation, abstraction) sont détaillées au chapitre suivant :
 faites les étapes 1 à 6 aujourd'hui, reprenez les étapes 7 à 11 après le
 chapitre 03.
@@ -19,7 +19,7 @@ Au programme :
 - [II. Créer une classe](#02-ii-créer-une-classe)
 - [III. Le constructeur](#02-iii-le-constructeur)
 - [IV. Les méthodes](#02-iv-les-méthodes)
-- [V. Les propriétés statiques](#02-v-les-propriétés-statiques)
+- [V. Les attributs de classe](#02-v-les-attributs-de-classe)
 - [VI. Les méthodes statiques](#02-vi-les-méthodes-statiques)
 - [VII. Les méthodes de classe](#02-vii-les-méthodes-de-classe)
 - [VIII. Les méthodes magiques](#02-viii-les-méthodes-magiques)
@@ -68,7 +68,7 @@ tous les objets issus de cette classe**.
 
 ```python
 class User:
-    def __init__(self, nom: str, prenom: str):
+    def __init__(self, nom: str, prenom: str) -> None:
         self.nom = nom
         self.prenom = prenom
 
@@ -98,47 +98,50 @@ par tous les objets issus de cette classe.
 
 ```python
 class User:
-    def __init__(self, nom: str, prenom: str):
+    def __init__(self, nom: str, prenom: str) -> None:
         self.nom = nom
         self.prenom = prenom
 
     # Méthode appelable depuis tous les objets
-    def get_full_name(self):
-        print(f"Utilisateur {self.nom.upper()} {self.prenom.capitalize()}")
+    def initiales(self) -> str:
+        return f"{self.nom[0].upper()}.{self.prenom[0].upper()}."
 
 user1 = User("Doe", "john")
 user2 = User("Hotton", "Robin")
 
-user1.get_full_name()  # Utilisateur DOE John
-user2.get_full_name()  # Utilisateur HOTTON Robin
+print(user1.initiales())  # D.J.
+print(user2.initiales())  # H.R.
 ```
 
-Une méthode qui ne retourne rien (comme ici) s'appelle directement, sans `print()`
-autour : écrire `print(user1.get_full_name())` afficherait le message puis `None`
-sur une seconde ligne, `print` affichant la valeur retournée par la méthode.
+`initiales` **retourne** une chaîne : elle se compose. On peut l'insérer dans une f-string,
+la concaténer, la tester, la réutiliser plus loin sans rien réimprimer. Une méthode qui se
+contente d'imprimer ne rend rien (`None`) : elle ne peut entrer dans aucune expression, et
+son résultat n'existe plus une fois la ligne passée. C'est exactement pour cela que
+`__str__` existe (section VIII) : décrire l'objet une fois, et laisser Python décider où
+et quand l'afficher.
 
 <a id="02-v-les-propriétés-statiques"></a>
 
-## V. Les propriétés statiques
+## V. Les attributs de classe
 
 Les propriétés et méthodes d'une classe sont partagées entre tous les objets-instances
 de cette classe. Quand nous avons besoin de **propriétés de la classe, et non des
 objets** issus de cette classe, on utilise des propriétés **statiques**.
 
-Par exemple, grâce à une propriété statique, on va pouvoir compter le nombre
+Par exemple, grâce à un attribut de classe, on va pouvoir compter le nombre
 d'instances d'une classe.
 
 ```python
 class User:
-    nombre_instance = 0  # Propriété statique de la classe
+    nombre_instance = 0  # Attribut de classe
 
-    def __init__(self, nom: str, prenom: str):
+    def __init__(self, nom: str, prenom: str) -> None:
         User.nombre_instance += 1  # nombre_instance appartient à User, pas à self
         self.nom = nom
         self.prenom = prenom
 
-    def get_full_name(self):
-        print(f"Utilisateur {self.nom.upper()} {self.prenom.capitalize()}")
+    def initiales(self) -> str:
+        return f"{self.nom[0].upper()}.{self.prenom[0].upper()}."
 
 user1 = User("Doe", "john")        # User.nombre_instance += 1
 user2 = User("Hotton", "Robin")    # User.nombre_instance += 1
@@ -161,26 +164,26 @@ décorateur `@staticmethod`.
 class User:
     nombre_instance = 0
 
-    def __init__(self, nom: str, prenom: str):
+    def __init__(self, nom: str, prenom: str) -> None:
         User.nombre_instance += 1
         self.nom = nom
         self.prenom = prenom
 
-    def get_full_name(self) -> None:
-        print(f"{self.nom.upper()} {self.prenom.capitalize()}")
+    def initiales(self) -> str:
+        return f"{self.nom[0].upper()}.{self.prenom[0].upper()}."
 
     # Méthode de classe (statique), self n'est pas en paramètre
     # cls représente la classe (nom libre mais cls est une convention)
     @staticmethod
-    def get_instance_count():
+    def get_instance_count() -> None:
         print(f"Le nombre d'instance est {User.nombre_instance}")
 
 john = User("Doe", "john")
-john.get_full_name()       # On appelle la méthode d'objet depuis l'objet
+print(john.initiales())    # D.J. : méthode d'objet appelée depuis l'objet
 User.get_instance_count()  # On appelle la méthode statique depuis la classe
 
 robin = User("Hotton", "Robin")
-robin.get_full_name()
+print(robin.initiales())   # H.R.
 User.get_instance_count()
 ```
 
@@ -204,33 +207,40 @@ statiques** de la classe, et nous utiliserons les `@classmethod` pour créer des
 class User:
     nombre_instance = 0
 
-    def __init__(self, nom: str, prenom: str):
+    def __init__(self, nom: str, prenom: str) -> None:
         User.nombre_instance += 1
         self.nom = nom
         self.prenom = prenom
 
-    def get_full_name(self):
-        print(f"{self.nom.upper()} {self.prenom.capitalize()}")
+    def initiales(self) -> str:
+        return f"{self.nom[0].upper()}.{self.prenom[0].upper()}."
 
     @staticmethod
-    def get_instance_count():
+    def get_instance_count() -> None:
         print(f"Le nombre d'instance est {User.nombre_instance}")
 
     # Contrairement à une méthode statique, la classe doit être en paramètre
     @classmethod
-    def create_zizou(cls):
-        return cls("Zidane", "Zinédine")
+    def from_ligne(cls, ligne: str) -> "User":
+        nom, prenom = ligne.split(";")
+        return cls(nom, prenom)
 
-zizou = User.create_zizou()
-zizou2 = User("Zidane", "Zinédine")
+zidane = User.from_ligne("Zidane;Zinédine")
+zidane2 = User("Zidane", "Zinédine")
 
-print(zizou.__dict__)   # {'nom': 'Zidane', 'prenom': 'Zinédine'}
-print(zizou2.__dict__)  # {'nom': 'Zidane', 'prenom': 'Zinédine'}
+print(zidane.__dict__)   # {'nom': 'Zidane', 'prenom': 'Zinédine'}
+print(zidane2.__dict__)  # {'nom': 'Zidane', 'prenom': 'Zinédine'}
 ```
 
 `cls` est la classe sur laquelle on appelle la méthode — jamais un objet. C'est ce qui
 permet à une factory de créer une instance sans que l'appelant ait à connaître le nom
 exact de la classe, et de le réutiliser tel quel depuis une classe fille.
+
+Prendre la ligne `"Zidane;Zinédine"` et la découper pour construire un `User` : voilà
+ce qu'une factory apporte. La règle de construction n'existe qu'à un endroit, et le
+jour où le format change, aucun appelant ne bouge. C'est une **factory**, et
+**Factory Method est un patron de conception** : le cours le nomme ici, et le
+chapitre 06 ne le réenseignera pas.
 
 <a id="02-viii-les-méthodes-magiques"></a>
 
@@ -248,11 +258,11 @@ quelques-unes ici. La liste complète est regroupée dans le
 
 ```python
 class User:
-    def __init__(self, nom: str, prenom: str):
+    def __init__(self, nom: str, prenom: str) -> None:
         self.nom = nom
         self.prenom = prenom
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"Utilisateur {self.nom.upper()} {self.prenom.capitalize()}"
 
 johnny = User("Halliday", "johnny")
@@ -267,12 +277,12 @@ print(johnny)  # Utilisateur HALLIDAY Johnny
 
 ```python
 class Youtuber:
-    def __init__(self, nom_de_chaine: str, nb_abonnes: int):
+    def __init__(self, nom_de_chaine: str, nb_abonnes: int) -> None:
         self.nom_de_chaine = nom_de_chaine
         self.nb_abonnes = nb_abonnes
 
     # 2 youtubeurs ayant le même nombre d'abonnés sont considérés comme égaux
-    def __eq__(self, other):
+    def __eq__(self, other: "Youtuber") -> bool:
         return self.nb_abonnes == other.nb_abonnes
 
 squeezie = Youtuber("Squeezie", 10000000)
@@ -291,7 +301,7 @@ par la règle que vous choisissez — ici, le nombre d'abonnés, et non le nom d
 
 ## IX. Mettre tout ça en pratique
 
-Nous avons vu huit briques : classe, constructeur, méthodes, propriété statique,
+Nous avons vu huit briques : classe, constructeur, méthodes, attribut de classe,
 méthode statique, méthode de classe, `__str__`, `__eq__`. L'exercice qui suit les
 assemble toutes, plus quatre notions du chapitre suivant.
 
@@ -326,9 +336,9 @@ programmation orientée objet.
 
 ![Étape 3](assets/animal-etape-03.png)
 
-**Étape 4 — Propriété statique**
+**Étape 4 — Attribut de classe**
 
-- Ajoutez une propriété statique `population` à la classe `Animal`. Cette propriété
+- Ajoutez un attribut de classe `population` à la classe `Animal`. Cet attribut
   doit être initialisée à zéro.
 
 ![Étape 4](assets/animal-etape-04.png)
@@ -415,7 +425,7 @@ from abc import ABC, abstractmethod  # Abstract Base Class
 
 class Animal(ABC):
 
-    population: int = 0  # propriété de classe
+    population: int = 0  # attribut de classe
 
     def __init__(self, nom: str, age: int) -> None:
         self.nom = nom      # appel du setter
@@ -429,15 +439,15 @@ class Animal(ABC):
         return self._nom
 
     @nom.setter
-    def nom(self, nom) -> None:
+    def nom(self, nom: str) -> None:
         self._nom = nom
 
     @property
-    def age(self) -> str:
+    def age(self) -> int:
         return self._age
 
     @age.setter
-    def age(self, age) -> None:
+    def age(self, age: int) -> None:
         self._age = age
 
     # MÉTHODES
@@ -471,7 +481,7 @@ class Chien(Animal):
         return "Woof!"
 
     @classmethod
-    def from_factory(cls, nom: str, age: int) -> "Chien":
+    def from_factory(cls, nom: str, age: int) -> "Chien" | None:
         if len(nom) >= 3:
             return cls(nom, age)
         else:

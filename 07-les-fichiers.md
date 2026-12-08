@@ -20,7 +20,7 @@ Au programme :
 - [V. Les outils de l'objet fichier](#07-v-les-outils-de-lobjet-fichier)
 - [VI. Encodage](#07-vi-encodage)
 - [VII. Séparation de ligne](#07-vii-séparation-de-ligne)
-- [VIII. Atelier](#07-viii-atelier)
+- [VIII. Exercice](#07-viii-exercice)
 
 <a id="07-i-ouvrir-un-fichier"></a>
 
@@ -324,9 +324,9 @@ Sortie obtenue :
 
 Le mode d'écriture utilise `\n` par défaut.
 
-<a id="07-viii-atelier"></a>
+<a id="07-viii-exercice"></a>
 
-## VIII. Atelier
+## VIII. Exercice
 
 Trois manipulations courtes, dans un même fichier de votre création, à faire dans
 l'ordre — chacune réutilise ce que la précédente a écrit.
@@ -346,7 +346,7 @@ l'ordre — chacune réutilise ce que la précédente a écrit.
 
 **Avant de passer au chapitre suivant**, vérifiez que :
 
-- [ ] Mon fichier contient bien quatre lignes distinctes à la fin de l'atelier.
+- [ ] Mon fichier contient bien quatre lignes distinctes à la fin de l'exercice.
 - [ ] J'ai observé un `\n` en fin de chaque chaîne renvoyée par `readlines()`.
 - [ ] Je sais dire ce que `read(5)` renvoie, et pourquoi il a fallu un `seek(0)`.
 - [ ] J'ai utilisé le mode `a`, pas `w`, pour l'ajout — et je sais ce que `w` aurait fait.

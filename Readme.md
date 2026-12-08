@@ -23,7 +23,7 @@ l'héritage et l'abstraction, les dataclasses pour les classes portées par leur
 données, les exceptions pour qu'un programme rate au lieu de se taire. Le CSV
 (Comma Separated Values, valeurs séparées par des virgules) et le JSON ferment la
 boucle : le code produit désormais des fichiers que d'autres relisent. Trois design
-patterns — Singleton, State, factory — viennent ranger tout cela du côté du code des
+patterns — Singleton, Strategy, factory — viennent ranger tout cela du côté du code des
 autres, celui qu'on doit comprendre sans en lire l'auteur.
 
 Le cours se termine sur un TP qui reprend l'ensemble du programme sur un seul
@@ -39,7 +39,7 @@ Vous serez capable de :
 - **Organiser** des classes en hiérarchie : héritage, `super()`, surcharge d'une méthode héritée, classe abstraite avec le module `abc`.
 - **Écrire** une dataclass annotée, avec une valeur par défaut, un `__post_init__` et une factory en `@classmethod`.
 - **Lever** et **capturer** une exception au bon endroit, jusqu'à l'exception personnalisée que votre métier exige.
-- **Reconnaître** et **utiliser** trois design patterns : Singleton, State, factory.
+- **Reconnaître** et **utiliser** deux design patterns : Singleton et Strategy.
 - **Lire et écrire** des fichiers, du CSV et du JSON, et persister une classe que vous avez écrite.
 
 ## Prérequis
@@ -54,33 +54,25 @@ Vous serez capable de :
 
 ## Sommaire
 
-Le découpage en deux journées est un **parcours conseillé, pas un horaire imposé** : les
-supports restent ouverts après la formation et chacun avance à son rythme.
-
-### Journée 1 — poser les bases de l'objet
+Les chapitres s'enchaînent dans l'ordre, mais chacun avance à son rythme : les
+supports restent ouverts après la formation.
 
 | # | Chapitre | Ce qu'on y fait |
 | --- | --- | --- |
 | 01 | [Concepts et principes de programmation](01-concepts-et-principes-de-programmation.md) | pourquoi l'objet, et ce qui rend un code facile à faire vivre |
-| 02 | [Programmation orientée objet : les briques de base](02-poo-introduction.md) | classe, constructeur, propriétés, méthodes, méthodes magiques |
-| 03 | [Programmation orientée objet : concepts avancés](03-poo-concepts-avances.md) | héritage, `super()`, encapsulation, classes abstraites |
-| 04 | [Les dataclasses](04-les-dataclasses.md) | classes portées par leurs données, `__post_init__`, factory |
+| 02 | [Programmation orientée objet : les briques de base](02-poo-introduction.md) | classe, constructeur, propriétés, méthodes, méthodes magiques |
+| 03 | [Programmation orientée objet : concepts avancés](03-poo-concepts-avances.md) | héritage, `super()`, encapsulation, classes abstraites |
+| 04 | [Les dataclasses](04-les-dataclasses.md) | facultatif - classes portées par leurs données, `__post_init__`, factory |
 | 05 | [Les exceptions](05-les-exceptions.md) | `try`, `except`, `raise`, `finally`, exception personnalisée |
-
-Le chapitre 01 code peu : il pose le vocabulaire que les huit suivants utilisent — les
-cinq principes SOLID (Single Responsibility, Open/Closed, Liskov Substitution,
-Interface Segregation, Dependency Inversion), KISS (Keep It Simple, Stupid), DRY
-(Don't Repeat Yourself), YAGNI (You Aren't Gonna Need It) et la loi de Demeter.
-
-### Journée 2 — faire vivre et faire durer
-
-| # | Chapitre | Ce qu'on y fait |
-| --- | --- | --- |
-| 06 | [Les design patterns](06-les-design-pattern.md) | Singleton, State, factory : ce qu'un pattern est, et ce qu'il n'est pas |
+| 06 | [Les design patterns](06-les-design-pattern.md) | Singleton, Strategy, factory : ce qu'un pattern est, et ce qu'il n'est pas |
 | 07 | [Les fichiers](07-les-fichiers.md) | modes d'ouverture, `with`, curseur, encodage et fins de ligne |
 | 08 | [Le CSV](08-le-csv.md) | lire et écrire avec `reader`, `DictReader`, `writer`, `DictWriter` |
 | 09 | [Le JSON](09-le-json.md) | `dumps` / `loads`, `dump` / `load`, sérialiser une classe |
 
+Le chapitre 01 code peu : il pose le vocabulaire que les huit suivants utilisent. Les
+cinq principes SOLID (Single Responsibility, Open/Closed, Liskov Substitution,
+Interface Segregation, Dependency Inversion), KISS (Keep It Simple, Stupid), DRY
+(Don't Repeat Yourself), YAGNI (You Aren't Gonna Need It) et la loi de Demeter.
 ### TP de clôture
 
 | # | Sujet |

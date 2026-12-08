@@ -18,7 +18,7 @@ Au programme :
 - [III. Capturer une exception](#05-iii-capturer-une-exception)
 - [IV. Où placer le `try` ?](#05-iv-où-placer-le-try)
 - [V. La hiérarchie des exceptions](#05-v-la-hiérarchie-des-exceptions)
-- [VI. Ateliers](#05-vi-ateliers)
+- [VI. Exercices](#05-vi-exercices-guides)
 
 <a id="05-i-définition"></a>
 
@@ -91,7 +91,7 @@ Pour lever une exception **délibérément**, on utilise l'instruction `raise`. 
 l'utilise pour signaler une erreur ou un cas d'erreur spécifique dans son propre code.
 
 ```python
-def diviser(a, b):
+def diviser(a: float, b: float) -> float:
     if b == 0:
         raise ValueError("Le dénominateur ne peut pas être zéro.")
     return a / b
@@ -203,13 +203,13 @@ Les exceptions qui nous concernent au quotidien héritent de `Exception`. Les co
 | `UnicodeTranslateError` | Échec de la traduction unicode. |
 | `LookupError` | Clé ou index de recherche invalide (classe de base de `KeyError` et `IndexError`). |
 
-<a id="05-vi-ateliers"></a>
+<a id="05-vi-exercices-guides"></a>
 
-## VI. Ateliers
+## VI. Exercices
 
 ## Exercices
 
-### Exercice 1 — Une calculatrice qui ne plante pas
+### Exercice 3 — Une calculatrice qui ne plante pas
 
 1. Créez une fonction appelée `calculatrice` qui prend trois arguments : `nombre1`
    (un nombre), `nombre2` (un nombre), et `operation` (une chaîne de caractères
@@ -237,7 +237,7 @@ resultat = calculatrice(10, 0, "/")  # Résultat attendu : "Division par zéro i
 print(resultat)
 ```
 
-### Exercice 2 — Une exception personnalisée
+### Exercice 4 — Une exception personnalisée
 
 L'objectif est de créer une exception personnalisée appelée `ValeurNegativeException`,
 levée chaque fois qu'une valeur négative est rencontrée. Les étapes :
@@ -276,7 +276,7 @@ partie de son API.
 
 **Un chemin possible, pas le seul.**
 
-**Exercice 1 — la calculatrice.** Un fichier, avec la fonction puis son utilisation
+**Exercice 3 — la calculatrice.** Un fichier, avec la fonction puis son utilisation
 interactive :
 
 ```python
@@ -317,15 +317,15 @@ Trois lectures à en tirer :
   condition est fausse et rien n'est affiché. Écrivez `if resultat is not None:` pour
   distinguer « pas de résultat » de « résultat nul ».
 
-**Exercice 2 — l'exception personnalisée.**
+**Exercice 4 — l'exception personnalisée.**
 
 ```python
 class ValeurNegativeException(Exception):
-    def __init__(self, message="Une erreur personnalisée s'est produite."):
+    def __init__(self, message: str = "Une erreur personnalisée s'est produite.") -> None:
         super().__init__(message)
 
 
-def verifier_valeur(valeur):
+def verifier_valeur(valeur: int) -> None:
     if valeur < 0:
         raise ValeurNegativeException()
     else:
@@ -351,7 +351,7 @@ raise ValeurNegativeException("La valeur ne peut pas être négative.")
 ou, en changeant la valeur par défaut du constructeur :
 
 ```python
-def __init__(self, message="La valeur ne peut pas être négative."):
+def __init__(self, message: str = "La valeur ne peut pas être négative.") -> None:
 ```
 
 **Points à retenir.**

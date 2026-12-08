@@ -31,7 +31,7 @@ Chaque chapitre du support n'en porte plus que le renvoi.
 À l'issue de ce chapitre, vous serez capable de :
 
 - **Écrire** une classe Python avec un constructeur `__init__` et des méthodes.
-- **Distinguer** une propriété d'instance, une propriété statique et un attribut de classe.
+- **Distinguer** un attribut d'instance d'un attribut de classe.
 - **Choisir** entre méthode d'instance, méthode statique (`@staticmethod`) et méthode de classe (`@classmethod`).
 - **Personnaliser** l'affichage et la comparaison d'un objet avec les méthodes magiques `__str__` et `__eq__`.
 
@@ -41,7 +41,7 @@ Chaque chapitre du support n'en porte plus que le renvoi.
   l'objet en cours dans une méthode d'instance.
 - `__init__` est appelé à chaque instanciation : c'est là que vivent les propriétés
   d'instance, et les règles de création.
-- Une **propriété statique** appartient à la classe (`User.nombre_instance`), pas à
+- Un **attribut de classe** appartient à la classe (`User.nombre_instance`), pas à
   `self` : c'est ce qui permet de compter les instances.
 - `@staticmethod` range une fonction dans la classe ; `@classmethod` reçoit `cls` et
   sert de **factory**.
@@ -77,7 +77,7 @@ Chaque chapitre du support n'en porte plus que le renvoi.
 À l'issue de ce chapitre, vous serez capable de :
 
 - **Reconnaître** le cas d'usage d'une dataclass : une classe portée par ses données.
-- **Écrire** une dataclass annotée, avec une valeur par défaut et une propriété de classe.
+- **Écrire** une dataclass annotée, avec une valeur par défaut et un attribut de classe.
 - **Utiliser** `__post_init__` pour exécuter un traitement à la construction.
 - **Combiner** dataclass et encapsulation quand une valeur doit être contrôlée.
 
@@ -85,7 +85,7 @@ Chaque chapitre du support n'en porte plus que le renvoi.
 
 - Une **dataclass** déclare des champs annotés et génère `__init__`, `__repr__` et
   `__eq__` : elle supprime la répétition, pas la conception.
-- `ClassVar[int]` signale une **propriété de classe** : elle ne devient pas un champ
+- `ClassVar[int]` signale un **attribut de classe** : elle ne devient pas un champ
   du constructeur.
 - `__post_init__(self)` s'exécute **après** le remplissage des champs : compteurs,
   champs dérivés, validations.
@@ -123,7 +123,7 @@ Chaque chapitre du support n'en porte plus que le renvoi.
 À l'issue de ce chapitre, vous serez capable de :
 
 - **Définir** un design pattern et dire ce qu'il n'est pas (une bibliothèque, une recette).
-- **Reconnaître** le Singleton et le pattern State dans du code existant.
+- **Reconnaître** le Singleton et le pattern Strategy dans du code existant.
 - **Écrire** une factory avec `@classmethod` qui refuse les paramètres invalides.
 - **Choisir** entre instancier une classe directement et passer par une méthode de création.
 
@@ -133,8 +133,8 @@ Chaque chapitre du support n'en porte plus que le renvoi.
   coller : ce qui se réutilise est la structure et le rôle.
 - **Singleton** : une seule instance, garantie par `__new__`, accès global — utile
   pour une ressource partagée, gêné dès qu'il faut repartir de zéro.
-- **State** : le contexte délègue à un objet d'état ; le même geste change d'effet
-  quand l'état change, sans gerbe de `if` dans le contexte.
+- **Strategy** : une famille d'algorithmes derrière un même contrat ; le contexte
+  délègue à celui qu'on lui donne, et changer d'algorithme ne le modifie pas.
 - **Factory Method** : un point d'entrée unique de création, naturalisé en Python par
   un `@classmethod` qui reçoit `cls`.
 - Le bénéfice d'une factory n'est pas de créer des objets — c'est de **centraliser les

@@ -54,7 +54,7 @@ Un programme qui « marche » n'est pas un programme réussi. La question qu'u
 développeur se pose après chaque modification est : *est-ce que je peux encore
 comprendre, étendre et corriger ce code sans tout casser ?*
 
-> 🧪 **Atelier rapide**
+> 🧪 **Exercice rapide**
 >
 > Pensez à un script que vous avez écrit en cours impératif (une calculatrice, un
 > gestionnaire de notes, un jeu de devinettes). Sans ouvrir l'éditeur, répondez en
@@ -136,7 +136,7 @@ Les chapitres qui suivent prennent les fondements de la POO un par un :
 
 - **classes et objets** : la base de tout système orienté objet ;
 - **attributs et méthodes** : les données internes et le comportement ;
-- **propriétés statiques, méthodes statiques et méthodes de classe** ;
+- **attributs de classe, méthodes statiques et méthodes de classe** ;
 - **méthodes magiques** : `__init__`, `__str__`, `__eq__`, `__del__` ;
 - **héritage, encapsulation, surcharge, abstraction** : spécialiser, protéger,
   redéfinir, imposer un contrat ;

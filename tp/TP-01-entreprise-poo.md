@@ -21,7 +21,7 @@ Le TP met en pratique toute la POO (programmation orientée objet) vue dans le c
 À l'issue de ce TP, vous serez capable de :
 
 - **Écrire** une classe totalement encapsulée : attributs cachés, lecture par `@property`, écriture contrôlée par un setter qui **lève** une exception plutôt que d'afficher un message.
-- **Construire** une dataclass avec une valeur par défaut, une propriété de classe et une **factory** en `@classmethod`.
+- **Construire** une dataclass avec une valeur par défaut, un attribut de classe et une **factory** en `@classmethod`.
 - **Composer** des objets : un compte **contient** un client, il ne le recopie pas.
 - **Fabriquer** une donnée dérivée à la construction : un identifiant fait de lettres aléatoires et d'une date reformatée.
 - **Partager** un état au niveau de la classe : tenir le registre des objets créés et en faire la somme à la demande.
@@ -100,7 +100,7 @@ L'entreprise Diginamic, ayant son siège social au 40 rue Louis Lépine - 34470 
 - Quatre champs, tous de type `str`, **déclarés dans cet ordre** : `type_de_bdd` (par exemple `mysql`, `mariadb`, `postgresql`), `utilisateur`, `mot_de_passe`, `hote`.
 - Le champ `hote` a une valeur par défaut : `localhost`, si rien n'est précisé.
 - **Le mot de passe ne doit jamais apparaître dans la représentation de l'objet.** Un `print` de connexion, une trace dans un journal, un message d'erreur : dans tous ces cas, ce que Python affiche, c'est le `repr` de l'objet. Un mot de passe qui y figure est un mot de passe diffusé.
-- La classe possède une propriété de classe `nb_instance`, qui s'incrémente à chaque création d'objet. Elle ne doit **pas** devenir un champ : le constructeur ne doit pas demander de compteur. Le chapitre 04, section III.A, donne l'annotation qui règle l'affaire.
+- La classe possède un attribut de classe `nb_instance`, qui s'incrémente à chaque création d'objet. Elle ne doit **pas** devenir un champ : le constructeur ne doit pas demander de compteur. Le chapitre 04, section III.A, donne l'annotation qui règle l'affaire.
 - La classe possède une méthode **statique** `rapport()` qui renvoie la phrase :
 
 ```text
@@ -256,7 +256,7 @@ Un fichier qui ne démarre pas ne peut pas être corrigé : lancez chaque scrip
 | Encapsulation | Un `print` ne montre que ce que la classe accepte de montrer ; écrire directement un attribut protégé lève une `AttributeError` |
 | Contrôle des données sensibles | SIRET et NIR invalides sont refusés par une exception, à la création comme à la modification |
 | Noms imposés | Classes, attributs et méthodes demandés sont présents sous les noms donnés |
-| Mécanique de classe | Propriété de classe, méthode statique, méthode de classe et factory sont chacune à leur place |
+| Mécanique de classe | Attribut de classe, méthode statique, méthode de classe et factory sont chacune à leur place |
 | Date | Une seule date en mémoire, deux écritures : lue en ISO, reformattée en `DDMMYYYY` |
 | Somme partagée | `solde_total()` suit les modifications de solde |
 | Méthodes magiques | `__str__` conforme à la consigne, `__eq__` fondé sur le solde et robuste |
@@ -287,11 +287,10 @@ Ces exercices du cours préparent le TP, ils ne s'y substituent pas.
 | Travail préparatoire | Ce qu'il prépare |
 | --- | --- |
 | [Chapitre 02](../02-poo-introduction.md) — Exercice 1, La classe Animal, pas à pas | Écrire une classe, son constructeur, ses méthodes, son `__str__` |
-| [Chapitre 03](../03-poo-concepts-avances.md) — Atelier, reprenez l'exercice 1 | Visibilité, `@property`, setters qui valident |
-| [Chapitre 04](../04-les-dataclasses.md) — Exercice 1, Gestion de contacts en dataclasses | Exercice 2 du TP, et la limite de la dataclass verrouillée |
-| [Chapitre 05](../05-les-exceptions.md) — Exercices 1 et 2 | Refuser une valeur invalide par une exception |
-| [Chapitre 06](../06-les-design-pattern.md) — Exercice 1, VehiculeFactory | La `factory_production()` de l'exercice 2 |
-| [Chapitre 09](../09-le-json.md) — Exercice 1, Une bibliothèque persistée en JSON | Tout l'exercice bonus |
+| [Chapitre 03](../03-poo-concepts-avances.md) — Exercice, reprenez l'exercice 1 | Visibilité, `@property`, setters qui valident |
+| [Chapitre 04](../04-les-dataclasses.md) — Exercice 2, Gestion de contacts en dataclasses | Exercice 2 du TP, et la limite de la dataclass verrouillée |
+| [Chapitre 05](../05-les-exceptions.md) — Exercices 3 et 4 | Refuser une valeur invalide par une exception |
+| [Chapitre 09](../09-le-json.md) — Exercice 5, Une bibliothèque persistée en JSON | Tout l'exercice bonus |
 
 ---
 

@@ -16,9 +16,9 @@ Au programme :
 - [I. L'héritage](#03-i-lhéritage)
 - [II. La visibilité](#03-ii-la-visibilité)
 - [III. L'encapsulation](#03-iii-lencapsulation)
-- [IV. La surcharge](#03-iv-la-surcharge)
+- [IV. La redéfinition](#03-iv-la-surcharge)
 - [V. L'abstraction](#03-v-labstraction)
-- [VI. Atelier — reprenez l'exercice 1](#03-vi-atelier--reprenez-lexercice-1)
+- [VI. Exercice — reprenez l'exercice 1](#03-vi-exercice--reprenez-lexercice-1)
 
 <a id="03-i-lhéritage"></a>
 
@@ -33,23 +33,23 @@ de la classe mère.
 
 ```python
 class User:
-    def __init__(self, nom: str, prenom: str):
+    def __init__(self, nom: str, prenom: str) -> None:
         self.nom = nom
         self.prenom = prenom
 
-    def get_full_name(self):
-        print(f"Utilisateur {self.nom.upper()} {self.prenom.capitalize()}")
+    def initiales(self) -> str:
+        return f"{self.nom[0].upper()}.{self.prenom[0].upper()}."
 
 
 # La classe Admin dérive de la classe mère
 class Admin(User):
-    def __init__(self, nom: str, prenom: str):
+    def __init__(self, nom: str, prenom: str) -> None:
         super().__init__(nom, prenom)  # Appel du constructeur de la classe mère
         self.admin = True              # Propriété spécifique à la classe Admin
 
 
 admin = Admin("Clooney", "Georges")
-admin.get_full_name()  # méthode de la classe mère accessible depuis la classe fille
+print(admin.initiales())  # C.G. : méthode de la classe mère accessible depuis la fille
 ```
 
 `super()` représente la classe mère. On appelle le constructeur de la classe mère dans
@@ -108,22 +108,22 @@ créer ou non des méthodes selon qu'on veut autoriser l'accès ou la mutabilit�
 ```python
 class User:
 
-    def __init__(self, nom: str, prenom: str):
+    def __init__(self, nom: str, prenom: str) -> None:
         self.__nom = nom
         self.__prenom = prenom
 
     # Getter & setter => propriété en lecture/écriture
     @property
-    def nom(self):
+    def nom(self) -> str:
         return self.__nom
 
     @nom.setter
-    def nom(self, valeur):
+    def nom(self, valeur: str) -> None:
         self.__nom = valeur
 
     # Getter sans setter => propriété en lecture seule
     @property
-    def prenom(self):
+    def prenom(self) -> str:
         return self.__prenom
 
 
@@ -157,15 +157,15 @@ passées au constructeur sont valides. Pour cela, on met les **validations** dan
 ```python
 class User:
 
-    def __init__(self, nom: str):
+    def __init__(self, nom: str) -> None:
         self.nom: str = nom  # Appel du setter
 
     @property
-    def nom(self):
+    def nom(self) -> str:
         return self.__nom
 
     @nom.setter
-    def nom(self, valeur):
+    def nom(self, valeur: str) -> None:
         if not isinstance(valeur, str) or len(valeur) < 2:
             raise ValueError("Le nom doit être une chaîne de caractères d'au moins 2 caractères.")
         self.__nom = valeur
@@ -184,41 +184,37 @@ Surcharger une méthode définie dans une **classe mère**, c'est l'action de la
 
 ```python
 class User:
-    def __init__(self, nom: str, prenom: str):
+    def __init__(self, nom: str, prenom: str) -> None:
         self.nom = nom
         self.prenom = prenom
 
-    def get_full_name(self):
-        print(f"{self.__class__.__name__}: nom={self.nom.upper()}, prenom={self.prenom.capitalize()}")
+    def initiales(self) -> str:
+        return f"{self.nom[0].upper()}.{self.prenom[0].upper()}."
 
 
 class Admin(User):
-    def __init__(self, nom: str, prenom: str):
+    def __init__(self, nom: str, prenom: str) -> None:
         super().__init__(nom, prenom)
         self.admin = True
 
     # Surcharge de la méthode de la classe mère
-    def get_full_name(self):
-        print(f"{super().get_full_name()}, admin={self.admin}")
+    def initiales(self) -> str:
+        return super().initiales() + " (admin)"
 
 
 admin = Admin("Clooney", "Georges")
-admin.get_full_name()
+print(admin.initiales())  # C.G. (admin)
 ```
 
-**Sortie réelle de ce code**, et elle mérite qu'on s'y arrête :
+**Sortie de ce code** : `C.G. (admin)`.
 
-```text
-Admin: nom=CLOONEY, prenom=Georges
-None, admin=True
-```
-
-La mère **affiche** et ne **retourne** rien : `super().get_full_name()` affiche donc la
-première ligne, puis vaut `None` à l'intérieur de la chaîne formatée. C'est le piège
-signalé au chapitre 02, version héritage. Pour rendre l'exemple propre, il faut que la
-mère retourne une chaîne (`return f"..."`) et que l'appelant décide de l'afficher : une
-méthode qui rend un service doit retourner quelque chose, une méthode qui affiche ne
-doit pas être réutilisée dans une expression.
+La mère **retourne** une chaîne, la fille **compose** dessus : `super().initiales()` vaut
+`"C.G."`, et `+ " (admin)"` l'enrichit sans rien afficher. C'est tout l'intérêt d'une
+méthode qui retourne : elle se compose, on peut l'insérer dans une f-string, la
+concaténer, la tester, la réutiliser ailleurs. Une méthode qui se contente d'imprimer ne
+rend rien (`None`) : elle ne peut entrer dans aucune expression, et son résultat n'existe
+plus une fois la ligne passée. C'est exactement pour cela que `__str__` existe (chapitre
+02, section VIII), et qu'une méthode d'affichage ne le remplace pas.
 
 Grâce à l'héritage, nous pouvons **hériter** de toutes les fonctionnalités que nous
 voulons dans la classe fille, mais si certaines méthodes ne nous conviennent plus pour
@@ -252,16 +248,16 @@ abstraites que les classes filles doivent implémenter.
 from abc import ABC, abstractmethod
 
 class Utilisateur(ABC):
-    def __init__(self, nom, prenom):
+    def __init__(self, nom: str, prenom: str) -> None:
         self.nom = nom
         self.prenom = prenom
 
     @abstractmethod
-    def afficher_nom_complet(self):
+    def afficher_nom_complet(self) -> str:
         pass
 
 class Admin(Utilisateur):
-    def afficher_nom_complet(self):
+    def afficher_nom_complet(self) -> str:
         return f"Administrateur {self.nom.upper()} {self.prenom.capitalize()}"
 
 
@@ -290,16 +286,16 @@ nouvelles méthodes abstraites.
 > les méthodes d'une interface sont abstraits. Une classe qui l'implémente doit fournir
 > le comportement, sans hériter d'aucune implémentation.
 
-<a id="03-vi-atelier--reprenez-lexercice-1"></a>
+<a id="03-vi-exercice--reprenez-lexercice-1"></a>
 
-## VI. Atelier — reprenez l'exercice 1
+## VI. Exercice — reprenez l'exercice 1
 
 Aucun exercice nouveau ici : vous avez déjà tout ce qu'il faut pour terminer
 l'[exercice 1 du chapitre 02](02-poo-introduction.md),
 dont les étapes 7 à 11 reposent sur ce chapitre (héritage, encapsulation, surcharge,
 abstraction, factory).
 
-**Atelier.** Reprenez `animal.py` et `chien.py` et enchaînez dans cet ordre :
+**Exercice.** Reprenez `animal.py` et `chien.py` et enchaînez dans cet ordre :
 
 1. `class Chien(Animal)` — vérifiez que `Chien("Rex", 3)` fonctionne sans réécrire le constructeur ;
 2. `_nom` et `_age` avec leurs getters/setters — vérifiez que `animal.nom` lit et que `animal._nom` est toujours atteignable (rappel : `_` n'est qu'une convention) ;

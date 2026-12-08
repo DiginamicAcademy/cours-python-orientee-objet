@@ -2,6 +2,8 @@
 
 # 04 - Les dataclasses
 
+> ⏭️ **Facultatif.** Sauter ce chapitre ne casse pas la suite : rien de ce qui suit n'en dépend, à une réserve près, une étape de l'exercice du chapitre 08 reprend son exercice et se saute avec lui.
+
 ## 0. Introduction
 
 Une classe qui ne fait que porter des données, c'est quatre méthodes recopiées à
@@ -17,7 +19,7 @@ Au programme :
 - [II. Sans dataclass, avec dataclass](#04-ii-sans-dataclass-avec-dataclass)
 - [III. Les deux annotations qui changent tout](#04-iii-les-deux-annotations-qui-changent-tout)
 - [IV. Une dataclass protège-t-elle quoi que ce soit ?](#04-iv-une-dataclass-protège-t-elle-quoi-que-ce-soit)
-- [V. Atelier](#04-v-atelier)
+- [V. Exercice](#04-v-exercice)
 
 <a id="04-i-ce-quest-une-dataclass"></a>
 
@@ -46,7 +48,7 @@ Une classe classique qui se contente de porter deux champs :
 class User:
     nombre_instance = 0
 
-    def __init__(self, nom: str, prenom: str):
+    def __init__(self, nom: str, prenom: str) -> None:
         User.nombre_instance += 1
         self.nom = nom
         self.prenom = prenom
@@ -63,9 +65,9 @@ from typing import ClassVar
 class UserDataclass:
     nom: str
     prenom: str
-    nombre_instance: ClassVar[int] = 0  # ClassVar : propriété de classe
+    nombre_instance: ClassVar[int] = 0  # ClassVar : attribut de classe
 
-    def __post_init__(self):  # Méthode appelée après la construction de l'objet
+    def __post_init__(self) -> None:  # Méthode appelée après la construction de l'objet
         UserDataclass.nombre_instance += 1
 ```
 
@@ -107,7 +109,7 @@ création, ce qui est exactement le bug que l'on cherche à éviter.
 `__post_init__(self)` est appelée **après** que la dataclass a rempli les champs.
 C'est le point de chute naturel pour :
 
-- incrémenter une propriété de classe (comme ici) ;
+- incrémenter un attribut de classe (comme ici) ;
 - calculer un champ dérivé des autres (`self.full_name = f"{self.nom} {self.prenom}"`) ;
 - valider une valeur, ou déléguer la validation à un setter.
 
@@ -127,13 +129,13 @@ Dès qu'une valeur doit être **contrôlée** (un mail qui contient un `@`, un �
 positif), on revient à l'encapsulation : le champ reste privé et la règle vit dans un
 setter. C'est exactement le programme de l'exercice qui suit.
 
-<a id="04-v-atelier"></a>
+<a id="04-v-exercice"></a>
 
-## V. Atelier
+## V. Exercice
 
 ## Exercices
 
-### Exercice 1 — Gestion de contacts en dataclasses
+### Exercice 2 — Gestion de contacts en dataclasses
 
 N'oubliez pas de faire un `main.py` pour créer vos objets et utiliser leurs méthodes,
 afin d'être sûr que votre code fonctionne.
@@ -204,7 +206,7 @@ class Contact:
         return self._mail
 
     @mail.setter
-    def mail(self, new_mail) -> None:
+    def mail(self, new_mail: str) -> None:
         pattern = r"^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
         if re.match(pattern, new_mail):
             self._mail = new_mail
@@ -216,7 +218,7 @@ class Contact:
         return self._tel
 
     @tel.setter
-    def tel(self, new_tel) -> None:
+    def tel(self, new_tel: str) -> None:
         if len(new_tel) == 10 and new_tel.isdigit():
             self._tel = new_tel
         else:

@@ -31,6 +31,9 @@ style: |
   .split img {max-width: 100%; max-height: 58vh}
   .media-reduit {display: flex; justify-content: center}
   .media-reduit img {max-height: 310px; width: auto}
+  section.uml {padding-right: 450px}
+  .uml-coin {position: absolute; top: 110px; right: 34px; width: 380px; display: flex; justify-content: center}
+  .uml-coin img {max-width: 100%; max-height: 540px; width: auto; height: auto}
 paginate: true
 header: "Python orienté objet — du script à la conception"
 footer: "![height:20px](assets/Logo-diginamic-color-blk.png)"
@@ -62,17 +65,21 @@ Neuf chapitres · un TP de clôture
 
 ---
 
-## Programme — poser les bases de l'objet
+## Programme
 
 | Ce qui se joue |
-|---|---|
-| Chapitre 01 - Concepts et principes de programmation : SOLID, KISS, DRY, YAGNI, Demeter |
-| Chapitre 02 - Les briques de base : classe, constructeur, propriétés, méthodes, méthodes magiques |
-| Chapitre 02 - Atelier « La classe Animal, pas à pas », étapes 1 à 6 |
-| Chapitre 03 - Concepts avancés : héritage, super(), encapsulation, propriétés, classes abstraites |
-| Chapitre 03 - Atelier : Animal, étapes 7 à 11, rejouées avec l'héritage |
+|---|
+| Chapitre 01 - Concepts et principes de programmation : SOLID, KISS, DRY, YAGNI, Demeter |
+| Chapitre 02 - Les briques de base : classe, attributs, méthodes, méthodes magiques |
+| Chapitre 03 - Concepts avancés : héritage, super(), encapsulation, `@property`, classes abstraites |
 | Chapitre 04 - Les dataclasses |
 | Chapitre 05 - Les exceptions |
+| Chapitre 06 - Les design patterns : Singleton, Strategy |
+| Chapitre 07 - Les fichiers : les modes d'ouverture, `with`, lire et écrire |
+| Chapitre 08 - Le CSV : lire et écrire ligne à ligne, le module `csv` |
+| Chapitre 09 - Le JSON : `dump`, `load`, persister une classe |
+
+**Travail pratique de clôture** : entreprise et comptes, en autonomie.
 
 
 ---
@@ -113,6 +120,17 @@ Elle permet aussi de mettre en œuvre les bonnes pratiques de conception logicie
 
 ---
 
+## Quatre autres principes essentiels
+
+- **KISS** - Keep It Simple, Stupid : la simplicité est une force.
+- **DRY** - Don't Repeat Yourself : une correction se fait à un seul endroit.
+- **YAGNI** - You Aren't Gonna Need It : n'ajoutez que ce qui est nécessaire.
+- **La loi de Demeter** : une classe ne parle qu'à ses proches collaborateurs.
+
+Ils se repèrent à l'œil dans un code : une ligne recopiée trois fois (DRY), un paramètre jamais lu (YAGNI), une méthode qui traverse quatre objets pour une valeur (Demeter), une fonction de 200 lignes (KISS).
+
+---
+
 ## Les cinq principes SOLID
 
 - **S** - Single Responsibility : une classe ne doit avoir qu'un seul rôle.
@@ -125,42 +143,33 @@ Ces cinq principes ne s'appliquent pas d'un coup, ni au détriment de la lisibil
 
 ---
 
-## Quatre autres principes essentiels
-
-- **KISS** - Keep It Simple, Stupid : la simplicité est une force.
-- **DRY** - Don't Repeat Yourself : une correction se fait à un seul endroit.
-- **YAGNI** - You Aren't Gonna Need It : n'ajoutez que ce qui est nécessaire.
-- **La loi de Demeter** : une classe ne parle qu'à ses proches collaborateurs.
-
-Ils se repèrent à l'œil dans un code : une ligne recopiée trois fois (DRY), un paramètre jamais lu (YAGNI), une méthode qui traverse quatre objets pour une valeur (Demeter), une fonction de 200 lignes (KISS).
-
----
-<!-- _class: exercise -->
-
-## L'atelier du chapitre
-
-[L'atelier, chapitre 01](https://github.com/DiginamicAcademy/cours-python-orientee-objet/blob/main/01-concepts-et-principes-de-programmation.md)
-
----
-
 # 02 - Programmation orientée objet : les briques de base
 
 
 - Écrire une classe Python avec un constructeur `__init__` et des méthodes.
-- Distinguer propriété d'instance, propriété statique, attribut de classe.
+- Distinguer un attribut d'instance d'un attribut de classe, et ce que `@property` ajoute.
 - Choisir entre méthode d'instance, méthode statique et méthode de classe.
 - Personnaliser l'affichage et la comparaison avec `__str__` et `__eq__`.
 
 ---
 
+<!-- _class: uml -->
 ## De quoi parle-t-on ?
 
-- La **POO** est un paradigme : une abstraction des éléments du programme en **objets**, possédant des **propriétés** et des **méthodes**.
-- On crée des **classes**, modèles des objets, qui une fois **instanciés** partagent propriétés et méthodes.
+- La **POO** est un paradigme : une abstraction des éléments du programme en **objets**, possédant des **attributs** et des **méthodes**.
+- On crée des **classes**, modèles des objets, qui une fois **instanciés** partagent attributs et méthodes.
 - Un objet est une **instance** d'une classe : la classe décrit, l'objet existe.
+
+
+<div class="uml-coin">
+
+![Modèle : cours-modele](assets/uml/cours-modele.svg)
+
+</div>
 
 ---
 
+<!-- _class: uml -->
 ## Créer une classe
 
 ```python
@@ -168,19 +177,28 @@ class User:
     nom = "Lama"
     prenom = "Serges"
 
-print(User.prenom)  # L'opérateur . est l'opérateur d'appartenance
+print(User.prenom)  # L'opérateur . est l'opérateur d'accès aux attributs
 ```
 
 - Affiche `Serges`.
-- Aucun objet n'a encore été créé : `nom` et `prenom` appartiennent à la **classe** elle-même.
+- Aucun objet n'a encore été créé : `nom` et `prenom` appartiennent à la **classe** elle-même.
+- Ce sont donc des **attributs de classe** : tous les objets créés les partagent, avec les mêmes valeurs.
+- Or il faut plusieurs utilisateurs, chacun avec son nom : il faut des attributs propres à chaque objet.
+
+<div class="uml-coin">
+
+![Modèle : user-etape-01](assets/uml/user-etape-01.svg)
+
+</div>
 
 ---
 
+<!-- _class: uml -->
 ## Le constructeur
 
 ```python
 class User:
-    def __init__(self, nom: str, prenom: str):
+    def __init__(self, nom: str, prenom: str) -> None:
         self.nom = nom
         self.prenom = prenom
 
@@ -192,38 +210,54 @@ print(user2.nom)   # Robin
 ```
 
 - `__init__` est appelée à chaque fois qu'on instancie la classe.
-- `self` est défini dans la classe mais représente **l'objet en cours**.
-- Un même patron, une multitude d'objets aux propriétés différentes.
+- `self.nom` et `self.prenom` sont des **attributs d'instance** : propres à chaque objet, avec leur propre valeur.
+- `self` est le premier paramètre de chaque méthode d'instance : il reçoit **l'objet en cours**.
+- Un même patron, une multitude d'objets aux attributs différents.
+
+<div class="uml-coin">
+
+![Modèle : user-etape-02](assets/uml/user-etape-02.svg)
+
+</div>
 
 ---
 
+<!-- _class: uml -->
 ## Les méthodes
 
 ```python
 class User:
-    def __init__(self, nom: str, prenom: str):
+    def __init__(self, nom: str, prenom: str) -> None:
         self.nom = nom
         self.prenom = prenom
 
-    def get_full_name(self):
-        print(f"Utilisateur {self.nom.upper()} {self.prenom.capitalize()}")
+    def initiales(self) -> str:
+        return f"{self.nom[0].upper()}.{self.prenom[0].upper()}."
 
 user1 = User("Doe", "john")
-user1.get_full_name()  # Utilisateur DOE John
+print(user1.initiales())  # D.J.
 ```
 
 - Une méthode est une fonction définie dans la classe, partagée par tous les objets.
-- Une méthode qui ne retourne rien s'appelle **sans** `print()` autour : on verrait le message puis `None`.
+- `initiales` **retourne** une chaîne : elle se compose (f-string, concaténation, test). Une méthode qui imprime ne rend rien.
+
+<div class="uml-coin">
+
+![Modèle : user-etape-03](assets/uml/user-etape-03.svg)
+
+</div>
 
 ---
 
-## Les propriétés statiques
+<!-- _class: uml -->
+<!-- _class: uml -->
+## Les attributs de classe
 
 ```python
 class User:
-    nombre_instance = 0  # Propriété statique de la classe
+    nombre_instance = 0  # Attribut de classe
 
-    def __init__(self, nom: str, prenom: str):
+    def __init__(self, nom: str, prenom: str) -> None:
         User.nombre_instance += 1  # appartient à User, pas à self
         self.nom = nom
         self.prenom = prenom
@@ -236,39 +270,57 @@ print(User.nombre_instance)  # 2
 
 Le point à retenir tient en une ligne : on incrémente `User.nombre_instance`.
 
-### Le piège : `self.nombre_instance`
+
+<div class="uml-coin">
+
+![Modèle : user-etape-04](assets/uml/user-etape-04.svg)
+
+</div>
+
+---
+
+## Le piège : `self.nombre_instance`
+
 
 - `self.nombre_instance += 1` **lit** la valeur de la classe puis **écrit sur l'instance**.
 - Chaque objet se retrouve avec son propre compteur à 1 : `User.nombre_instance` ne bouge plus.
 
-**Correction : formateur.** La distinction propriété d'instance / propriété de classe est la source de la moitié des bugs de ce chapitre.
+**Correction : formateur.** La distinction attribut d'instance / attribut de classe est la source de la moitié des bugs de ce chapitre.
 
 ---
 
+<!-- _class: uml -->
 ## Les méthodes statiques
 
 ```python
 class User:
     nombre_instance = 0
 
-    def __init__(self, nom: str, prenom: str):
+    def __init__(self, nom: str, prenom: str) -> None:
         User.nombre_instance += 1
         self.nom = nom
         self.prenom = prenom
 
     @staticmethod
-    def get_instance_count():
+    def get_instance_count() -> None:
         print(f"Le nombre d'instance est {User.nombre_instance}")
 
 john = User("Doe", "john")
-john.get_full_name()       # méthode d'objet depuis l'objet
+print(john.initiales())    # D.J. : méthode d'objet appelée depuis l'objet
 User.get_instance_count()  # méthode statique depuis la classe
 ```
 
 Une méthode statique ne reçoit **ni `self`, ni `cls`**.
 
+<div class="uml-coin">
+
+![Modèle : user-etape-05](assets/uml/user-etape-05.svg)
+
+</div>
+
 ---
 
+<!-- _class: uml -->
 ## Les méthodes de classe
 
 ```python
@@ -276,31 +328,39 @@ class User:
     # ... constructeur et méthodes vus juste avant
 
     @classmethod
-    def create_zizou(cls):
-        return cls("Zidane", "Zinédine")
+    def from_ligne(cls, ligne: str) -> "User":
+        nom, prenom = ligne.split(";")
+        return cls(nom, prenom)
 
-zizou = User.create_zizou()
-print(zizou.__dict__)  # {'nom': 'Zidane', 'prenom': 'Zinédine'}
+zidane = User.from_ligne("Zidane;Zinédine")
+print(zidane.__dict__)  # {'nom': 'Zidane', 'prenom': 'Zinédine'}
 ```
 
 - `cls` est la classe sur laquelle on appelle la méthode : jamais un objet.
 - Une factory peut ainsi écrire `return cls(...)` sans connaître le nom littéral de la classe, et le réutiliser depuis une classe fille.
-- En général : `@staticmethod` pour les propriétés statiques, `@classmethod` pour les **factories**.
+- **Factory Method est un patron de conception** : nommé ici, et le chapitre 06 ne le réenseignera pas.
+- En général : `@staticmethod` pour un utilitaire qui ne lit aucun état, `@classmethod` pour les **factories**.
+
+
+<div class="uml-coin">
+
+![Modèle : user-etape-06](assets/uml/user-etape-06.svg)
+
+</div>
 
 ---
 
-## Deux méthodes magiques : `__str__` et `__eq__`
-
-<div class="cols-2">
-<div>
+<!-- _class: uml -->
+<!-- _class: uml -->
+## `__str__` : l'objet tel qu'il s'affiche
 
 ```python
 class User:
-    def __init__(self, nom: str, prenom: str):
+    def __init__(self, nom: str, prenom: str) -> None:
         self.nom = nom
         self.prenom = prenom
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"Utilisateur {self.nom.upper()} {self.prenom.capitalize()}"
 
 johnny = User("Halliday", "johnny")
@@ -309,17 +369,24 @@ print(johnny)  # Utilisateur HALLIDAY Johnny
 
 `__str__` régit l'objet quand il est printé ou converti en chaîne. Sans elle, ni `__repr__` : `<__main__.User object at 0x...>`.
 
+<div class="uml-coin">
+
+![Modèle : les deux méthodes magiques](assets/uml/user-etape-07.svg)
+
 </div>
-<div>
+
+---
+
+## `__eq__` : décider de l'égalité
 
 ```python
 class Youtuber:
-    def __init__(self, nom_de_chaine: str, nb_abonnes: int):
+    def __init__(self, nom_de_chaine: str, nb_abonnes: int) -> None:
         self.nom_de_chaine = nom_de_chaine
         self.nb_abonnes = nb_abonnes
 
     # 2 youtubeurs ayant le même nombre d'abonnés sont considérés comme égaux
-    def __eq__(self, other):
+    def __eq__(self, other: "Youtuber") -> bool:
         return self.nb_abonnes == other.nb_abonnes
 
 squeezie = Youtuber("Squeezie", 10000000)
@@ -329,9 +396,6 @@ print(squeezie == zerator)  # True : 10 000 000 abonnés chacun
 ```
 
 Sans `__eq__`, Python compare l'**identité** des objets : `__eq__` remplace cette règle par la vôtre.
-
-</div>
-</div>
 
 ---
 <!-- _class: exercise -->
@@ -358,34 +422,42 @@ Chacune a son utilité, et chacune son piège.
 
 ---
 
+<!-- _class: uml -->
 ## L'héritage
 
 ```python
 class User:
-    def __init__(self, nom: str, prenom: str):
+    def __init__(self, nom: str, prenom: str) -> None:
         self.nom = nom
         self.prenom = prenom
 
-    def get_full_name(self):
-        print(f"Utilisateur {self.nom.upper()} {self.prenom.capitalize()}")
+    def initiales(self) -> str:
+        return f"{self.nom[0].upper()}.{self.prenom[0].upper()}."
 
 # La classe Admin dérive de la classe mère
 class Admin(User):
-    def __init__(self, nom: str, prenom: str):
+    def __init__(self, nom: str, prenom: str) -> None:
         super().__init__(nom, prenom)  # Appel du constructeur de la classe mère
-        self.admin = True              # Propriété spécifique à la classe Admin
+        self.admin = True              # Attribut propre à Admin
 
 admin = Admin("Clooney", "Georges")
-admin.get_full_name()  # méthode de la classe mère accessible depuis la fille
+print(admin.initiales())  # C.G. : méthode de la classe mère accessible depuis la fille
 ```
 
 `super()` représente la classe mère.
+
+
+<div class="uml-coin">
+
+![Modèle : user-etape-08](assets/uml/user-etape-08.svg)
+
+</div>
 
 ---
 
 ## Ce que l'héritage donne, et ce qu'il ne donne pas
 
-- Les classes filles **héritent** des propriétés et méthodes accessibles de la mère.
+- Les classes filles **héritent** des attributs et méthodes accessibles de la mère.
 - Elles **dérivent** d'elle : la mère sert de patron de base.
 - Mais l'initialisation n'est **pas** automatique : sans `super().__init__(...)`, `self.nom` et `self.prenom` ne sont jamais créés.
 - Une méthode qui les lit lève alors une `AttributeError`.
@@ -403,9 +475,9 @@ admin.get_full_name()  # méthode de la classe mère accessible depuis la fille
 ```python
 @dataclass
 class Visibility:
-    name: str        # propriété en public    (par défaut)
-    _age: int        # propriété en protected (convention => accessibilité public)
-    __solde: float   # propriété en private   (effectif)
+    name: str        # attribut en public    (par défaut)
+    _age: int        # attribut en protected (convention => accessibilité public)
+    __solde: float   # attribut en private   (effectif)
 ```
 
 Seul `__` a un effet réel : `_` n'est qu'une convention.
@@ -417,7 +489,7 @@ Seul `__` a un effet réel : `_` n'est qu'une convention.
 ```python
 user = User("Pitt", "Brad")
 print(user._User__nom)   # Fonctionnera mais mauvaise pratique
-print(user.__nom)         # Soulèvera une erreur : la propriété est privée
+print(user.__nom)         # Soulèvera une erreur : l'attribut est privé
 ```
 
 - Python **renomme** `__nom` en `_User__nom` : c'est le name mangling.
@@ -426,44 +498,53 @@ print(user.__nom)         # Soulèvera une erreur : la propriété est privée
 
 ---
 
+<!-- _class: uml -->
 ## L'encapsulation
 
-Rendre les propriétés `private` et ne permettre l'accès et le changement que par des méthodes : les `getters` et les `setters`.
+Rendre les attributs `private` et ne permettre l'accès et le changement que par des méthodes : les `getters` et les `setters`.
 
 ```python
 class User:
 
-    def __init__(self, nom: str, prenom: str):
+    def __init__(self, nom: str, prenom: str) -> None:
         self.__nom = nom
         self.__prenom = prenom
 
     # Getter & setter => propriété en lecture/écriture
     @property
-    def nom(self):
+    def nom(self) -> str:
         return self.__nom
 
     @nom.setter
-    def nom(self, valeur):
+    def nom(self, valeur: str) -> None:
         self.__nom = valeur
 
     # Getter sans setter => propriété en lecture seule
     @property
-    def prenom(self):
+    def prenom(self) -> str:
         return self.__prenom
 ```
 
+
+<div class="uml-coin">
+
+![Modèle : user-etape-09](assets/uml/user-etape-09.svg)
+
+</div>
+
 ---
+
 
 ## Les deux décorateurs, et leur piège
 
-- `@property` : déclare une méthode utilisable **comme une propriété`. C'est la bonne pratique Python pour un getter.
-- `@nom.setter` : modifie la valeur en appelant la méthode comme une propriété.
+- `@property` : expose une méthode **comme un attribut en lecture**. C'est la bonne pratique Python pour un getter.
+- `@nom.setter` : expose la même méthode comme un attribut en écriture.
 
 **Le piège, dans le corps du setter :**
 
 ```python
     @nom.setter
-    def nom(self, valeur):
+    def nom(self, valeur: str) -> None:
         self.nom = valeur   # rappelle le setter lui-même, sans fin
 ```
 
@@ -476,25 +557,27 @@ On affecte **l'attribut caché** (`self.__nom`), jamais la propriété : sinon 
 ```python
 class User:
 
-    def __init__(self, nom: str):
+    def __init__(self, nom: str) -> None:
         self.nom: str = nom  # Appel du setter
 
     @property
-    def nom(self):
+    def nom(self) -> str:
         return self.__nom
 
     @nom.setter
-    def nom(self, valeur):
+    def nom(self, valeur: str) -> None:
         if not isinstance(valeur, str) or len(valeur) < 2:
             raise ValueError("Le nom doit être une chaîne de caractères d'au moins 2 caractères.")
         self.__nom = valeur
 ```
 
 - Les validations vivent dans les **setters**.
-- `self.nom = nom` dans le constructeur, et non `self.__nom = nom` : la règle court à la **création**, pas seulement aux modifications suivantes.
+- `self.nom = nom` dans le constructeur, et non `self.__nom = nom` : la règle court à la **création**, pas seulement aux modifications suivantes.
 
 ---
 
+
+<!-- _class: uml -->
 ## La surcharge
 
 Surcharger une méthode de la classe mère, c'est la **redéfinir dans la classe fille** pour modifier son comportement.
@@ -504,44 +587,63 @@ class Admin(User):
     # ... __init__ avec super().__init__(nom, prenom)
 
     # Surcharge de la méthode de la classe mère
-    def get_full_name(self):
-        print(f"{super().get_full_name()}, admin={self.admin}")
+    def initiales(self) -> str:
+        return super().initiales() + " (admin)"
 
 admin = Admin("Clooney", "Georges")
-admin.get_full_name()
+print(admin.initiales())  # C.G. (admin)
 ```
 
-Sortie réelle : `Admin: nom=CLOONEY, prenom=Georges` puis `None, admin=True`.
+Sortie : `C.G. (admin)`.
 
-### Pourquoi `None` dans la sortie ?
+<div class="uml-coin">
 
-- La mère **affiche** et ne **retourne** rien : `super().get_full_name()` affiche la première ligne, puis vaut `None` dans la chaîne formatée.
-- C'est le piège du chapitre 02, version héritage. Pour rendre l'exemple propre : la mère **retourne** une chaîne, l'appelant décide de l'afficher.
+![Modèle : user-etape-10](assets/uml/user-etape-10.svg)
 
-Une méthode qui rend un service doit retourner quelque chose ; une méthode qui affiche ne se réutilise pas dans une expression.
+</div>
 
 ---
 
+## Retourner ou imprimer
+
+
+- La mère **retourne** une chaîne, la fille **compose** dessus : `super().initiales()` vaut `"C.G."`, `+ " (admin)"` l'enrichit sans rien afficher.
+- Une méthode qui retourne se compose : f-string, concaténation, test, réutilisation. Une méthode qui imprime ne rend rien (`None`) et ne se réutilise pas.
+
+C'est pour cela que `__str__` existe : décrire l'objet une fois, et laisser Python décider où et quand l'afficher.
+
+
+
+---
+
+<!-- _class: uml -->
 ## L'abstraction
 
 ```python
 from abc import ABC, abstractmethod
 
 class Utilisateur(ABC):
-    def __init__(self, nom, prenom):
+    def __init__(self, nom: str, prenom: str) -> None:
         self.nom = nom
         self.prenom = prenom
 
     @abstractmethod
-    def afficher_nom_complet(self):
+    def afficher_nom_complet(self) -> str:
         pass
 
 class Admin(Utilisateur):
-    def afficher_nom_complet(self):
+    def afficher_nom_complet(self) -> str:
         return f"Administrateur {self.nom.upper()} {self.prenom.capitalize()}"
 ```
 
 Obligatoire : hériter de `ABC` **et** au moins une méthode décorée `@abstractmethod`.
+
+
+<div class="uml-coin">
+
+![Modèle : user-etape-11](assets/uml/user-etape-11.svg)
+
+</div>
 
 ---
 
@@ -559,17 +661,19 @@ Obligatoire : hériter de `ABC` **et** au moins une méthode décorée `@abstra
 ---
 <!-- _class: exercise -->
 
-## L'atelier du chapitre
+## L'exercice du chapitre
 
-[L'atelier, chapitre 03](https://github.com/DiginamicAcademy/cours-python-orientee-objet/blob/main/03-poo-concepts-avances.md#03-vi-atelier--reprenez-lexercice-1)
+[L'exercice, chapitre 03](https://github.com/DiginamicAcademy/cours-python-orientee-objet/blob/main/03-poo-concepts-avances.md#03-vi-exercice--reprenez-lexercice-1)
 
 ---
 
 # 04 - Les dataclasses
 
+*Facultatif : peut être sauté sans casser la suite.*
+
 
 - Reconnaître le cas d'usage : une classe portée par ses données.
-- Écrire une dataclass annotée, avec une valeur par défaut et une propriété de classe.
+- Écrire une dataclass annotée, avec une valeur par défaut et un attribut de classe.
 - Utiliser `__post_init__` pour un traitement à la construction.
 - Combiner dataclass et encapsulation quand une valeur doit être contrôlée.
 
@@ -597,7 +701,7 @@ class User:
     nombre_instance = 0
 
     def __init__(self, nom: str,
-                 prenom: str):
+                 prenom: str) -> None:
         User.nombre_instance += 1
         self.nom = nom
         self.prenom = prenom
@@ -620,7 +724,7 @@ class UserDataclass:
     prenom: str
     nombre_instance: ClassVar[int] = 0
 
-    def __post_init__(self):
+    def __post_init__(self) -> None:
         UserDataclass.nombre_instance += 1
 
 data = UserDataclass("Fabian", "Lara")
@@ -645,7 +749,7 @@ print(data)
 **`__post_init__` - le traitement d'après-construction**
 
 - Appelée **après** que la dataclass a rempli les champs ; ne prend **que** `self`.
-- Point de chute naturel : incrémenter une propriété de classe, calculer un champ dérivé, valider une valeur.
+- Point de chute naturel : incrémenter un attribut de classe, calculer un champ dérivé, valider une valeur.
 
 ---
 
@@ -653,9 +757,12 @@ print(data)
 
 Non.
 
-- Le constructeur généré est **public** : il accepte n'importe quelle valeur conforme au type déclaré.
+- Le constructeur généré est **public** : il accepte n'importe quelle valeur : le type déclaré n'est pas vérifié.
 - Et `str` accepte n'importe quelle chaîne, même vide. Une annotation **documente, elle ne valide pas**.
 - Un champ déclaré `_mail` ou `__mail` ne rend pas pour autant l'accès privé effectif.
+
+- Getters et setters restent la bonne pratique d'une classe écrite à la main : ils contrôlent ce qui entre.
+- Dans une dataclass, `__init__`, `__repr__` et `__eq__` sont générés : il n'y a pas ce boilerplate à écrire.
 
 Dès qu'une valeur doit être **contrôlée**, on revient à l'encapsulation : le champ reste privé, la règle vit dans un setter.
 
@@ -664,14 +771,13 @@ Dès qu'une valeur doit être **contrôlée**, on revient à l'encapsulation : 
 
 ## Exercices du chapitre
 
-- **Exercice 1**
+- **Exercice 2**
 
 [Énoncés et corrections, chapitre 04](https://github.com/DiginamicAcademy/cours-python-orientee-objet/blob/main/04-les-dataclasses.md#exercices)
 
 ---
 
 # 05 - Les exceptions
-
 
 - Reconnaître une exception et savoir qu'elle est un objet d'une classe dédiée.
 - Capturer avec `try` / `except`, avec ou sans message.
@@ -723,7 +829,7 @@ except ZeroDivisionError as e:
 ## `raise` - lever une exception
 
 ```python
-def diviser(a, b):
+def diviser(a: float, b: float) -> float:
     if b == 0:
         raise ValueError("Le dénominateur ne peut pas être zéro.")
     return a / b
@@ -784,31 +890,17 @@ Les connaître évite de les réinventer et aide à choisir le `except` le plus 
 
 ## Exercices du chapitre
 
-- **Exercice 1**
-- **Exercice 2**
+- **Exercice 3**
+- **Exercice 4**
 
 [Énoncés et corrections, chapitre 05](https://github.com/DiginamicAcademy/cours-python-orientee-objet/blob/main/05-les-exceptions.md#exercices)
 
 ---
 
-## Programme — les patterns, les fichiers, le JSON
-
-| Ce qui se joue |
-|---|---|
-| Chapitre 06 - Les design patterns : Singleton, State, Factory Method |
-| Chapitre 07 - Les fichiers : les modes d'ouverture, `with`, lire et écrire |
-| Chapitre 08 - Le CSV : lire et écrire ligne à ligne, le module `csv` |
-| Chapitre 09 - Le JSON : `dump`, `load`, persister une classe |
-| Travail pratique de clôture : entreprise et comptes, en autonomie |
-
----
-
 # 06 - Les design patterns
 
-
 - Définir un design pattern et dire ce qu'il n'est pas : une bibliothèque, une recette.
-- Reconnaître le Singleton et le pattern State dans du code existant.
-- Écrire une factory avec `@classmethod` qui refuse les paramètres invalides.
+- Reconnaître le Singleton et le pattern Strategy dans du code existant.
 - Choisir entre instancier une classe directement et passer par une méthode de création.
 
 ---
@@ -832,104 +924,79 @@ Catalogue en ligne : refactoring.guru, sans compte, se lit pattern par pattern.
 class SingletonClass:
     _instance = None
 
-    def __new__(cls):
+    def __new__(cls) -> "SingletonClass":
         if cls._instance is None:
             cls._instance = super(SingletonClass, cls).__new__(cls)
         return cls._instance
 ```
 
-- Pattern **créateur** : la classe est responsable de ne créer qu'une instance, maintenue dans une variable globale (statique).
+- Pattern **créationnel** : la classe est responsable de ne créer qu'une instance, maintenue dans un attribut de classe.
 - L'astuce est dans `__new__` : elle **fabrique** l'objet **avant** que `__init__` ne le remplisse.
 - Conséquence : `a is b` vaut `True`, et une modification faite par l'un est visible par l'autre.
 - Cas d'usage : ressources partagées - connexion à une base, fichier de configuration. Délicat dès qu'un test veut repartir de zéro.
 
 ---
 
-## State - le contexte délègue à l'état
+## Strategy - un algorithme interchangeable
 
 ```python
-class Etat(ABC):
-    """Contrat commun à tous les états de la sonnerie."""
+from abc import ABC, abstractmethod
+
+class Livraison(ABC):
+    """Contrat commun à toutes les livraisons."""
 
     @abstractmethod
-    def cliquer(self) -> None:
-        pass
-
-    @abstractmethod
-    def double_clic(self) -> None:
+    def cout(self, poids: float) -> float:
         pass
 
 
-class Sonnerie:
-    """Le contexte : il ne connaît que l'état courant, jamais lequel."""
+class Colissimo(Livraison):
+    def cout(self, poids: float) -> float:
+        return 4.90 + poids * 0.5
 
-    def __init__(self) -> None:
-        self.__etat: Etat | None = None
 
-    def definir_etat(self, etat: Etat) -> None:
-        self.__etat = etat  # changer d'état, à la demande
+class RetraitMagasin(Livraison):
+    def cout(self, poids: float) -> float:
+        return 0.00
 ```
 
-Un patron **comportemental** (machine à états) : le contexte porte une propriété **privée** `__etat` et une méthode pour changer d'état.
+- Pattern **comportemental** : une famille d'algorithmes derrière un même contrat, choisie à l'exécution.
+- Chaque stratégie concrète calcule à sa manière ; aucune ne connaît les autres.
 
 ---
 
-## State - l'état courant décide
+## Strategy - le contexte délègue
 
 ```python
-class Allume(Etat):
-    def cliquer(self) -> None:
-        print("la lumière s'éteint")
+class Panier:
+    def __init__(self, livraison: Livraison) -> None:
+        self.livraison = livraison
 
-    def double_clic(self) -> None:
-        print("la lumière clignote")
+    def total(self, poids: float) -> float:
+        return self.livraison.cout(poids)  # délégation : la stratégie décide
 
-# dans Sonnerie
-    def cliquer(self) -> None:
-        if self.__etat is not None:
-            self.__etat.cliquer()  # délégation : l'état décide
+
+panier = Panier(Colissimo())
+print(panier.total(2))        # 5.90
+
+panier.livraison = RetraitMagasin()  # on change d'algorithme, pas de classe
+print(panier.total(2))        # 0.00
 ```
 
-- Exemple parlant : un bouton **on/off**, un robinet - la même action ne produit pas le même effet selon l'état.
-- Un contexte unique et stable, autant d'états que de comportements distincts.
-- Sans le pattern : tester l'état à chaque ligne de chaque méthode.
+- Sans le pattern : la classe `Panier` empile les `if` et change à chaque transporteur ajouté.
+- Ajouter un transporteur, c'est ajouter une classe : le panier ne bouge pas.
+- Deux cas stables : un `if` reste plus simple.
 
 ---
 
-## Factory Method - un point d'entrée unique
-
-```python
-@classmethod
-def from_factory(cls, *args) -> "Vehicule":
-    if cls == Vehicule:
-        raise NotImplementedError("Utilisez une sous-classe de Vehicule.")
-    return cls(*args)
-```
-
-- Pattern **créationnel** : instancier des classes différentes selon des règles **centralisées**, au lieu de les multiplier chez l'appelant.
-- Un `@classmethod` s'y prête : il reçoit `cls`, il crée sans que l'appelant connaisse les détails, et il marche tel quel depuis une classe fille.
-- L'intérêt n'est pas le mot `classmethod`, c'est le **point d'entrée unique** : une règle qui change, change **à un seul endroit**.
-
----
-
-## Ce chapitre ouvre trois patrons sur vingt-trois
+## Ce chapitre ouvre deux patrons sur vingt-trois
 
 | Pattern | Famille | Le problème qu'il règle |
 |---|---|---|
 | **Singleton** | créationnelle | une classe, une seule instance, accès global |
-| **Factory Method** | créationnelle | un point d'entrée unique pour plusieurs types |
-| **State** | comportementale | un contexte qui ne doit pas tester son état partout |
+| **Strategy** | comportementale | une famille d'algorithmes à choisir à l'exécution |
 
 Le GoF en compte 23, et le catalogue en déborde : Observer, Adaptateur, Itérateur, Décorateur, Prototype, Proxy. De quoi les reconnaître quand vous les croiserez dans du code existant, pas de les mémoriser ici.
-
----
-<!-- _class: exercise -->
-
-## Exercices du chapitre
-
-- **Exercice 1**
-
-[Énoncés et corrections, chapitre 06](https://github.com/DiginamicAcademy/cours-python-orientee-objet/blob/main/06-les-design-pattern.md#exercices)
 
 ---
 
@@ -952,8 +1019,8 @@ Tant que les données vivent dans une variable, elles meurent avec le programme.
 fichier = open("fichier.txt", "r")
 ```
 
-- `open()` renvoie un **file object** : une instance de la classe `io`. Beaucoup de ses méthodes ne sont disponibles que selon le mode d'ouverture.
-- **L'alias** référence cet objet et doit être évocateur : `alias_texte_rapide`, `alias_ecriture`, `alias_lecture_ligne`.
+- `open()` renvoie un **file object** : une instance de `io.TextIOWrapper` (module `io`), en mode texte. Beaucoup de ses méthodes ne sont disponibles que selon le mode d'ouverture.
+- **La variable** référence cet objet et doit être évocateur : `alias_texte_rapide`, `alias_ecriture`, `alias_lecture_ligne`.
 - À ne jamais oublier : le `.close()` ou le `with`.
 
 Les huit paramètres d'`open()` : **file** (chemin), **mode**, **buffering** (zone mémoire tampon), **encoding**, **errors** (erreurs d'encodage), **newline** (fins de ligne), **closefd** (descripteur - `False` = fermeture manuelle, déconseillé), **opener** (fonction personnalisée retournant un descripteur).
@@ -1079,9 +1146,9 @@ file.close()      # sans fermeture, le buffer n'est pas garanti écrit
 ---
 <!-- _class: exercise -->
 
-## L'atelier du chapitre
+## L'exercice du chapitre
 
-[L'atelier, chapitre 07](https://github.com/DiginamicAcademy/cours-python-orientee-objet/blob/main/07-les-fichiers.md#07-viii-atelier)
+[L'exercice, chapitre 07](https://github.com/DiginamicAcademy/cours-python-orientee-objet/blob/main/07-les-fichiers.md#07-viii-exercice)
 
 ---
 
@@ -1179,9 +1246,9 @@ with open('data.csv', 'w', newline='') as fichier:
 ---
 <!-- _class: exercise -->
 
-## L'atelier du chapitre
+## L'exercice du chapitre
 
-[L'atelier, chapitre 08](https://github.com/DiginamicAcademy/cours-python-orientee-objet/blob/main/08-le-csv.md#08-vii-atelier)
+[L'exercice, chapitre 08](https://github.com/DiginamicAcademy/cours-python-orientee-objet/blob/main/08-le-csv.md#08-vii-exercice)
 
 ---
 
@@ -1291,12 +1358,12 @@ Un objet sérialisé via `str(ma_date)` revient **en chaîne** : le JSON ne se 
 
 ```python
 class Livre:
-    def __init__(self, titre, auteur, annee_publication):
+    def __init__(self, titre: str, auteur: str, annee_publication: int) -> None:
         self.titre = titre
         self.auteur = auteur
         self.annee_publication = annee_publication
 
-    def to_dict(self):
+    def to_dict(self) -> dict:
         return {
             "titre": self.titre,
             "auteur": self.auteur,
@@ -1304,7 +1371,7 @@ class Livre:
         }
 
     @classmethod
-    def from_dict(cls, donnees):
+    def from_dict(cls, donnees: dict) -> "Livre":
         return cls(donnees["titre"], donnees["auteur"], donnees["annee_publication"])
 ```
 
@@ -1317,8 +1384,8 @@ class Livre:
 
 ## Exercices du chapitre
 
-- **Exercice 1**
-- **Exercice 2**
+- **Exercice 5**
+- **Exercice 6**
 
 [Énoncés et corrections, chapitre 09](https://github.com/DiginamicAcademy/cours-python-orientee-objet/blob/main/09-le-json.md#exercices)
 
@@ -1344,10 +1411,23 @@ Un fichier qui ne démarre pas ne peut pas être corrigé : lancez chaque scrip
 - Une classe abstraite apparaît quand **deux** classes se répètent - pas avant. `ABC` + `@abstractmethod`.
 - Une dataclass stocke des données et génère `__init__`, `__repr__`, `__eq__` ; `ClassVar` pour ce qui n'est pas un champ.
 - Une valeur refusée est une exception : la plus précise possible, avec un message qui dit ce qui n'allait pas.
-- Trois patterns à reconnaître : **Singleton** (un seul exemplaire), **Factory** (une seule façon de créer), **State** (le comportement change avec l'état).
+- Trois patterns à reconnaître : **Singleton** (un seul exemplaire), **Factory** (une seule façon de créer), **Strategy** (le comportement se choisit à l'exécution).
 - Un fichier s'ouvre avec le bon mode et se referme : `with`, `encoding=`, `newline=`.
 - Le CSV transporte un tableau de chaînes ; le JSON transporte un modèle, imbriqué.
 - Une classe ne se sérialise pas toute seule : `to_dict`, `from_dict`, et un fichier traité comme un contrat.
 
 Tout le vocabulaire est dans l'annexe `A-Glossaire-et-ressources.md`.
 
+---
+
+<!-- _class: lead -->
+
+# Merci
+
+## Python orienté objet - du script à la conception
+
+Ce que vous emportez : décrire, protéger, abstraire, persister.
+
+- Le TP de clôture vous attend : une entreprise, ses clients, ses comptes.
+- Les chapitres, les exercices corrigés et le glossaire restent ouverts après la formation.
+- Bon code, et à la prochaine étape du parcours.

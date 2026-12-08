@@ -19,7 +19,7 @@ Au programme :
 - [IV. Le fichier d'exemple](#08-iv-le-fichier-dexemple)
 - [V. Lire un CSV](#08-v-lire-un-csv)
 - [VI. Écrire un CSV](#08-vi-écrire-un-csv)
-- [VII. Atelier](#08-vii-atelier)
+- [VII. Exercice](#08-vii-exercice)
 
 <a id="08-i-cest-quoi-le-csv"></a>
 
@@ -223,11 +223,11 @@ Un dernier point, qui tient en une règle de bon sens côté écriture : **ne c
 le format du fichier en cours d'écriture**. Une ligne avec trois colonnes suivie d'une
 ligne avec quatre colonnes n'est pas un CSV que quelqu'un pourra relire.
 
-<a id="08-vii-atelier"></a>
+<a id="08-vii-exercice"></a>
 
-## VII. Atelier
+## VII. Exercice
 
-Dans la continuité de l'atelier du chapitre 07, on passe du fichier de
+Dans la continuité de l'exercice du chapitre 07, on passe du fichier de
 notes au fichier de données.
 
 1. Créez un fichier `contacts.csv` avec `csv.DictWriter` et trois champs : `nom`,
@@ -239,7 +239,7 @@ notes au fichier de données.
    doivent afficher la même information — vérifiez-le.
 4. Ajoutez un contact dont le prénom contient une **virgule** (par exemple
    `Jean, dit "Jeannot"`), relisez le fichier et regardez ce que renvoie le lecteur.
-5. Reprenez l'exercice 1 du [chapitre 04](04-les-dataclasses.md) : remplacez la liste
+5. Reprenez l'exercice 2 du [chapitre 04](04-les-dataclasses.md) : remplacez la liste
    de contacts en mémoire par ce fichier, en construisant un `Contact` par ligne lue.
 
 **Avant de passer au chapitre suivant**, vérifiez que :
