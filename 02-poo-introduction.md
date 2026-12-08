@@ -394,6 +394,13 @@ Maintenant, les sous-classes doivent la redéfinir pour devenir des classes conc
 instancie un `Chien`, affiche son nom, son âge, son cri, le nombre total d'animaux,
 puis teste votre `from_factory` avec un nom valide et avec un nom trop court.
 
+**Points de contrôle.** Avant d'ouvrir la correction, vérifiez ces quatre points :
+
+- `population` est un attribut de classe, pas d'instance.
+- `nombre_animaux` est une méthode `@staticmethod` qui renvoie un entier.
+- `print(mon_animal)` affiche la description de l'animal.
+- Le constructeur prend deux paramètres et la classe expose une méthode `crier`.
+
 <details>
 <summary>Voir une correction possible</summary>
 

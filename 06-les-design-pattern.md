@@ -193,6 +193,13 @@ publique.
 > [!TIP] Visibilité d'attributs
 > Quand on entend `protected` ou `private`, on pense `getter` et `setter` (chapitre 03).
 
+**Contrat de visibilité.** Il fait partie de l'exercice :
+
+- Dans `Vehicule`, `marque`, `modele` et `annee` sont des attributs protégés (un
+  souligné).
+- Dans `Voiture`, `nb_portes` est un attribut privé (deux soulignés), réglé par un
+  setter qui refuse deux portes ou moins.
+
 **Classe `Vehicule`.** La classe abstraite `Vehicule` doit avoir les caractéristiques
 suivantes :
 

@@ -267,6 +267,10 @@ except ValeurNegativeException as e:
     print(e)  # Affiche "La valeur ne peut pas être négative."
 ```
 
+**La conséquence, si l'héritage est oublié.** Une classe d'exception qui n'hérite pas
+d'`Exception` fait échouer le `raise` en `TypeError`. Le message d'une exception fait
+partie de son API.
+
 <details>
 <summary>Voir une correction possible</summary>
 

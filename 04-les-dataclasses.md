@@ -174,6 +174,12 @@ Le but de l'exercice est d'utiliser des dataclasses `Contact` et `Groupe`.
   détail au [chapitre 08](08-le-csv.md) : faites-le d'abord avec ce que vous savez
   déjà faire sur les fichiers.
 
+**Trois points à vérifier avant d'ouvrir la correction.**
+
+- La liste des contacts n'est pas partagée entre deux groupes.
+- Supprimer un contact absent ne plante pas.
+- Un mail sans `@` est refusé avec un message lisible.
+
 <details>
 <summary>Voir une correction possible</summary>
 
