@@ -31,9 +31,19 @@ style: |
   .split img {max-width: 100%; max-height: 58vh}
   .media-reduit {display: flex; justify-content: center}
   .media-reduit img {max-height: 310px; width: auto}
-  section.uml {padding-right: 450px}
-  .uml-coin {position: absolute; top: 110px; right: 34px; width: 380px; display: flex; justify-content: center}
-  .uml-coin img {max-width: 100%; max-height: 540px; width: auto; height: auto}
+  section.uml {padding-right: 440px}
+  .uml-coin {position: absolute; top: 96px; right: 26px; width: 390px; display: flex; justify-content: center}
+  .uml-coin img {width: 100%; height: auto; max-height: 560px; object-fit: contain}
+  section pre code {color: #e8e8f2 !important}
+  .hljs-string, .hljs-regexp {color: #9ae6a0 !important}
+  .hljs-subst, .hljs-literal {color: #ffd479 !important}
+  .hljs-built_in, .hljs-builtin-name {color: #8fd9e8 !important}
+  .hljs-keyword, .hljs-selector-tag {color: #a3b4ff !important}
+  .hljs-title, .hljs-title.function_, .hljs-title.class_ {color: #f3cf7a !important}
+  .hljs-number {color: #ffb0a0 !important}
+  .hljs-variable, .hljs-params, .hljs-attr, .hljs-meta {color: #e8e8f2 !important}
+  .hljs-comment {color: #a0a0b2 !important; font-style: italic}
+  .hljs-punctuation, .hljs-operator {color: #cfcfe0 !important}
 paginate: true
 header: "Python orienté objet — du script à la conception"
 footer: "![height:20px](assets/Logo-diginamic-color-blk.png)"
@@ -250,7 +260,6 @@ print(user1.initiales())  # D.J.
 ---
 
 <!-- _class: uml -->
-<!-- _class: uml -->
 ## Les attributs de classe
 
 ```python
@@ -351,7 +360,6 @@ print(zidane.__dict__)  # {'nom': 'Zidane', 'prenom': 'Zinédine'}
 ---
 
 <!-- _class: uml -->
-<!-- _class: uml -->
 ## `__str__` : l'objet tel qu'il s'affiche
 
 ```python
@@ -367,7 +375,9 @@ johnny = User("Halliday", "johnny")
 print(johnny)  # Utilisateur HALLIDAY Johnny
 ```
 
-`__str__` régit l'objet quand il est printé ou converti en chaîne. Sans elle, ni `__repr__` : `<__main__.User object at 0x...>`.
+- **Méthode magique** : Python l'appelle à votre place, au moment d'afficher l'objet. Vous ne l'appelez jamais directement.
+- Elle change le comportement **par défaut** de la classe : sans elle, l'affichage est `<__main__.User object at 0x...>`.
+- On la **redéfinit** dans la classe : même nom, même signature, et Python prend la vôtre.
 
 <div class="uml-coin">
 
@@ -377,6 +387,7 @@ print(johnny)  # Utilisateur HALLIDAY Johnny
 
 ---
 
+<!-- _class: uml -->
 ## `__eq__` : décider de l'égalité
 
 ```python
@@ -395,7 +406,15 @@ zerator = Youtuber("Zerator", 10_000_000)
 print(squeezie == zerator)  # True : 10 000 000 abonnés chacun
 ```
 
-Sans `__eq__`, Python compare l'**identité** des objets : `__eq__` remplace cette règle par la vôtre.
+- Même famille : `__eq__` est la méthode magique que Python appelle quand on écrit `==`.
+- Par défaut, deux objets ne sont égaux que s'ils sont le **même** objet : ce comportement ne convient pas toujours.
+- On la **redéfinit** pour décider soi-même de ce que « égal » veut dire, ici le nombre d'abonnés.
+
+<div class="uml-coin">
+
+![Modèle : `__eq__` sur Youtuber](assets/uml/user-etape-07-eq.svg)
+
+</div>
 
 ---
 <!-- _class: exercise -->
