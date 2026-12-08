@@ -1,0 +1,14 @@
+classDiagram
+    class User {
+        <<abstract>>
+        -__nom: str
+        -__prenom: str
+        +nom() str
+        +prenom() str
+        +afficher_nom_complet()*
+    }
+    class Admin {
+        +admin: bool
+        +afficher_nom_complet() str
+    }
+    User <|-- Admin

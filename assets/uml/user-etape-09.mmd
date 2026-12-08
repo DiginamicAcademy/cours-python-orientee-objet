@@ -1,0 +1,13 @@
+classDiagram
+    class User {
+        -__nom: str
+        -__prenom: str
+        +nom() str
+        +prenom() str
+        +__init__(nom, prenom)
+        +initiales()
+    }
+    class Admin {
+        +admin: bool
+    }
+    User <|-- Admin

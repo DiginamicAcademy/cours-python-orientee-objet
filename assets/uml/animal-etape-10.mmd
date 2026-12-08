@@ -1,0 +1,16 @@
+classDiagram
+    class Animal {
+        <<abstract>>
+        #_nom: str
+        #_age: int
+        +nom() str
+        +age() int
+        +crier()
+        population: int$
+        +nombre_animaux() int$
+        +__str__() str
+    }
+    class Chien {
+        +crier() str
+    }
+    Animal <|-- Chien
