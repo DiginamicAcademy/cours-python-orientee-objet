@@ -22,9 +22,9 @@ appliquer en Python : la classe et ses objets, l'encapsulation des valeurs sens
 l'héritage et l'abstraction, les dataclasses pour les classes portées par leurs
 données, les exceptions pour qu'un programme rate au lieu de se taire. Le CSV
 (Comma Separated Values, valeurs séparées par des virgules) et le JSON ferment la
-boucle : le code produit désormais des fichiers que d'autres relisent. Trois design
-patterns — Singleton, Strategy, factory — viennent ranger tout cela du côté du code des
-autres, celui qu'on doit comprendre sans en lire l'auteur.
+boucle : le code produit désormais des fichiers que d'autres relisent. Deux design
+patterns (Singleton et Strategy) et une factory en `@classmethod` viennent ranger
+tout cela du côté du code des autres, celui qu'on doit comprendre sans en lire l'auteur.
 
 Le cours se termine sur un TP qui reprend l'ensemble du programme sur un seul
 contexte, en partant d'une page blanche.
@@ -34,7 +34,7 @@ contexte, en partant d'une page blanche.
 Vous serez capable de :
 
 - **Justifier** la POO (programmation orientée objet) face à une écriture purement impérative, et nommer les principes qui rendent un code facile à faire vivre.
-- **Écrire** une classe Python : constructeur `__init__`, propriétés d'instance, méthodes d'instance, statiques et de classe, affichage et comparaison avec `__str__` et `__eq__`.
+- **Écrire** une classe Python : constructeur `__init__`, attributs d'instance, méthodes d'instance, statiques et de classe, affichage et comparaison avec `__str__` et `__eq__`.
 - **Encapsuler** une valeur sensible : trois niveaux de visibilité, lecture par `@property`, écriture contrôlée.
 - **Organiser** des classes en hiérarchie : héritage, `super()`, surcharge d'une méthode héritée, classe abstraite avec le module `abc`.
 - **Écrire** une dataclass annotée, avec une valeur par défaut, un `__post_init__` et une factory en `@classmethod`.
@@ -60,11 +60,11 @@ supports restent ouverts après la formation.
 | # | Chapitre | Ce qu'on y fait |
 | --- | --- | --- |
 | 01 | [Concepts et principes de programmation](01-concepts-et-principes-de-programmation.md) | pourquoi l'objet, et ce qui rend un code facile à faire vivre |
-| 02 | [Programmation orientée objet : les briques de base](02-poo-introduction.md) | classe, constructeur, propriétés, méthodes, méthodes magiques |
+| 02 | [Programmation orientée objet : les briques de base](02-poo-introduction.md) | classe, constructeur, attributs, méthodes, méthodes magiques, factory |
 | 03 | [Programmation orientée objet : concepts avancés](03-poo-concepts-avances.md) | héritage, `super()`, encapsulation, classes abstraites |
 | 04 | [Les dataclasses](04-les-dataclasses.md) | facultatif - classes portées par leurs données, `__post_init__`, factory |
 | 05 | [Les exceptions](05-les-exceptions.md) | `try`, `except`, `raise`, `finally`, exception personnalisée |
-| 06 | [Les design patterns](06-les-design-pattern.md) | Singleton, Strategy, factory : ce qu'un pattern est, et ce qu'il n'est pas |
+| 06 | [Les design patterns](06-les-design-pattern.md) | Singleton et Strategy : ce qu'un pattern est, et ce qu'il n'est pas |
 | 07 | [Les fichiers](07-les-fichiers.md) | modes d'ouverture, `with`, curseur, encodage et fins de ligne |
 | 08 | [Le CSV](08-le-csv.md) | lire et écrire avec `reader`, `DictReader`, `writer`, `DictWriter` |
 | 09 | [Le JSON](09-le-json.md) | `dumps` / `loads`, `dump` / `load`, sérialiser une classe |

@@ -39,7 +39,7 @@ Chaque chapitre du support n'en porte plus que le renvoi.
 
 - Une **classe** est un patron, un **objet** en est une instance ; `self` désigne
   l'objet en cours dans une méthode d'instance.
-- `__init__` est appelé à chaque instanciation : c'est là que vivent les propriétés
+- `__init__` est appelé à chaque instanciation : c'est là que vivent les attributs
   d'instance, et les règles de création.
 - Un **attribut de classe** appartient à la classe (`User.nombre_instance`), pas à
   `self` : c'est ce qui permet de compter les instances.
@@ -63,7 +63,7 @@ Chaque chapitre du support n'en porte plus que le renvoi.
   l'initialisation de la mère.
 - Visibilité en Python : `public` partout par défaut, `_` = convention `protected`,
   `__` = `private` effectif (avec `NomClasse__attribut` pour forcer l'accès).
-- Encapsulation = propriétés `private` + `@property` / `@nom.setter` ; on valide dans
+- Encapsulation = attributs `private` + `@property` / `@nom.setter` ; on valide dans
   le setter et on **passe par le setter** dans le constructeur.
 - Dans un setter, on affecte l'attribut caché, jamais la propriété : sinon récursion
   infinie.

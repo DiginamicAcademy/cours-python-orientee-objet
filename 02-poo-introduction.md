@@ -124,9 +124,9 @@ et quand l'afficher.
 
 ## V. Les attributs de classe
 
-Les propriétés et méthodes d'une classe sont partagées entre tous les objets-instances
-de cette classe. Quand nous avons besoin de **propriétés de la classe, et non des
-objets** issus de cette classe, on utilise des propriétés **statiques**.
+Les attributs et les méthodes d'une classe sont partagés entre tous les objets-instances
+de cette classe. Quand une valeur appartient à la classe et non à ses objets, on parle
+d'un **attribut de classe**, que d'autres langages appellent statique.
 
 Par exemple, grâce à un attribut de classe, on va pouvoir compter le nombre
 d'instances d'une classe.
@@ -157,7 +157,7 @@ d'instance propre à chaque objet, et le compteur ne dépasserait jamais 1.
 
 ## VI. Les méthodes statiques
 
-Tout comme les propriétés, **les méthodes peuvent être statiques** grâce au
+Tout comme les attributs de classe, **les méthodes peuvent être statiques** grâce au
 décorateur `@staticmethod`.
 
 ```python
