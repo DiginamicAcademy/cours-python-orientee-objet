@@ -34,6 +34,7 @@ style: |
 paginate: true
 header: "Python orienté objet — du script à la conception"
 footer: "![height:20px](assets/Logo-diginamic-color-blk.png)"
+
 ---
 
 <!-- _class: lead -->
@@ -134,20 +135,11 @@ Ces cinq principes ne s'appliquent pas d'un coup, ni au détriment de la lisibil
 Ils se repèrent à l'œil dans un code : une ligne recopiée trois fois (DRY), un paramètre jamais lu (YAGNI), une méthode qui traverse quatre objets pour une valeur (Demeter), une fonction de 200 lignes (KISS).
 
 ---
-
 <!-- _class: exercise -->
 
-## Atelier (6 min) - des verbes aux noms
+## L'atelier du chapitre
 
-Un script que vous avez écrit en cours impératif : une calculatrice, un gestionnaire de notes, un jeu de devinettes. Sans ouvrir l'éditeur, répondez en trois lignes.
-
-- Quelles **entités** ce programme manipule-t-il ?
-- Quelles **données** chaque entité porte-t-elle ?
-- Qu'est-ce qu'elle **sait faire** ?
-
-> Passer des verbes aux noms, c'est le premier pas de la conception objet.
-
-**Qui corrige** : formateur, deux ou trois volontaires au tableau. Rien n'est noté.
+[L'atelier, chapitre 01](https://github.com/DiginamicAcademy/cours-python-orientee-objet/blob/main/01-concepts-et-principes-de-programmation.md)
 
 ---
 
@@ -342,149 +334,13 @@ Sans `__eq__`, Python compare l'**identité** des objets : `__eq__` remplace ce
 </div>
 
 ---
-
 <!-- _class: exercise -->
 
-## Exercice 1 - La classe Animal, pas à pas (50 min)
+## Exercices du chapitre
 
-Créer une classe `Animal` en Python et explorer les concepts de la POO, en onze étapes. Les notions des étapes 7 à 11 sont vues au chapitre 03 : **étapes 1 à 6 aujourd'hui**.
+- **Exercice 1**
 
-<div class="media-reduit">
-
-![Aperçu du résultat attendu à la fin des onze étapes](assets/animal-etape-11.png)
-
-</div>
-
----
-
-<!-- _class: exercise -->
-
-## Animal - étapes 1 et 2
-
-<div class="cols-2">
-<div>
-
-**1. Création de la classe**
-
-- Créez une classe `Animal`.
-
-**2. Le constructeur**
-
-- Ajoutez `__init__` avec deux attributs : `nom` et `age`.
-
-</div>
-<div>
-
-![Étape 1](assets/animal-etape-01.png)
-
-</div>
-</div>
-
-<div class="cols-2">
-<div>
-
-Deux briques déjà vues : la classe comme patron, le constructeur appelé à chaque instanciation.
-
-</div>
-<div>
-
-![Étape 2](assets/animal-etape-02.png)
-
-</div>
-</div>
-
----
-
-<!-- _class: exercise -->
-
-## Animal - étapes 3 et 4
-
-<div class="cols-2">
-<div>
-
-**3. Méthode**
-
-- Ajoutez une méthode `crier`, vide pour le moment.
-
-**4. Propriété statique**
-
-- Ajoutez `population`, initialisée à zéro.
-
-</div>
-<div>
-
-![Étape 3](assets/animal-etape-03.png)
-
-</div>
-</div>
-
-<div class="cols-2">
-<div>
-
-`population` s'incrémente sur la classe, jamais sur `self`.
-
-</div>
-<div>
-
-![Étape 4](assets/animal-etape-04.png)
-
-</div>
-</div>
-
----
-
-<!-- _class: exercise -->
-
-## Animal - étapes 5 et 6
-
-<div class="cols-2">
-<div>
-
-**5. Méthode statique**
-
-- Ajoutez `nombre_animaux` : renvoie le nombre total d'animaux créés.
-
-**6. Méthode magique**
-
-- Ajoutez `__str__` : `Nom (Âge ans)`.
-
-</div>
-<div>
-
-![Étape 5](assets/animal-etape-05.png)
-
-</div>
-</div>
-
-<div class="cols-2">
-<div>
-
-`@staticmethod` : pas de `self`, mais un entier en sortie.
-
-</div>
-<div>
-
-![Étape 6](assets/animal-etape-06.png)
-
-</div>
-</div>
-
----
-
-<!-- _class: correction -->
-
-## Animal - qui corrige les étapes 1 à 6
-
-- **Binômes** : on compare son `Animal` avec celui du binôme d'à côté.
-- **Formateur** : passe dans les rangs, tranche les désaccords sur `population` et `self`.
-- Le code n'est pas projeté avant la fin de l'atelier : les huit points de contrôle de l'énoncé sont les critères.
-
-Quatre choses à vérifier avant d'ouvrir la correction du support :
-
-- `population` incrémentée **au niveau de la classe**, pas de `self`.
-- `nombre_animaux` décorée `@staticmethod` et renvoie un entier.
-- `print(mon_animal)` affiche la description demandée.
-- La classe a bien un constructeur à deux paramètres et une méthode `crier`.
+[Énoncés et corrections, chapitre 02](https://github.com/DiginamicAcademy/cours-python-orientee-objet/blob/main/02-poo-introduction.md#exercices)
 
 ---
 
@@ -701,85 +557,11 @@ Obligatoire : hériter de `ABC` **et** au moins une méthode décorée `@abstra
 - **Les interfaces** : pas de concept tel quel en Python. Le meilleur mot est un **contrat** — tous les attributs et méthodes sont abstraits, aucune implémentation héritée.
 
 ---
-
 <!-- _class: exercise -->
 
-## Atelier (20 min) - Animal, étapes 7 et 8
+## L'atelier du chapitre
 
-<div class="cols-2">
-<div>
-
-**7. Héritage**
-
-- `class Chien(Animal)` : vérifiez que `Chien("Rex", 3)` fonctionne sans réécrire le constructeur.
-
-**8. Encapsulation**
-
-- Passez `_nom` et `_age` en protected, avec getters et setters.
-- Vérifiez que `animal._nom` reste atteignable : `_` n'est qu'une convention.
-
-</div>
-<div>
-
-![Étape 7](assets/animal-etape-07.png)
-
-![Étape 8](assets/animal-etape-08.png)
-
-</div>
-</div>
-
----
-
-<!-- _class: exercise -->
-
-## Animal, étapes 9 et 10
-
-<div class="cols-2">
-<div>
-
-**9. Surcharge**
-
-- Dans `Chien`, surchargez `crier` : elle doit renvoyer `Woof!`.
-
-**10. Abstraction**
-
-- `Animal` doit être abstraite, car `crier` est définie avec `pass`.
-- Une sous-classe qui ne la redéfinit pas ne s'instancie plus.
-
-</div>
-<div>
-
-![Étape 9](assets/animal-etape-09.png)
-
-![Étape 10](assets/animal-etape-10.png)
-
-</div>
-</div>
-
----
-
-<!-- _class: exercise -->
-
-## Animal, étape 11 - la méthode de classe
-
-<div class="split">
-<div class="split-media">
-
-![Étape 11](assets/animal-etape-11.png)
-
-</div>
-<div>
-
-**11. Méthode de classe**
-
-- `from_factory` dans `Chien` : ne crée l'objet que si le nom fait au moins 3 caractères **et** si l'âge est supérieur à 0.
-
-</div>
-</div>
-
-**Qui corrige** : binômes sur les cinq points de l'atelier, formateur pour trancher la `TypeError` attendue sur `Animal("Bob", 4)`.
-
-Deux manques assumés de la correction du chapitre 02, à corriger chez vous : l'âge n'est pas validé (déplacez la règle dans le setter `age`), et `from_factory` retourne `None` - lever une exception est plus robuste, chapitre 05.
+[L'atelier, chapitre 03](https://github.com/DiginamicAcademy/cours-python-orientee-objet/blob/main/03-poo-concepts-avances.md#03-vi-atelier--reprenez-lexercice-1)
 
 ---
 
@@ -878,56 +660,13 @@ Non.
 Dès qu'une valeur doit être **contrôlée**, on revient à l'encapsulation : le champ reste privé, la règle vit dans un setter.
 
 ---
-
 <!-- _class: exercise -->
 
-## Exercice 1 - Gestion de contacts en dataclasses (25 min)
+## Exercices du chapitre
 
-**MVP - création des dataclasses.**
+- **Exercice 1**
 
-- Dataclass `Contact` (dans `contact.py`) : `nom`, `prenom`, `mail`, `telephone`.
-- Dataclass `Groupe` (dans `groupe.py`) : `nom_groupe` et une `liste_contacts`.
-- Fonctions pour ajouter un contact, en supprimer un, lister ceux du groupe.
-- Un `main.py` pour créer vos objets et tester, comme dans l'exercice du chapitre 02.
-
-**Bonus** - adresse e-mail valide et numéro de téléphone au bon format : avec `re`, ou en vérifiant simplement le `@` et le `.`.
-
----
-
-<!-- _class: exercise -->
-
-## Contact et Groupe - les améliorations
-
-- Rechercher un contact par nom ou par adresse e-mail, afficher ses informations.
-- Empêcher l'ajout si un contact porte déjà le même nom ou le même mail.
-- Supprimer un contact de la liste.
-- *(Optionnel)* Exporter et importer la liste en CSV : c'est le chapitre 08, faites-le d'abord avec ce que vous savez déjà faire sur les fichiers.
-
-**Critères avant d'ouvrir la correction** : deux groupes ne partagent pas la même liste ; supprimer un contact absent ne fait pas planter le programme ; un mail sans `@` est refusé avec un message lisible.
-
----
-
-<!-- _class: correction -->
-
-## Contact et Groupe - correction
-
-```python
-    @property
-    def mail(self) -> str:
-        return self._mail
-
-    @mail.setter
-    def mail(self, new_mail) -> None:
-        pattern = r"^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
-        if re.match(pattern, new_mail):
-            self._mail = new_mail      # l'attribut caché, jamais self.mail
-        else:
-            print("Le mail n'est pas valide.")
-```
-
-- **Qui corrige** : formateur sur le setter (l'erreur la plus fréquente de tout le cours), binômes sur le reste.
-- `supprimer_contact` de la correction utilise `list.index()` : contact absent = `ValueError`. Le chapitre suivant y répond.
-- `Groupe("groupe", [])` : la liste est passée à la création, c'est ce qui évite de la partager entre toutes les instances.
+[Énoncés et corrections, chapitre 04](https://github.com/DiginamicAcademy/cours-python-orientee-objet/blob/main/04-les-dataclasses.md#exercices)
 
 ---
 
@@ -1041,89 +780,14 @@ finally:
 Les connaître évite de les réinventer et aide à choisir le `except` le plus précis.
 
 ---
-
 <!-- _class: exercise -->
 
-## Exercice 1 - Une calculatrice qui ne plante pas (15 min)
+## Exercices du chapitre
 
-Une fonction `calculatrice(nombre1, nombre2, operation)` :
+- **Exercice 1**
+- **Exercice 2**
 
-- dans un bloc `try`, effectuez l'opération demandée (`+`, `-`, `*`, `/`) et **retournez** le résultat ;
-- si une exception se produit, capturez-la et retournez un message d'erreur approprié ;
-- appelez-la hors du `try` avec différentes valeurs, affichez le résultat ou le message.
-
-```python
-resultat = calculatrice(5, 2, "+")   # Résultat attendu : 7
-print(resultat)
-
-resultat = calculatrice(10, 0, "/")  # "Division par zéro impossible."
-print(resultat)
-```
-
----
-
-<!-- _class: correction -->
-
-## Calculatrice - correction et ses trois lectures
-
-```python
-    elif operator == "/":
-        return a / b  # lève ZeroDivisionError si b == 0
-    else:
-        print("Erreur : Veuillez entrer une opération valide.")
-except ZeroDivisionError as zero_division_exception:
-    print(zero_division_exception)
-```
-
-- La division par zéro n'est **pas** testée à la main : on laisse `a / b` lever, et on capture.
-- `float(input(...))` est l'autre source d'erreur : une saisie non numérique lève une `ValueError`.
-- **Le piège de `if resultat:`** : sur `5 - 5`, la condition est fausse et rien ne s'affiche. Écrivez `if resultat is not None:`.
-
-**Qui corrige** : formateur sur le troisième point, binômes sur le reste.
-
----
-
-<!-- _class: exercise -->
-
-## Exercice 2 - Une exception personnalisée (20 min)
-
-Créer `ValeurNegativeException`, levée chaque fois qu'une valeur négative est rencontrée.
-
-- Une classe qui **hérite d'`Exception`**, un constructeur qui prend un message et appelle celui de la classe de base.
-- Le message doit décrire clairement l'erreur : « La valeur ne peut pas être négative. ».
-- Une fonction `verifier_valeur(nombre)` : si le nombre est négatif, **levez** l'exception ; sinon affichez que la valeur est valide.
-- Testez, puis capturez l'exception et affichez son message.
-
-```python
-try:
-    verifier_valeur(10)  # Valeur valide
-    verifier_valeur(-5)  # Cette ligne devrait lever une exception
-except ValeurNegativeException as e:
-    print(e)
-```
-
----
-
-<!-- _class: correction -->
-
-## Exception personnalisée - correction
-
-```python
-class ValeurNegativeException(Exception):
-    def __init__(self, message="Une erreur personnalisée s'est produite."):
-        super().__init__(message)
-
-
-def verifier_valeur(valeur):
-    if valeur < 0:
-        raise ValeurNegativeException()
-    else:
-        print(valeur)  # affiche la valeur valide
-```
-
-- Écart assumé de la correction : l'énoncé veut « La valeur ne peut pas être négative. ». Passez-le au `raise`, ou changez la valeur par défaut du constructeur.
-- `raise` interrompt immédiatement le `try` : ni le `else`, ni la ligne suivante ne s'exécutent.
-- Sans hériter d'`Exception`, le `raise` échoue en `TypeError`. **Le message fait partie de l'API de l'exception.**
+[Énoncés et corrections, chapitre 05](https://github.com/DiginamicAcademy/cours-python-orientee-objet/blob/main/05-les-exceptions.md#exercices)
 
 ---
 
@@ -1259,138 +923,13 @@ def from_factory(cls, *args) -> "Vehicule":
 Le GoF en compte 23, et le catalogue en déborde : Observer, Adaptateur, Itérateur, Décorateur, Prototype, Proxy. De quoi les reconnaître quand vous les croiserez dans du code existant, pas de les mémoriser ici.
 
 ---
-
 <!-- _class: exercise -->
 
-## Exercice 1 - VehiculeFactory (30 min)
+## Exercices du chapitre
 
-Trois classes : `Vehicule`, `Voiture`, `Moto`, avec le pattern Factory.
+- **Exercice 1**
 
-**Représentation UML** (Unified Modeling Language) : Ⓒ une classe, Ⓐ une classe abstraite, □ un attribut `private`, ◊ un attribut `protected`, ○ une méthode publique.
-
-<div class="media-reduit">
-
-![Représentation UML de Vehicule, Voiture et Moto](assets/uml-vehicule-factory.png)
-
-</div>
-
-Deux chemins au choix : en autonomie, ou la version accompagnée, petit à petit, pour garder une application fonctionnelle à chaque instant.
-
----
-
-<!-- _class: exercise -->
-
-## Ce que chaque classe doit porter
-
-**`Vehicule`, la classe abstraite**
-
-- Attributs : marque, modèle, année, vitesse (valeur par défaut 0).
-- `accelerer`, **abstraite** ; `arreter`, qui met la vitesse à 0 ; `from_factory`, qui récupère tous les paramètres (`*args`, `**kwargs`) pour créer les classes enfants.
-
-**`Voiture`** hérite de `Vehicule` et porte un attribut de plus : `nb_portes`, un `int`.
-
-**`Moto`** hérite de `Vehicule` et porte une méthode spécifique : `acrobaties`, qui retourne `"Wheel-in!"`.
-
-Un `main.py` crée une voiture et une moto **par la factory**, leur fait accélérer et s'arrêter, affiche le résultat de `acrobaties()`.
-
----
-
-<!-- _class: exercise -->
-
-## Version accompagnée - étapes 1 à 3
-
-**1. Créer les classes**, les plus basiques possibles, en PascalCase (`VehiculeFactory`) : `Vehicule`, `Voiture`, `Moto`.
-
-**2. L'héritage** - `class Voiture(Vehicule)`, `class Moto(Vehicule)` : réduire la duplication, et permettre la **généralisation de traitement** (une boucle sur tous les véhicules pour la même méthode).
-
-**3. L'abstraction** :
-
-```python
-from abc import ABC, abstractmethod
-
-class Vehicule(ABC):
-    @abstractmethod
-    def accelerer(self) -> None:
-        pass
-```
-
-- Une classe abstraite **ne peut pas être instanciée** : pas d'« objet amalgame » sans forme fixe, comme un véhicule générique.
-- Sans méthode abstraite, elle reste instanciable : **il lui en faut au moins une**.
-
----
-
-<!-- _class: exercise -->
-
-## Version accompagnée - étapes 4 et 5
-
-**4. Les attributs.** Où les mettre ? `marque`, `modele`, `annee`, `vitesse` peuvent être dans `Voiture` comme dans `Moto` : donc dans `Vehicule`, qui mutualise. `nb_portes` n'appartient qu'à la voiture : donc chez `Voiture`, en `private`.
-
-```python
-class Voiture(Vehicule):
-    def __init__(self, marque: str, modele: str, annee: int, nombre_portes: int):
-        super().__init__(marque, modele, annee)
-        self.__nombre_portes: int = nombre_portes
-```
-
-**5. Les méthodes.** `demarrer` et `arreter` dans la mère (plus `accelerer`, abstraite) : les filles n'ont plus qu'à écrire leur accélération, `+ 10` en voiture, `+ 30` en moto, et `acrobaties` pour la moto.
-
----
-
-<!-- _class: exercise -->
-
-## Version accompagnée - étapes 6 et 7
-
-**6. L'encapsulation** - `accelerer` et `arreter` **sont** de l'encapsulation : on ne donne qu'une quantité limitée d'actions sur un attribut. Les getters/setters se justifient dès qu'un traitement est nécessaire :
-
-```python
-@nombre_portes.setter
-def nombre_portes(self, valeur) -> None:
-    if valeur > 2:
-        self.__nombre_portes = valeur
-    else:
-        raise ValueError("Le nombre de portes doit être supérieur à 2.")
-```
-
-Et pour que la règle coure **aussi** à la création : `self.nombre_portes: int = nombre_portes` dans le constructeur.
-
-**7. La factory** - une seule méthode de classe, puis `Voiture.from_factory("Toyota", "Camry", 2022, 4)` dans le `main.py`.
-
----
-
-<!-- _class: correction -->
-
-## VehiculeFactory - une correction possible
-
-```python
-class Moto(Vehicule):
-    def accelerer(self) -> None:
-        self.vitesse += 30
-
-    def acrobaties(self) -> str:
-        return "Wheel-in!"
-
-voiture: Voiture = Voiture.from_factory("Toyota", "Camry", 2022, 4)
-moto: Moto = Moto.from_factory("Harley-Davidson", "Sportster", 2023)
-
-for vehicule in [voiture, moto]:
-    print(vehicule)
-    vehicule.accelerer()
-    vehicule.arreter()
-```
-
-- **Qui corrige** : formateur sur la factory et les validations, binômes sur le reste.
-- `from_factory` utilise `cls` : appelée depuis `Voiture`, elle fabrique une `Voiture`, sans être réécrite dans les filles.
-- En bonus, un destructeur `__del__` dans `Vehicule` affiche « Objet Moto est détruit. »
-
----
-
-<!-- _class: correction -->
-
-## Ce que cette correction ne fait pas
-
-- La factory **accepte n'importe quoi** : `Voiture.from_factory("Toyota", "Camry", 2022)` sans nombre de portes lève une `TypeError` venue du constructeur, pas un message à vous. Vérifiez les arguments **dans** `from_factory` : c'est le sens du pattern.
-- `annee` n'est pas contrôlé : on peut créer un véhicule de l'année -5. Un setter avec borne basse et haute règle le problème.
-- **Attention au `del`** : tant que la liste `[voiture, moto]` existe, les objets ont encore une référence. `del voiture` ne supprime que le **nom**, pas l'objet : le message de `__del__` ne s'affiche pas à cette ligne.
+[Énoncés et corrections, chapitre 06](https://github.com/DiginamicAcademy/cours-python-orientee-objet/blob/main/06-les-design-pattern.md#exercices)
 
 ---
 
@@ -1538,20 +1077,11 @@ file.close()      # sans fermeture, le buffer n'est pas garanti écrit
 - Le mode écriture utilise `\n` par défaut.
 
 ---
-
 <!-- _class: exercise -->
 
-## Atelier - `notes.txt`, cinq manipulations (30 min)
+## L'atelier du chapitre
 
-Dans un même fichier que vous créez, dans l'ordre - chacune réutilise ce que la précédente a écrit.
-
-1. **Écrire** trois phrases, une par ligne (`writelines`, ou trois `write`). Refermez.
-2. **Relire** de deux façons : `readline()` dans une boucle, puis `readlines()` affichée avec `repr()`. Que contiennent les fins de chaîne ?
-3. **Revenir en arrière** sans refermer : `tell()`, puis `seek(0)`, puis `read(5)`. Pourquoi `read(5)` renvoie les cinq premiers caractères ?
-4. **Ajouter** une quatrième ligne **sans écraser** : quel mode ? Que se passerait-il avec `w` ?
-5. **Interroger l'objet** : pour `r`, `w`, `a`, afficher `readable()`, `writable()` et `closed` **sorti du bloc**.
-
-**Qui corrige** : binômes sur 1 à 3, formateur sur 4 et 5 (le mode `a`, et `closed` qui vaut `True` hors du bloc).
+[L'atelier, chapitre 07](https://github.com/DiginamicAcademy/cours-python-orientee-objet/blob/main/07-les-fichiers.md#07-viii-atelier)
 
 ---
 
@@ -1647,20 +1177,11 @@ with open('data.csv', 'w', newline='') as fichier:
 - Une cellule contenant `Doe, John` est **entourée de guillemets** par le module - il ne modifie jamais la donnée.
 
 ---
-
 <!-- _class: exercise -->
 
-## Atelier - `contacts.csv` (8 min)
+## L'atelier du chapitre
 
-Dans la continuité de l'atelier du chapitre 07 : on passe du fichier de notes au fichier de données.
-
-1. Créez `contacts.csv` avec `csv.DictWriter`, trois champs `nom`, `prenom`, `mail` : `writeheader()`, puis trois contacts avec `writerows`.
-2. Relisez avec `csv.DictReader` et affichez `ligne["prenom"]` puis `ligne["mail"]`.
-3. Remplacez `DictReader` par `csv.reader` en passant l'en-tête : vos deux boucles doivent afficher la même information.
-4. Ajoutez un contact dont le prénom contient une **virgule** (`Jean, dit "Jeannot"`), relisez : que renvoie le lecteur ?
-5. Reprenez l'exercice 1 du chapitre 04 : remplacez la liste de contacts en mémoire par ce fichier, un `Contact` par ligne lue.
-
-**Qui corrige** : formateur sur 4 et 5 (le quoting, et la construction des objets), binômes sur 1 à 3. Le CSV ne transporte **aucun type** - tout ce qu'il lit est une chaîne - et ne change pas de forme en cours d'écriture.
+[L'atelier, chapitre 08](https://github.com/DiginamicAcademy/cours-python-orientee-objet/blob/main/08-le-csv.md#08-vii-atelier)
 
 ---
 
@@ -1792,81 +1313,14 @@ class Livre:
 - **Un fichier, un contrat** : le JSON produit devient l'entrée du lancement suivant. Un nom de clé changé, c'est un changement cassant - `donnees.get("disponible", True)` plutôt que `donnees["disponible"]`.
 
 ---
-
 <!-- _class: exercise -->
 
-## Exercice 1 - Une bibliothèque persistée en JSON (30 min)
+## Exercices du chapitre
 
-**MVP** (Minimum Viable Product, produit minimal viable) : on rend vite la version minimale, puis on itère.
+- **Exercice 1**
+- **Exercice 2**
 
-1. `Livre` : titre, auteur, année de publication, et une méthode d'affichage des détails.
-2. `Bibliotheque` : ajouter, retirer, lister les livres - une liste suffit pour l'instant.
-3. Un programme principal : ajouter, retirer, afficher la liste.
-
-**Améliorations** - 4. `LivreEmpruntable` hérite de `Livre`, avec `disponible` à `True` par défaut et un affichage qui l'indique. 5. La bibliothèque gère emprunts et retours. 6. Le programme principal les propose.
-
-**Base de données JSON** - 7. `bibliotheque.json`, chargé au démarrage. 8. Mis à jour à chaque modification. 9. Recherche par titre. 10. Interface de terminal améliorée.
-
----
-
-<!-- _class: correction -->
-
-## Bibliothèque - ce qui fait la différence
-
-```python
-    def charger_bibliotheque(self):
-        try:
-            with open("bibliotheque.json", "r") as fichier_json:
-                data = json.load(fichier_json)
-                # ... un Livre ou un LivreEmpruntable par entrée ...
-        except FileNotFoundError:
-            print("Le fichier 'bibliotheque.json' n'existe pas. La bibliothèque est vide.")
-```
-
-- Le `try` n'est pas un ornement : sans lui, le premier lancement s'arrête sur un fichier qui n'a aucune raison d'exister encore.
-- **Mais cette correction ne reconstruit pas le bon type** : elle crée un `LivreEmpruntable` si `disponible` vaut `True`, un `Livre` sinon. Un livre emprunté revient **amputé** de `disponible` et ne pourra plus être retourné - la clé dit un **état**, pas un **type**.
-- La recherche par titre (étape 9) n'y est pas écrite, et `"2023"` entre guillemets est une **chaîne** : un tri par année comparerait du texte.
-
-**Qui corrige** : formateur sur la sauvegarde et les types, binômes sur le MVP.
-
----
-
-<!-- _class: exercise -->
-
-## Exercice 2 - Bonus : Texte RPG (hors temps)
-
-Il va au-delà du chapitre et se poursuit pendant le TP ou à la maison. Il mobilise tout le cours : héritage, abstraction, encapsulation, factory, exceptions, fichiers, JSON.
-
-Avant de commencer, une première représentation en **pseudo-UML** (Unified Modeling Language) pour structurer votre pensée, et donc votre code.
-
-<div class="media-reduit">
-
-![Représentation pseudo-UML du jeu Texte RPG](assets/uml-texte-rpg.png)
-
-</div>
-
-**MVP** : un personnage et un ennemi, nom et points de vie, chacun peut attaquer, le joueur choisit d'attaquer. **Ajouts** : l'ennemi riposte, des statistiques, des XP et des niveaux. **Premium** : inventaire, potions, équipement, sauvegarde et chargement de la partie.
-
-**Qui corrige** : personne en salle - c'est un bonus. La borne à poser tout de suite : `points_de_vie` ne doit pas descendre sous 0 ni remonter au-dessus du maximum, et c'est un **setter** du chapitre 03 qui le garantit.
-
----
-
-<!-- _class: exercise -->
-
-## Travail pratique - L'entreprise et ses comptes
-
-≈ 2 h, hors temps de présence · Python 3.10 ou plus, bibliothèque standard uniquement · **Page blanche** : pas de fichier de données, pas de squelette.
-
-Une petite entreprise tient sa comptabilité dans un tableur et ses clients dans un carnet. On vous confie le premier noyau objet du futur outil.
-
-| Exercice | Ce qu'il est | Ce qu'il mobilise | Durée |
-|---|---|---|---|
-| I - La fiche de l'entreprise | exigé | chapitres 02, 03, 05 | 20 min |
-| II - La connexion à la base | exigé | chapitres 04, 06 | 25 min |
-| III - Clients et comptes bancaires | exigé | chapitres 02, 03, 04, 05 | 45 min |
-| IV - Catalogue de films et terminal | bonus | chapitres 07, 09 | 30 min |
-
-L'énoncé complet est dans `tp/TP-01-entreprise-poo.md` : contexte, consignes, démonstrations attendues, auto-évaluation.
+[Énoncés et corrections, chapitre 09](https://github.com/DiginamicAcademy/cours-python-orientee-objet/blob/main/09-le-json.md#exercices)
 
 ---
 
