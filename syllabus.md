@@ -87,7 +87,7 @@ Les neuf chapitres totalisent 505 minutes, soit environ 8 h 25. Le TP noté ajou
 ## 6. Méthodes pédagogiques
 
 - Chaque chapitre développe une notion et propose un ou plusieurs exercices ou ateliers ; les objectifs et les points clés du cours sont rassemblés dans la fiche Objectifs et points clés.
-- Les exercices sont intégrés aux chapitres, à l'endroit où la notion est enseignée. Dans les chapitres 02, 04, 05, 06 et 09, leur correction se déplie sous l'énoncé. Le chapitre 03 reprend les étapes 7 à 11 de l'atelier du chapitre 02 ; les chapitres 07 et 08 proposent une liste de vérification avant de passer au chapitre suivant.
+- Les exercices sont intégrés aux chapitres, à l'endroit où la notion est enseignée. Dans les chapitres 02, 04, 05, 06 et 09, leur correction se déplie sous l'énoncé. Les chapitres 02, 04 et 06 proposent en outre des points de contrôle à vérifier avant d'ouvrir la correction ; les chapitres 07 et 08 proposent une liste de vérification avant de passer au chapitre suivant. Le chapitre 03 reprend les étapes 7 à 11 de l'atelier du chapitre 02.
 - La progression part de la lecture et d'ateliers guidés, puis conduit à des ateliers autonomes et à un TP réalisé depuis une page blanche, sans squelette ni données fournies.
 - Le TP de clôture applique l'ensemble du programme à un seul contexte ; le QCM évaluatif porte sur les neuf chapitres.
 - Des temps d'atelier accompagné permettent de reprendre les exercices et de préparer le TP.
@@ -109,7 +109,7 @@ Les neuf chapitres totalisent 505 minutes, soit environ 8 h 25. Le TP noté ajou
 
 ### Exercices formatifs
 
-Les exercices et ateliers des chapitres ne sont jamais notés. Leur correction se déplie sous l'énoncé dans les chapitres 02, 04, 05, 06 et 09 ; le chapitre 03 renvoie à la correction de l'atelier du chapitre 02, et les chapitres 07 et 08 proposent une liste de vérification. Le sujet du TP comporte une auto-évaluation à cocher avant le rendu, elle non plus notée.
+Les exercices et ateliers des chapitres ne sont jamais notés. Leur correction se déplie sous l'énoncé dans les chapitres 02, 04, 05, 06 et 09 ; le chapitre 03 renvoie à la correction de l'atelier du chapitre 02, et les chapitres 07 et 08 proposent une liste de vérification. Les points de contrôle des chapitres 02, 04 et 06 ne sont pas notés. Le sujet du TP comporte une auto-évaluation à cocher avant le rendu, elle non plus notée.
 
 ### TP noté, L'entreprise et ses comptes
 
@@ -132,11 +132,11 @@ Le support de cours est disponible en Markdown dans le dépôt public et en PDF 
 Les chapitres sont numérotés dans l'ordre de progression ; l'annexe porte un `A-`. Chaque ressource est reliée aux objectifs pédagogiques numérotés de la section 4.
 
 - **Chapitre 01, Concepts et principes de programmation.** Deux manières de découper un programme, raisons de choisir la POO, principes SOLID, KISS, DRY, YAGNI et loi de Demeter. Il contribue à l'objectif 1 : les apprenants justifient la POO et nomment les principes qui rendent un code facile à faire vivre ; il fournit aussi le vocabulaire utilisé par les chapitres suivants.
-- **Chapitre 02, Programmation orientée objet : les briques de base.** Classe, constructeur `__init__`, propriétés d'instance et de classe, méthodes d'instance, statiques et de classe, `__str__` et `__eq__` ; atelier de la classe `Animal`, étapes 1 à 6. Il contribue à l'objectif 2 : les apprenants écrivent une classe complète, avec ses méthodes et ses méthodes magiques ; l'atelier se poursuit au chapitre 03 pour l'objectif 4.
+- **Chapitre 02, Programmation orientée objet : les briques de base.** Classe, constructeur `__init__`, propriétés d'instance et de classe, méthodes d'instance, statiques et de classe, `__str__` et `__eq__` ; atelier de la classe `Animal`, étapes 1 à 6, avec quatre points de contrôle avant la correction. Il contribue à l'objectif 2 : les apprenants écrivent une classe complète, avec ses méthodes et ses méthodes magiques ; l'atelier se poursuit au chapitre 03 pour l'objectif 4.
 - **Chapitre 03, Programmation orientée objet : concepts avancés.** Héritage, `super()`, visibilité, encapsulation avec `@property`, surcharge et classes abstraites avec `abc` ; reprise de l'atelier `Animal`, étapes 7 à 11. Il contribue aux objectifs 3 et 4 : les apprenants encapsulent une valeur sensible et organisent des classes en hiérarchie, jusqu'à la classe abstraite.
-- **Chapitre 04, Les dataclasses.** Champs annotés, `ClassVar`, `__post_init__` et combinaison avec l'encapsulation ; exercice de gestion de contacts. Il contribue à l'objectif 5 et prolonge l'objectif 3 : les apprenants écrivent une dataclass annotée et mesurent ce qu'une dataclass ne protège pas.
-- **Chapitre 05, Les exceptions.** `try`, `except`, `raise`, `finally`, hiérarchie des exceptions et exception personnalisée ; exercices calculatrice et exception personnalisée. Il contribue à l'objectif 6 : les apprenants lèvent et capturent une exception au bon endroit, jusqu'à l'exception personnalisée.
-- **Chapitre 06, Les design patterns.** Définition d'un pattern, Singleton, State et Factory Method ; exercice `VehiculeFactory` avec version accompagnée. Il contribue à l'objectif 7 et mobilise l'objectif 4 : les apprenants reconnaissent et utilisent trois patterns sur des hiérarchies de classes.
+- **Chapitre 04, Les dataclasses.** Champs annotés, `ClassVar`, `__post_init__` et combinaison avec l'encapsulation ; exercice de gestion de contacts, avec trois points à vérifier avant la correction. Il contribue à l'objectif 5 et prolonge l'objectif 3 : les apprenants écrivent une dataclass annotée et mesurent ce qu'une dataclass ne protège pas.
+- **Chapitre 05, Les exceptions.** `try`, `except`, `raise`, `finally`, hiérarchie des exceptions et exception personnalisée ; exercices calculatrice et exception personnalisée, et conséquence d'une exception qui n'hérite pas d'`Exception`. Il contribue à l'objectif 6 : les apprenants lèvent et capturent une exception au bon endroit, jusqu'à l'exception personnalisée.
+- **Chapitre 06, Les design patterns.** Définition d'un pattern, Singleton, State et Factory Method ; exercice `VehiculeFactory` avec version accompagnée et contrat de visibilité des attributs. Il contribue à l'objectif 7 et mobilise l'objectif 4 : les apprenants reconnaissent et utilisent trois patterns sur des hiérarchies de classes.
 - **Chapitre 07, Les fichiers.** Modes d'ouverture, `with`, `seek()` et `tell()`, encodage et fins de ligne ; atelier de manipulation et liste de vérification. Il contribue à l'objectif 8 : les apprenants lisent et écrivent des fichiers, en choisissant le mode et l'encodage.
 - **Chapitre 08, Le CSV.** Règles du format, `reader`, `DictReader`, `writer`, `DictWriter`, `delimiter`, `quotechar` et `newline` ; atelier de lecture et d'écriture d'un fichier CSV et liste de vérification. Il contribue à l'objectif 8 : les apprenants lisent et écrivent du CSV avec le module `csv`.
 - **Chapitre 09, Le JSON.** `dumps` / `loads`, `dump` / `load`, correspondances de types et `to_dict` / `from_dict` ; exercice de bibliothèque persistée et bonus Texte RPG. Il contribue à l'objectif 8 et remobilise les objectifs 2, 4 et 6 : les apprenants sérialisent une classe qu'ils ont écrite ; le bonus Texte RPG mobilise en plus les objectifs 3 et 7.
@@ -152,6 +152,6 @@ Les chapitres sont numérotés dans l'ordre de progression ; l'annexe porte un `
 
 ## 11. Mise à jour
 
-- Dernière mise à jour du syllabus : 7 décembre 2026.
-- Version du cours : v0.3.15.
-- Référentiel RNCP consulté le 7 décembre 2026 : https://www.francecompetences.fr/recherche/rncp/37873/.
+- Dernière mise à jour du syllabus : 8 décembre 2026.
+- Version du cours : v0.3.17.
+- Référentiel RNCP consulté le 8 décembre 2026 : https://www.francecompetences.fr/recherche/rncp/37873/.
