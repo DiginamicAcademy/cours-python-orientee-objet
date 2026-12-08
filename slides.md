@@ -34,16 +34,15 @@ style: |
   section.uml {padding-right: 440px}
   .uml-coin {position: absolute; top: 96px; right: 26px; width: 390px; display: flex; justify-content: center}
   .uml-coin img {width: 100%; height: auto; max-height: 560px; object-fit: contain}
-  section pre code {color: #e8e8f2 !important}
-  .hljs-string, .hljs-regexp {color: #9ae6a0 !important}
-  .hljs-subst, .hljs-literal {color: #ffd479 !important}
-  .hljs-built_in, .hljs-builtin-name {color: #8fd9e8 !important}
-  .hljs-keyword, .hljs-selector-tag {color: #a3b4ff !important}
-  .hljs-title, .hljs-title.function_, .hljs-title.class_ {color: #f3cf7a !important}
-  .hljs-number {color: #ffb0a0 !important}
-  .hljs-variable, .hljs-params, .hljs-attr, .hljs-meta {color: #e8e8f2 !important}
-  .hljs-comment {color: #a0a0b2 !important; font-style: italic}
-  .hljs-punctuation, .hljs-operator {color: #cfcfe0 !important}
+  section pre code {color: inherit !important}
+  .hljs-string, .hljs-regexp {color: #26814c !important}
+  .hljs-number, .hljs-literal {color: #c44840 !important}
+  .hljs-built_in, .hljs-builtin-name {color: #0f7d8c !important}
+  .hljs-keyword, .hljs-selector-tag {color: #795ae0 !important}
+  .hljs-title, .hljs-title.function_, .hljs-title.class_ {color: #9f650d !important}
+  .hljs-comment {color: #6a737e !important; font-style: italic}
+  .hljs-subst, .hljs-variable, .hljs-params, .hljs-attr, .hljs-meta,
+  .hljs-punctuation, .hljs-operator {color: inherit !important}
 paginate: true
 header: "Python orienté objet — du script à la conception"
 footer: "![height:20px](assets/Logo-diginamic-color-blk.png)"
@@ -752,7 +751,6 @@ print(data)
 ```
 
 </div>
-</div>
 
 `@dataclass` fournit un `__repr__` par défaut : il n'interdit aucune surcharge, `__str__` compris.
 
@@ -1383,20 +1381,17 @@ class Livre:
         self.annee_publication = annee_publication
 
     def to_dict(self) -> dict:
-        return {
-            "titre": self.titre,
-            "auteur": self.auteur,
-            "annee_publication": self.annee_publication,
-        }
+        return {"titre": self.titre, "auteur": self.auteur,
+                "annee_publication": self.annee_publication}
 
     @classmethod
     def from_dict(cls, donnees: dict) -> "Livre":
         return cls(donnees["titre"], donnees["auteur"], donnees["annee_publication"])
 ```
 
-- Le pont standard est un aller-retour **objet ↔ dictionnaire** : `json` ne connaît que ses huit types.
-- `to_dict` expose ce que l'objet accepte de montrer ; `from_dict` en `@classmethod` reconstruit - une classe fille hérite de la méthode sans la réécrire.
-- **Un fichier, un contrat** : le JSON produit devient l'entrée du lancement suivant. Un nom de clé changé, c'est un changement cassant - `donnees.get("disponible", True)` plutôt que `donnees["disponible"]`.
+- Le pont standard est un aller-retour **objet ↔ dictionnaire** : `json` ne connaît que ses huit types.
+- `to_dict` expose ce que l'objet accepte de montrer ; `from_dict` en `@classmethod` reconstruit, et une classe fille en hérite sans la réécrire.
+- **Un fichier, un contrat** : un nom de clé changé casse le lancement suivant, d'où `donnees.get("disponible", True)` plutôt que `donnees["disponible"]`.
 
 ---
 <!-- _class: exercise -->
@@ -1430,7 +1425,7 @@ Un fichier qui ne démarre pas ne peut pas être corrigé : lancez chaque scrip
 - Une classe abstraite apparaît quand **deux** classes se répètent - pas avant. `ABC` + `@abstractmethod`.
 - Une dataclass stocke des données et génère `__init__`, `__repr__`, `__eq__` ; `ClassVar` pour ce qui n'est pas un champ.
 - Une valeur refusée est une exception : la plus précise possible, avec un message qui dit ce qui n'allait pas.
-- Trois patterns à reconnaître : **Singleton** (un seul exemplaire), **Factory** (une seule façon de créer), **Strategy** (le comportement se choisit à l'exécution).
+- Deux patterns au chapitre 06 : **Singleton** (un seul exemplaire), **Strategy** (le comportement se choisit à l'exécution) ; **Factory Method**, vue au chapitre 02.
 - Un fichier s'ouvre avec le bon mode et se referme : `with`, `encoding=`, `newline=`.
 - Le CSV transporte un tableau de chaînes ; le JSON transporte un modèle, imbriqué.
 - Une classe ne se sérialise pas toute seule : `to_dict`, `from_dict`, et un fichier traité comme un contrat.
