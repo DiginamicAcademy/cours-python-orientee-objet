@@ -34,7 +34,7 @@ Ce module s'adresse aux apprenants inscrits au titre RNCP37873, TP - Concepteur 
 4. **Organiser** des classes en hiérarchie : héritage, `super()`, surcharge d'une méthode héritée, classe abstraite avec le module `abc`.
 5. **Écrire** une dataclass annotée, avec une valeur par défaut, un `__post_init__` et une factory en `@classmethod`.
 6. **Lever** et **capturer** une exception au bon endroit, jusqu'à l'exception personnalisée que le métier exige.
-7. **Reconnaître** et **utiliser** trois design patterns : Singleton, State, factory (Factory Method).
+7. **Reconnaître** et **utiliser** deux design patterns : Singleton et Strategy, la factory étant vue au chapitre 02.
 8. **Lire et écrire** des fichiers, du CSV et du JSON, et persister une classe qu'ils ont écrite.
 
 ### Contribution au titre RNCP37873
@@ -42,7 +42,7 @@ Ce module s'adresse aux apprenants inscrits au titre RNCP37873, TP - Concepteur 
 Le module travaille les compétences suivantes du référentiel :
 
 - **BC01, Développer une application sécurisée : Développer des composants métier.** Les apprenants écrivent des classes métier complètes, encapsulent les données sensibles, contrôlent les valeurs à la création comme à la modification, composent des objets et implémentent les méthodes magiques attendues.
-- **BC02, Concevoir et développer une application sécurisée organisée en couches : Définir l'architecture logicielle d'une application.** Les apprenants appliquent les principes SOLID, KISS, DRY, YAGNI et la loi de Demeter, organisent des classes en hiérarchies, définissent des abstractions et mettent en œuvre les design patterns Singleton, State et Factory Method.
+- **BC02, Concevoir et développer une application sécurisée organisée en couches : Définir l'architecture logicielle d'une application.** Les apprenants appliquent les principes SOLID, KISS, DRY, YAGNI et la loi de Demeter, organisent des classes en hiérarchies, définissent des abstractions et mettent en œuvre les design patterns Singleton, Strategy et Factory Method.
 
 Les autres blocs et compétences du titre ne sont pas travaillés par ce module.
 
@@ -56,10 +56,10 @@ Les deux journées se déroulent de 9h00 à 12h30 et de 13h30 à 17h00, avec une
 | --- | --- | --- | --- |
 | 9h00 à 9h30 | Chapitre 01, Concepts et principes de programmation | 30 min | POO et impératif, principes SOLID, KISS, DRY, YAGNI, loi de Demeter |
 | 9h30 à 10h15 | Chapitre 02, Programmation orientée objet : les briques de base, lecture | 45 min | classe, constructeur, propriétés d'instance et de classe, méthodes d'instance, statiques et de classe, `__str__`, `__eq__` |
-| 10h15 à 11h05 | Chapitre 02, atelier de la classe `Animal`, étapes 1 à 6 | 50 min | mise en pratique des briques de base, étape par étape |
+| 10h15 à 11h05 | Chapitre 02, exercice de la classe `Animal`, étapes 1 à 6 | 50 min | mise en pratique des briques de base, étape par étape |
 | 11h05 à 11h15 | Pause | 10 min | |
 | 11h15 à 12h00 | Chapitre 03, Programmation orientée objet : concepts avancés, lecture | 45 min | héritage, `super()`, visibilité, encapsulation, `@property`, surcharge, abstraction avec `abc` |
-| 12h00 à 12h20 | Chapitre 03, atelier `Animal`, étapes 7 à 11 | 20 min | héritage, encapsulation, surcharge, abstraction et factory sur la classe `Animal` |
+| 12h00 à 12h20 | Chapitre 03, exercice `Animal`, étapes 7 à 11 | 20 min | héritage, encapsulation, surcharge, abstraction et factory sur la classe `Animal` |
 | 12h20 à 12h30 | Bilan de la matinée et questions | 10 min | |
 | 12h30 à 13h30 | Pause déjeuner | 60 min | |
 | 13h30 à 14h15 | Chapitre 04, Les dataclasses | 45 min | champs annotés, `ClassVar`, `__post_init__`, dataclass et encapsulation ; exercice de gestion de contacts |
@@ -71,7 +71,7 @@ Les deux journées se déroulent de 9h00 à 12h30 et de 13h30 à 17h00, avec une
 
 | Horaire | Phase | Durée | Contenu |
 | --- | --- | --- | --- |
-| 9h00 à 10h00 | Chapitre 06, Les design patterns | 60 min | définition d'un pattern, Singleton, State, Factory Method ; exercice `VehiculeFactory` |
+| 9h00 à 10h00 | Chapitre 06, Les design patterns | 60 min | définition d'un pattern, Singleton et Strategy |
 | 10h00 à 10h05 | Pause | 5 min | |
 | 10h05 à 11h05 | Chapitre 07, Les fichiers | 60 min | modes d'ouverture, `with`, `seek()` et `tell()`, encodage, fins de ligne ; atelier de manipulation |
 | 11h05 à 11h35 | Chapitre 08, Le CSV | 30 min | règles du format, `csv.reader`, `csv.DictReader`, `csv.writer`, `csv.DictWriter`, `delimiter`, `quotechar`, `newline` ; atelier de lecture et d'écriture d'un fichier CSV |
@@ -88,7 +88,7 @@ Les neuf chapitres totalisent 505 minutes, soit environ 8 h 25. Le TP noté ajou
 
 - Chaque chapitre développe une notion et propose un ou plusieurs exercices ou ateliers ; les objectifs et les points clés du cours sont rassemblés dans la fiche Objectifs et points clés.
 - Les exercices sont intégrés aux chapitres, à l'endroit où la notion est enseignée. Dans les chapitres 02, 04, 05, 06 et 09, leur correction se déplie sous l'énoncé. Les chapitres 02, 04 et 06 proposent en outre des points de contrôle à vérifier avant d'ouvrir la correction ; les chapitres 07 et 08 proposent une liste de vérification avant de passer au chapitre suivant. Le chapitre 03 reprend les étapes 7 à 11 de l'atelier du chapitre 02.
-- La progression part de la lecture et d'ateliers guidés, puis conduit à des ateliers autonomes et à un TP réalisé depuis une page blanche, sans squelette ni données fournies.
+- La progression part de la lecture et d'exercices guidés, puis conduit à des exercices autonomes et à un TP réalisé depuis une page blanche, sans squelette ni données fournies.
 - Le TP de clôture applique l'ensemble du programme à un seul contexte ; le QCM évaluatif porte sur les neuf chapitres.
 - Des temps d'atelier accompagné permettent de reprendre les exercices et de préparer le TP.
 - Un diaporama de projection accompagne les chapitres en séance, avec les énoncés d'exercices.
@@ -109,7 +109,7 @@ Les neuf chapitres totalisent 505 minutes, soit environ 8 h 25. Le TP noté ajou
 
 ### Exercices formatifs
 
-Les exercices et ateliers des chapitres ne sont jamais notés. Leur correction se déplie sous l'énoncé dans les chapitres 02, 04, 05, 06 et 09 ; le chapitre 03 renvoie à la correction de l'atelier du chapitre 02, et les chapitres 07 et 08 proposent une liste de vérification. Les points de contrôle des chapitres 02, 04 et 06 ne sont pas notés. Le sujet du TP comporte une auto-évaluation à cocher avant le rendu, elle non plus notée.
+Les exercices des chapitres ne sont jamais notés. Leur correction se déplie sous l'énoncé dans les chapitres 02, 04, 05, 06 et 09 ; le chapitre 03 renvoie à la correction de l'atelier du chapitre 02, et les chapitres 07 et 08 proposent une liste de vérification. Les points de contrôle des chapitres 02, 04 et 06 ne sont pas notés. Le sujet du TP comporte une auto-évaluation à cocher avant le rendu, elle non plus notée.
 
 ### TP noté, L'entreprise et ses comptes
 
@@ -136,7 +136,7 @@ Les chapitres sont numérotés dans l'ordre de progression ; l'annexe porte un `
 - **Chapitre 03, Programmation orientée objet : concepts avancés.** Héritage, `super()`, visibilité, encapsulation avec `@property`, surcharge et classes abstraites avec `abc` ; reprise de l'atelier `Animal`, étapes 7 à 11. Il contribue aux objectifs 3 et 4 : les apprenants encapsulent une valeur sensible et organisent des classes en hiérarchie, jusqu'à la classe abstraite.
 - **Chapitre 04, Les dataclasses.** Champs annotés, `ClassVar`, `__post_init__` et combinaison avec l'encapsulation ; exercice de gestion de contacts, avec trois points à vérifier avant la correction. Il contribue à l'objectif 5 et prolonge l'objectif 3 : les apprenants écrivent une dataclass annotée et mesurent ce qu'une dataclass ne protège pas.
 - **Chapitre 05, Les exceptions.** `try`, `except`, `raise`, `finally`, hiérarchie des exceptions et exception personnalisée ; exercices calculatrice et exception personnalisée, et conséquence d'une exception qui n'hérite pas d'`Exception`. Il contribue à l'objectif 6 : les apprenants lèvent et capturent une exception au bon endroit, jusqu'à l'exception personnalisée.
-- **Chapitre 06, Les design patterns.** Définition d'un pattern, Singleton, State et Factory Method ; exercice `VehiculeFactory` avec version accompagnée et contrat de visibilité des attributs. Il contribue à l'objectif 7 et mobilise l'objectif 4 : les apprenants reconnaissent et utilisent trois patterns sur des hiérarchies de classes.
+- **Chapitre 06, Les design patterns.** Définition d'un pattern, Singleton et Strategy. La factory a été vue au chapitre 02, avec la méthode de classe.
 - **Chapitre 07, Les fichiers.** Modes d'ouverture, `with`, `seek()` et `tell()`, encodage et fins de ligne ; atelier de manipulation et liste de vérification. Il contribue à l'objectif 8 : les apprenants lisent et écrivent des fichiers, en choisissant le mode et l'encodage.
 - **Chapitre 08, Le CSV.** Règles du format, `reader`, `DictReader`, `writer`, `DictWriter`, `delimiter`, `quotechar` et `newline` ; atelier de lecture et d'écriture d'un fichier CSV et liste de vérification. Il contribue à l'objectif 8 : les apprenants lisent et écrivent du CSV avec le module `csv`.
 - **Chapitre 09, Le JSON.** `dumps` / `loads`, `dump` / `load`, correspondances de types et `to_dict` / `from_dict` ; exercice de bibliothèque persistée et bonus Texte RPG. Il contribue à l'objectif 8 et remobilise les objectifs 2, 4 et 6 : les apprenants sérialisent une classe qu'ils ont écrite ; le bonus Texte RPG mobilise en plus les objectifs 3 et 7.
