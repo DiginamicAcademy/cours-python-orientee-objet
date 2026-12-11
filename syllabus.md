@@ -24,7 +24,7 @@ Ce module s'adresse aux apprenants inscrits au titre RNCP37873, TP - Concepteur 
 - Python 3.10 ou plus récent. Le TP s'appuie sur des écritures apparues à cette version (`match` / `case`, `X | None`).
 - Un poste avec Python et un éditeur installés, comme dans le cours impératif.
 
-## 4. Objectifs pédagogiques et contribution au bloc
+## 4. Objectifs pédagogiques et contribution aux blocs
 
 ### Objectifs pédagogiques
 
@@ -36,10 +36,10 @@ Ce module s'adresse aux apprenants inscrits au titre RNCP37873, TP - Concepteur 
 4. **Organiser** des classes en hiérarchie : héritage, `super()`, surcharge d'une méthode héritée, classe abstraite avec le module `abc`.
 5. **Écrire** une dataclass annotée, avec une valeur par défaut, un `__post_init__` et une factory en `@classmethod` (chapitre 04, facultatif).
 6. **Lever** et **capturer** une exception au bon endroit, jusqu'à l'exception personnalisée que le métier exige.
-7. **Reconnaître** et **utiliser** les design patterns Singleton et Strategy, et **écrire** une factory avec `@classmethod`, présentée au chapitre 02.
+7. **Reconnaître** et **utiliser** les design patterns Singleton et Strategy.
 8. **Lire et écrire** des fichiers, du CSV et du JSON, et persister une classe qu'ils ont écrite.
 
-### Contribution au titre RNCP37873
+### Contribution aux blocs RNCP37873BC01 et RNCP37873BC02
 
 Le module travaille les compétences suivantes du référentiel :
 
@@ -135,15 +135,15 @@ Le support de cours est disponible en Markdown dans le dépôt public et en PDF 
 Les chapitres sont numérotés dans l'ordre de progression ; l'annexe porte un `A-`. Chaque ressource est reliée aux objectifs pédagogiques numérotés de la section 4.
 
 - **Chapitre 01, Concepts et principes de programmation.** Deux manières de découper un programme, raisons de choisir la POO, principes SOLID, KISS, DRY, YAGNI et loi de Demeter, avec un exercice rapide de réflexion sans correction. Il contribue à l'objectif 1 : les apprenants justifient la POO et nomment les principes qui rendent un code facile à faire vivre ; il fournit aussi le vocabulaire utilisé par les chapitres suivants.
-- **Chapitre 02, Programmation orientée objet : les briques de base.** Classe, constructeur `__init__`, attributs d'instance et attributs de classe, méthodes d'instance, statiques et de classe, `__str__` et `__eq__` ; factory en `@classmethod`, qui présente Factory Method ; exercice de la classe `Animal` en onze étapes, dont les étapes 1 à 6 sont travaillées ici, avec quatre points de contrôle avant la correction. Il contribue à l'objectif 2 : les apprenants écrivent une classe complète, avec ses méthodes et ses méthodes magiques ; l'exercice se poursuit au chapitre 03 pour l'objectif 4, et la factory sert l'objectif 7.
+- **Chapitre 02, Programmation orientée objet : les briques de base.** Classe, constructeur `__init__`, attributs d'instance et attributs de classe, méthodes d'instance, statiques et de classe, `__str__` et `__eq__` ; factory en `@classmethod`, qui présente Factory Method ; exercice de la classe `Animal` en onze étapes, dont les étapes 1 à 6 sont travaillées ici, avec quatre points de contrôle avant la correction. Il contribue à l'objectif 2 : les apprenants écrivent une classe complète, avec ses méthodes et ses méthodes magiques ; l'exercice se poursuit au chapitre 03 pour l'objectif 4, et la factory illustre la méthode de classe de l'objectif 2 tout en préparant l'objectif 5.
 - **Chapitre 03, Programmation orientée objet : concepts avancés.** Héritage, `super()`, visibilité, encapsulation avec `@property`, surcharge et classes abstraites avec `abc` ; reprise de l'exercice `Animal`, étapes 7 à 11. Il contribue aux objectifs 3 et 4 : les apprenants encapsulent une valeur sensible et organisent des classes en hiérarchie, jusqu'à la classe abstraite.
 - **Chapitre 04, Les dataclasses.** Champs annotés, `ClassVar`, `__post_init__` et combinaison avec l'encapsulation ; exercice de gestion de contacts, avec trois points à vérifier avant la correction. Chapitre facultatif, il contribue à l'objectif 5 et prolonge l'objectif 3 : les apprenants écrivent une dataclass annotée et mesurent ce qu'une dataclass ne protège pas.
 - **Chapitre 05, Les exceptions.** `try`, `except`, `raise`, `finally`, hiérarchie des exceptions et exception personnalisée ; exercices calculatrice et exception personnalisée, et conséquence d'une exception qui n'hérite pas d'`Exception`. Il contribue à l'objectif 6 : les apprenants lèvent et capturent une exception au bon endroit, jusqu'à l'exception personnalisée.
 - **Chapitre 06, Les design patterns.** Définition d'un pattern, Singleton et Strategy, avec l'exemple des frais de port pour Strategy ; la factory, ou Factory Method, a été vue au chapitre 02 avec la méthode de classe, et le chapitre ne comporte pas d'exercice. Il contribue à l'objectif 7 et mobilise l'objectif 4 : les apprenants reconnaissent et utilisent deux patterns sur des hiérarchies de classes.
 - **Chapitre 07, Les fichiers.** Modes d'ouverture, `with`, `seek()` et `tell()`, encodage et fins de ligne ; manipulations et liste de vérification. Il contribue à l'objectif 8 : les apprenants lisent et écrivent des fichiers, en choisissant le mode et l'encodage.
 - **Chapitre 08, Le CSV.** Règles du format, `reader`, `DictReader`, `writer`, `DictWriter`, `delimiter`, `quotechar` et `newline` ; manipulations et liste de vérification. Il contribue à l'objectif 8 : les apprenants lisent et écrivent du CSV avec le module `csv` ; son étape 5 reprend l'exercice du chapitre 04, facultatif.
-- **Chapitre 09, Le JSON.** `dumps` / `loads`, `dump` / `load`, correspondances de types et `to_dict` / `from_dict` ; exercice de bibliothèque persistée et bonus Texte RPG. Il contribue à l'objectif 8 et remobilise les objectifs 2, 4 et 6 : les apprenants sérialisent une classe qu'ils ont écrite ; le bonus Texte RPG mobilise en plus les objectifs 3 et 7.
-- **TP noté, L'entreprise et ses comptes.** Trois exercices exigés (fiche d'entreprise, connexion à la base, clients et comptes) et un bonus (catalogue de films et terminal). Il mobilise les objectifs 2, 3, 5, 6, 7 et 8, en particulier l'encapsulation, les dataclasses, la factory, les exceptions et le JSON.
+- **Chapitre 09, Le JSON.** `dumps` / `loads`, `dump` / `load`, correspondances de types et `to_dict` / `from_dict` ; exercice de bibliothèque persistée et bonus Texte RPG. Il contribue à l'objectif 8 et remobilise les objectifs 2, 4 et 6 : les apprenants sérialisent une classe qu'ils ont écrite ; le bonus Texte RPG mobilise en plus l'objectif 3.
+- **TP noté, L'entreprise et ses comptes.** Trois exercices exigés (fiche d'entreprise, connexion à la base, clients et comptes) et un bonus (catalogue de films et terminal). Il mobilise les objectifs 2, 3, 5, 6 et 8, en particulier l'encapsulation, les dataclasses, la factory, les exceptions et le JSON.
 - **Annexe, Glossaire et ressources.** Acronymes, termes techniques, tableaux des méthodes et documentation de référence. Elle sert tous les objectifs en donnant le vocabulaire et les références du cours.
 - **Objectifs et points clés.** Fiche qui rassemble, chapitre par chapitre, les objectifs et les points clés du cours ; elle reste à consulter en ligne et n'entre pas dans le support PDF. Elle sert tous les objectifs en donnant les repères de révision.
 
@@ -156,6 +156,6 @@ Les chapitres sont numérotés dans l'ordre de progression ; l'annexe porte un `
 
 ## 11. Mise à jour
 
-- Dernière mise à jour du syllabus : 8 décembre 2026.
-- Version du cours : v1.0.4.
-- Référentiel RNCP consulté le 8 décembre 2026 : https://www.francecompetences.fr/recherche/rncp/37873/.
+- Dernière mise à jour du syllabus : 11 décembre 2026.
+- Version du cours : v1.0.6.
+- Référentiel RNCP consulté le 11 décembre 2026 : https://www.francecompetences.fr/recherche/rncp/37873/.
