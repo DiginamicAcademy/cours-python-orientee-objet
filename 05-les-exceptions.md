@@ -73,7 +73,7 @@ except ZeroDivisionError:
     print("Une erreur s'est produite : division par zéro.")
 ```
 
-### B. `except ... as` — récupérer le message
+### B. `except ... as` - récupérer le message
 
 Le bloc `except as` capture l'exception et l'associe à une variable (nom libre, par
 convention un nom court qui la nomme), afin de pouvoir afficher son message.
@@ -97,7 +97,7 @@ def diviser(a: float, b: float) -> float:
     return a / b
 ```
 
-Là où `try` / `except` **réagit** à une erreur, `raise` la **provoque** — et c'est ce
+Là où `try` / `except` **réagit** à une erreur, `raise` la **provoque** - et c'est ce
 qui permet à une fonction de refuser brutalement des arguments invalides plutôt que de
 retourner une valeur douteuse.
 
@@ -207,9 +207,7 @@ Les exceptions qui nous concernent au quotidien héritent de `Exception`. Les co
 
 ## VI. Exercices
 
-## Exercices
-
-### Exercice 3 — Une calculatrice qui ne plante pas
+### Exercice 3 - Une calculatrice qui ne plante pas
 
 1. Créez une fonction appelée `calculatrice` qui prend trois arguments : `nombre1`
    (un nombre), `nombre2` (un nombre), et `operation` (une chaîne de caractères
@@ -237,46 +235,12 @@ resultat = calculatrice(10, 0, "/")  # Résultat attendu : "Division par zéro i
 print(resultat)
 ```
 
-### Exercice 4 — Une exception personnalisée
-
-L'objectif est de créer une exception personnalisée appelée `ValeurNegativeException`,
-levée chaque fois qu'une valeur négative est rencontrée. Les étapes :
-
-1. Créez une classe `ValeurNegativeException` qui hérite de la classe de base
-   `Exception`.
-2. Définissez un constructeur pour cette classe qui prend un message en argument et
-   appelle le constructeur de la classe de base avec ce message.
-3. Dans le constructeur, assurez-vous que le message contient une description claire de
-   l'erreur, par exemple : "La valeur ne peut pas être négative.".
-4. Créez une fonction appelée `verifier_valeur` qui prend un nombre en argument.
-5. À l'intérieur de cette fonction, vérifiez si le nombre est négatif. Si c'est le cas,
-   levez une instance de `ValeurNegativeException` en passant le message approprié.
-6. Si le nombre est positif ou nul, affichez un message indiquant que la valeur est
-   valide.
-7. En dehors de la fonction `verifier_valeur`, appelez-la avec différentes valeurs pour
-   tester la levée de l'exception personnalisée.
-8. Capturez l'exception levée et affichez le message d'erreur.
-
-Voici un exemple d'utilisation de l'exception personnalisée `ValeurNegativeException` :
-
-```python
-try:
-    verifier_valeur(10)  # Valeur valide
-    verifier_valeur(-5)  # Cette ligne devrait lever une exception
-except ValeurNegativeException as e:
-    print(e)  # Affiche "La valeur ne peut pas être négative."
-```
-
-**La conséquence, si l'héritage est oublié.** Une classe d'exception qui n'hérite pas
-d'`Exception` fait échouer le `raise` en `TypeError`. Le message d'une exception fait
-partie de son API.
-
 <details>
-<summary>Voir une correction possible</summary>
+<summary>Corrigé - Exercice 3</summary>
 
 **Un chemin possible, pas le seul.**
 
-**Exercice 3 — la calculatrice.** Un fichier, avec la fonction puis son utilisation
+**La calculatrice.** Un fichier, avec la fonction puis son utilisation
 interactive :
 
 ```python
@@ -317,7 +281,48 @@ Trois lectures à en tirer :
   condition est fausse et rien n'est affiché. Écrivez `if resultat is not None:` pour
   distinguer « pas de résultat » de « résultat nul ».
 
-**Exercice 4 — l'exception personnalisée.**
+</details>
+
+### Exercice 4 - Une exception personnalisée
+
+L'objectif est de créer une exception personnalisée appelée `ValeurNegativeException`,
+levée chaque fois qu'une valeur négative est rencontrée. Les étapes :
+
+1. Créez une classe `ValeurNegativeException` qui hérite de la classe de base
+   `Exception`.
+2. Définissez un constructeur pour cette classe qui prend un message en argument et
+   appelle le constructeur de la classe de base avec ce message.
+3. Dans le constructeur, assurez-vous que le message contient une description claire de
+   l'erreur, par exemple : "La valeur ne peut pas être négative.".
+4. Créez une fonction appelée `verifier_valeur` qui prend un nombre en argument.
+5. À l'intérieur de cette fonction, vérifiez si le nombre est négatif. Si c'est le cas,
+   levez une instance de `ValeurNegativeException` en passant le message approprié.
+6. Si le nombre est positif ou nul, affichez un message indiquant que la valeur est
+   valide.
+7. En dehors de la fonction `verifier_valeur`, appelez-la avec différentes valeurs pour
+   tester la levée de l'exception personnalisée.
+8. Capturez l'exception levée et affichez le message d'erreur.
+
+Voici un exemple d'utilisation de l'exception personnalisée `ValeurNegativeException` :
+
+```python
+try:
+    verifier_valeur(10)  # Valeur valide
+    verifier_valeur(-5)  # Cette ligne devrait lever une exception
+except ValeurNegativeException as e:
+    print(e)  # Affiche "La valeur ne peut pas être négative."
+```
+
+**La conséquence, si l'héritage est oublié.** Une classe d'exception qui n'hérite pas
+d'`Exception` fait échouer le `raise` en `TypeError`. Le message d'une exception fait
+partie de son API.
+
+<details>
+<summary>Corrigé - Exercice 4</summary>
+
+**Un chemin possible, pas le seul.**
+
+**L'exception personnalisée.**
 
 ```python
 class ValeurNegativeException(Exception):

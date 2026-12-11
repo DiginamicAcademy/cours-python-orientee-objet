@@ -18,7 +18,7 @@ Au programme :
 - [III. L'encapsulation](#03-iii-lencapsulation)
 - [IV. La redéfinition](#03-iv-la-surcharge)
 - [V. L'abstraction](#03-v-labstraction)
-- [VI. Exercice — reprenez l'exercice 1](#03-vi-exercice--reprenez-lexercice-1)
+- [VI. Exercice - reprenez l'exercice 1](#03-vi-exercice--reprenez-lexercice-1)
 
 <a id="03-i-lhéritage"></a>
 
@@ -146,7 +146,7 @@ la méthode comme une propriété.
 
 Attention dans le corps du setter : on affecte **l'attribut caché** (`self.__nom`),
 jamais la propriété (`self.nom`). Écrire `self.nom = valeur` dans le setter rappelle le
-setter lui-même, sans fin — l'exécution s'arrête sur une `RecursionError`.
+setter lui-même, sans fin - l'exécution s'arrête sur une `RecursionError`.
 
 ### C. Contrainte à la création d'un objet
 
@@ -239,7 +239,7 @@ Une classe abstraite est une classe qui ne peut pas être instanciée directemen
 qui sert de modèle pour d'autres classes concrètes. Elle définit des méthodes
 abstraites que les classes filles doivent implémenter.
 
-> Il est obligatoire d'hériter de la classe `ABC` (**ABC** — Abstract Base Classes) du
+> Il est obligatoire d'hériter de la classe `ABC` (**ABC** - Abstract Base Classes) du
 > module `abc` et d'avoir au moins
 > une méthode abstraite avec le décorateur `@abstractmethod` pour créer une classe
 > abstraite.
@@ -288,7 +288,7 @@ nouvelles méthodes abstraites.
 
 <a id="03-vi-exercice--reprenez-lexercice-1"></a>
 
-## VI. Exercice — reprenez l'exercice 1
+## VI. Exercice - reprenez l'exercice 1
 
 Aucun exercice nouveau ici : vous avez déjà tout ce qu'il faut pour terminer
 l'[exercice 1 du chapitre 02](02-poo-introduction.md),
@@ -297,10 +297,10 @@ abstraction, factory).
 
 **Exercice.** Reprenez `animal.py` et `chien.py` et enchaînez dans cet ordre :
 
-1. `class Chien(Animal)` — vérifiez que `Chien("Rex", 3)` fonctionne sans réécrire le constructeur ;
-2. `_nom` et `_age` avec leurs getters/setters — vérifiez que `animal.nom` lit et que `animal._nom` est toujours atteignable (rappel : `_` n'est qu'une convention) ;
+1. `class Chien(Animal)` - vérifiez que `Chien("Rex", 3)` fonctionne sans réécrire le constructeur ;
+2. `_nom` et `_age` avec leurs getters/setters - vérifiez que `animal.nom` lit et que `animal._nom` est toujours atteignable (rappel : `_` n'est qu'une convention) ;
 3. surchargez `crier` dans `Chien` ;
-4. rendez `Animal` abstraite — vérifiez qu'une `TypeError` est levée sur `Animal("Bob", 4)` ;
+4. rendez `Animal` abstraite - vérifiez qu'une `TypeError` est levée sur `Animal("Bob", 4)` ;
 5. terminez par `from_factory`.
 
 Une fois ces étapes validées, ajoutez dans le setter `age` la règle que la correction

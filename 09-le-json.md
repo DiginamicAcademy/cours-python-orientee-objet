@@ -6,7 +6,7 @@
 
 Le JSON est ce qui permet à vos objets de survivre à la fin du programme : une
 bibliothèque, un inventaire de jeu, une configuration, écrits dans un fichier que
-n'importe quelle autre application saura lire. Ce chapitre ferme la boucle — et
+n'importe quelle autre application saura lire. Ce chapitre ferme la boucle - et
 l'exercice final mobilise tout le cours.
 
 > 📖 Vocabulaire et acronymes : [glossaire du cours](A-Glossaire-et-ressources.md).
@@ -71,7 +71,7 @@ Retenez la mnemonic : le **`s`** de `dumps` et `loads` signifie **string**. Ces
 méthodes manipulent des **chaînes de caractères** en mémoire, pas des fichiers.
 
 Le type du résultat compte : `json.dumps` renvoie une `str` (à écrire vous-même dans un
-fichier si besoin), et `json.loads` consomme une `str` — jamais un objet fichier ouvert.
+fichier si besoin), et `json.loads` consomme une `str` - jamais un objet fichier ouvert.
 
 <a id="09-iii-sérialiser-et-désérialiser-un-fichier"></a>
 
@@ -94,7 +94,7 @@ print(contenu["prenom"])  # Doe
 ```
 
 `indent=4` rend le fichier lisible par un humain, en développant chaque niveau
-d'imbrication. Sans lui, tout tient sur une ligne — parfaitement valide, parfaitement
+d'imbrication. Sans lui, tout tient sur une ligne - parfaitement valide, parfaitement
 illisible en relecture.
 
 Si le fichier n'existe pas encore, `json.load` lèvera une `FileNotFoundError` : un
@@ -144,7 +144,7 @@ Trois issues possibles, de la plus simple à la plus propre :
   `float(mon_decimal)`) ;
 - passer un `default=` à `json.dumps`, qui dira comment transformer un objet inconnu
   (`default=str` suffit pour dépanner) ;
-- écrire soi-même la représentation de **ses** classes — c'est la section V, et le
+- écrire soi-même la représentation de **ses** classes - c'est la section V, et le
   programme de l'exercice.
 
 Un objet sérialisé via `str(ma_date)` revient **en chaîne de caractères** : c'est à
@@ -177,7 +177,7 @@ class Livre:
 ```
 
 `to_dict` expose ce que l'objet accepte de montrer ; `from_dict`, en `@classmethod`,
-reconstruit l'objet — et comme toujours avec `cls`, une classe fille hérite du méthode
+reconstruit l'objet - et comme toujours avec `cls`, une classe fille hérite du méthode
 sans avoir à la réécrire.
 
 C'est exactement le raisonnement à l'œuvre dans l'exercice : la liste des livres d'une
@@ -195,9 +195,9 @@ bibliothèque devient une **liste de dictionnaires**, qui devient un fichier JSO
 
 ## Exercices
 
-### Exercice 5 — Une bibliothèque persistée en JSON
+### Exercice 5 - Une bibliothèque persistée en JSON
 
-**MVP — version minimale.**
+**MVP - version minimale.**
 
 1. Créez une classe de base appelée `Livre` avec les attributs : titre, auteur et année
    de publication. Cette classe devrait également inclure une méthode pour afficher les
@@ -235,10 +235,10 @@ bibliothèque devient une **liste de dictionnaires**, qui devient un fichier JSO
     pour effectuer ces opérations.
 
 <details>
-<summary>Voir une correction possible</summary>
+<summary>Corrigé - Exercice 5</summary>
 
 **Un chemin possible, pas le seul.** La correction du fond se découpe en trois
-versions successives — la MVP (deux classes et un `main.py`), la version avec les
+versions successives - la MVP (deux classes et un `main.py`), la version avec les
 améliorations (emprunts et retours), et la version avec la base de données JSON. Seule
 la dernière est développée ici, les deux autres n'étant que des retranchements :
 `LivreEmpruntable` n'existe pas dans la MVP, et les méthodes `emprunter_livre` /
@@ -247,7 +247,7 @@ la dernière est développée ici, les deux autres n'étant que des retranchemen
 Fichiers : `livre.py`, `livre_empruntable.py`, `bibliotheque.py`, `main.py`,
 `bibliotheque.json`.
 
-`livre.py` — la classe de base :
+`livre.py` - la classe de base :
 
 ```python
 class Livre:
@@ -262,7 +262,7 @@ class Livre:
         print(f"Année de publication: {self.annee_publication}")
 ```
 
-`livre_empruntable.py` — la classe dérivée, qui surcharge l'affichage :
+`livre_empruntable.py` - la classe dérivée, qui surcharge l'affichage :
 
 ```python
 from livre import Livre
@@ -278,7 +278,7 @@ class LivreEmpruntable(Livre):
               f"Année de publication: {self.annee_publication} - État: {disponibilite}")
 ```
 
-`bibliotheque.py` — les collections, les emprunts, et le passage par le JSON :
+`bibliotheque.py` - les collections, les emprunts, et le passage par le JSON :
 
 ```python
 import json
@@ -359,7 +359,7 @@ class Bibliotheque:
             json.dump(data, fichier_json, indent=4)
 ```
 
-Le fichier produit, après deux ajouts, a cette forme — une **liste** d'**objets**, avec
+Le fichier produit, après deux ajouts, a cette forme - une **liste** d'**objets**, avec
 `indent=4` :
 
 ```json
@@ -392,7 +392,7 @@ traiter de votre côté :
   **type** : il faut une clé de type (`"classe": "LivreEmpruntable"`) ou décider du type
   autrement ;
 - `annee_publication` est écrit `"2023"` **entre guillemets** dans le fichier : c'est
-  une chaîne, pas un nombre. C'est le JSON qui le dit — et le vôtre le rechargera en
+  une chaîne, pas un nombre. C'est le JSON qui le dit - et le vôtre le rechargera en
   chaîne. Si l'année doit être un `int`, il faut la convertir à l'écriture (ou à la
   lecture), sinon un tri par année comparera du texte.
 
@@ -409,10 +409,10 @@ traiter de votre côté :
 
 </details>
 
-### Exercice 6 — Bonus : Texte RPG (hors temps)
+### Exercice 6 - Bonus : Texte RPG (hors temps)
 
 Cet exercice est un **bonus** : il va plus loin que le chapitre et se
-poursuit pendant le TP ou à la maison. Il mobilise tout le cours — héritage,
+poursuit pendant le TP ou à la maison. Il mobilise tout le cours - héritage,
 abstraction, encapsulation, factory, exceptions, fichiers, JSON.
 
 > ℹ️ **MVP.**
@@ -462,9 +462,9 @@ abstraction, encapsulation, factory, exceptions, fichiers, JSON.
 > Ils sont lâchés aléatoirement par les monstres à leur mort.
 
 <details>
-<summary>Voir une piste de correction</summary>
+<summary>Corrigé - Exercice 6</summary>
 
-**Le MVP, d'abord.** Deux classes et une boucle de jeu, sans héritage ni abstraction —
+**Le MVP, d'abord.** Deux classes et une boucle de jeu, sans héritage ni abstraction -
 c'est volontaire, c'est la première itération :
 
 ```python
@@ -525,8 +525,8 @@ l'étape 12 : soigner au-delà du maximum ne doit pas rendre le personnage plus
 qu'il ne l'était.
 
 **La deuxième itération, en une phrase par étape.** Quand le MVP tourne, les étapes 6 à
-10 se posent sur une classe abstraite commune au joueur et aux monstres — `Entity(ABC)`
-(**ABC** — Abstract Base Classes),
+10 se posent sur une classe abstraite commune au joueur et aux monstres - `Entity(ABC)`
+(**ABC** - Abstract Base Classes),
 qui porte `points_de_vie`, `points_attaque`, la méthode `attaquer(cible)` et une méthode
 abstraite propre à chaque créature (un `bruit()`) ; `Player` et `Monstre` en dérivent,
 et `Goblin` / `Dragon` dérivent de `Monstre`. Le nom de chaque créature se déduit de
@@ -541,7 +541,7 @@ et `Goblin` / `Dragon` dérivent de `Monstre`. Le nom de chaque créature se dé
   communes aux deux classes avant de les avoir écrites une première fois.
 - Un setter est le bon endroit pour une borne de valeur : la règle tient quel que soit
   l'appelant.
-- Une classe abstraite apparaît quand **deux** classes se répètent — pas avant.
+- Une classe abstraite apparaît quand **deux** classes se répètent - pas avant.
 
 </details>
 

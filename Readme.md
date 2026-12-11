@@ -17,7 +17,7 @@ repris par quelqu'un d'autre six mois plus tard, ce n'est pas la syntaxe qui man
 c'est la structure.
 
 Ce cours fait passer du script à la conception. On commence par ce qui rend un code
-facile à faire vivre — les principes, pas les mots-clés — puis on se donne de quoi les
+facile à faire vivre - les principes, pas les mots-clés - puis on se donne de quoi les
 appliquer en Python : la classe et ses objets, l'encapsulation des valeurs sensibles,
 l'héritage et l'abstraction, les dataclasses pour les classes portées par leurs
 données, les exceptions pour qu'un programme rate au lieu de se taire. Le CSV
@@ -77,13 +77,13 @@ Interface Segregation, Dependency Inversion), KISS (Keep It Simple, Stupid), DRY
 
 | # | Sujet |
 | --- | --- |
-| TP | [TP noté — L'entreprise et ses comptes](tp/TP-01-entreprise-poo.md) |
+| TP | [TP noté - L'entreprise et ses comptes](tp/TP-01-entreprise-poo.md) |
 
 Il applique tout le programme à un seul contexte : une fiche d'entreprise, une
 connexion à base de données, des clients et leurs comptes. Trois exercices sont
 exigés, le quatrième compte comme bonus. Rien n'est fourni : pas de données, pas de
 squelette. Vous le commencez quand la seconde journée vous laisse de la marge, ou
-après — le rendu se fait hors temps de présence.
+après - le rendu se fait hors temps de présence.
 
 
 ## Organisation

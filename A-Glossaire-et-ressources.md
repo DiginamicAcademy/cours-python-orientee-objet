@@ -5,7 +5,7 @@
 > **Nature :** annexe de référence · **Usage :** tout au cours
 
 Cette page rassemble les acronymes et les termes techniques du cours, deux
-tableaux de méthodes à garder sous la main, et la documentation de référence —
+tableaux de méthodes à garder sous la main, et la documentation de référence -
 que des liens vérifiés.
 
 ## Acronymes
@@ -22,7 +22,7 @@ que des liens vérifiés.
 | **POO** | programmation orientée objet | paradigme qui modélise le programme en objets portant données et comportements |
 | **PV** | points de vie | le compteur de vie du jeu du bonus du chapitre 09 ; son code l'affiche `HP` |
 | **RPG** | Role-Playing Game (jeu de rôle) | le genre du jeu « Texte RPG » du bonus du chapitre 09 |
-| **SOLID** | Single responsibility, Open/closed, Liskov substitution, Interface segregation, Dependency inversion | les cinq principes de conception, une lettre chacun — détaillés dans les termes ci-dessous (chapitre 01) |
+| **SOLID** | Single responsibility, Open/closed, Liskov substitution, Interface segregation, Dependency inversion | les cinq principes de conception, une lettre chacun - détaillés dans les termes ci-dessous (chapitre 01) |
 | **TP** | travaux pratiques | le projet de fin de cours : tout le cours appliqué de bout en bout |
 | **UML** | Unified Modeling Language | le langage de diagrammes pour dessiner les classes et leurs relations (chapitres 06 et 09) |
 | **XP** | points d'expérience | les points qui font monter de niveau le personnage du bonus du chapitre 09 |
@@ -30,99 +30,99 @@ que des liens vérifiés.
 
 ## Termes techniques clés
 
-- **Abstraction** — ne retenir que ce que fait un objet et cacher comment il le
+- **Abstraction** - ne retenir que ce que fait un objet et cacher comment il le
   fait ; en Python, une classe abstraite hérite de `ABC` et impose des méthodes
   `@abstractmethod`.
-- **Attribut** — la variable portée par une classe ou par une instance : les
+- **Attribut** - la variable portée par une classe ou par une instance : les
   données d'un objet.
-- **Attribut de classe (statique)** — un attribut qui appartient à la classe et
+- **Attribut de classe (statique)** - un attribut qui appartient à la classe et
   que toutes les instances partagent ; dans une dataclass, on l'annonce avec
   `ClassVar`.
-- **Classe** — le modèle d'après lequel les objets sont fabriqués : elle définit
+- **Classe** - le modèle d'après lequel les objets sont fabriqués : elle définit
   attributs et méthodes communs.
-- **Classe abstraite** — classe qui ne peut pas être instanciée telle quelle et
+- **Classe abstraite** - classe qui ne peut pas être instanciée telle quelle et
   exige des classes filles qu'elles implémentent ses méthodes abstraites
   (`ABC` + `@abstractmethod`).
-- **Classe mère, classe fille** — la mère transmet ses attributs et méthodes, la
+- **Classe mère, classe fille** - la mère transmet ses attributs et méthodes, la
   fille les reçoit et les étend ; on dit que la fille dérive de la mère, et
   `super()` désigne la mère dans le code.
-- **Constructeur** — la méthode `__init__`, appelée à chaque instanciation pour
+- **Constructeur** - la méthode `__init__`, appelée à chaque instanciation pour
   donner leurs valeurs initiales aux attributs de l'objet.
-- **Couplage** — le degré de dépendance entre composants : plus il est faible,
+- **Couplage** - le degré de dépendance entre composants : plus il est faible,
   plus on modifie une partie sans casser les autres.
-- **Dataclass** — classe décorée par `@dataclass`, dédiée au stockage de données
+- **Dataclass** - classe décorée par `@dataclass`, dédiée au stockage de données
  : Python génère `__init__`, `__repr__` et `__eq__` à votre place.
-- **Décorateur** — une fonction qui en habille une autre (`@dataclass`,
+- **Décorateur** - une fonction qui en habille une autre (`@dataclass`,
   `@property`, `@classmethod`) : elle lui donne un comportement sans la
   réécrire.
-- **Délimiteur** — le caractère qui sépare les champs dans un fichier CSV
+- **Délimiteur** - le caractère qui sépare les champs dans un fichier CSV
   (le paramètre `delimiter` du module `csv`).
-- **Dependency Inversion Principle** (principe d'inversion des dépendances) — on
+- **Dependency Inversion Principle** (principe d'inversion des dépendances) - on
   dépend des abstractions, pas des détails concrets (chapitre 01).
-- **Design pattern** (patron de conception) — une solution générique à un
+- **Design pattern** (patron de conception) - une solution générique à un
   problème de conception récurrent ; le cours en travaille deux : Singleton et
   Strategy (chapitre 06).
-- **Encapsulation** — rendre les données privées (`__attribut`) et n'y permettre
+- **Encapsulation** - rendre les données privées (`__attribut`) et n'y permettre
   l'accès que par des méthodes contrôlées : getters et setters.
-- **Encodage** — la correspondance octets-caractères d'un fichier texte ; on le
+- **Encodage** - la correspondance octets-caractères d'un fichier texte ; on le
   déclare explicitement (`encoding="utf-8"`) au lieu de subir celui du système.
-- **En-tête** — la première ligne d'un CSV, qui nomme les colonnes ;
+- **En-tête** - la première ligne d'un CSV, qui nomme les colonnes ;
   `DictReader` s'en sert pour adresser les champs par nom.
-- **Exception** — un objet erreur levé pendant l'exécution ; on la lève avec
+- **Exception** - un objet erreur levé pendant l'exécution ; on la lève avec
   `raise`, on la capture avec `try`/`except` ; toutes héritent de
   `BaseException`.
-- **Factory Method** — patron créationnel : une méthode de classe unique qui centralise
+- **Factory Method** - patron créationnel : une méthode de classe unique qui centralise
   la construction (chapitre 02, `from_ligne`).
   choisit quelle classe instancier selon le contexte.
-- **Fin de ligne** — `\r\n` sous Windows, `\n` sous Linux ; `open()` les
+- **Fin de ligne** - `\r\n` sous Windows, `\n` sous Linux ; `open()` les
   convertit en lecture, `newline=` reprend la main (indispensable en CSV).
-- **getter, setter** — les méthodes qui lisent et qui écrivent un attribut
+- **getter, setter** - les méthodes qui lisent et qui écrivent un attribut
   privé ; en Python le décorateur `@property` les utilise comme de simples
   attributs.
-- **Héritage** — une classe fille reçoit les attributs et méthodes d'une classe
+- **Héritage** - une classe fille reçoit les attributs et méthodes d'une classe
   mère : réutiliser sans recopier.
-- **Instancier** — créer un objet à partir d'une classe ; l'objet obtenu est une
+- **Instancier** - créer un objet à partir d'une classe ; l'objet obtenu est une
   instance.
-- **Interface** — un contrat entièrement abstrait que les implémenteurs doivent
+- **Interface** - un contrat entièrement abstrait que les implémenteurs doivent
   honorer ; Python n'a pas de mot-clé `interface`, on l'imite avec une classe
   abstraite.
-- **Liskov Substitution Principle** (principe de substitution de Liskov) — une
+- **Liskov Substitution Principle** (principe de substitution de Liskov) - une
   classe fille doit pouvoir remplacer sa mère sans altérer le programme.
-- **Loi de Demeter** — une classe ne parle qu'à ses proches collaborateurs :
+- **Loi de Demeter** - une classe ne parle qu'à ses proches collaborateurs :
   pas de chaîne d'appels qui traverse quatre objets pour récupérer une valeur.
-- **Name mangling** — le renommage que Python applique aux attributs préfixés
+- **Name mangling** - le renommage que Python applique aux attributs préfixés
   `__` (`_Classe__attribut`) : ils restent accessibles, mais on n'y touche pas.
-- **Objet** — un exemplaire concret créé depuis une classe, avec ses propres
+- **Objet** - un exemplaire concret créé depuis une classe, avec ses propres
   valeurs d'attributs.
-- **Open/Closed Principle** (principe ouvert/fermé) — on étend le code sans le
+- **Open/Closed Principle** (principe ouvert/fermé) - on étend le code sans le
   modifier : on ajoute, on ne réécrit pas l'existant.
-- **Paradigme** — une façon de concevoir les programmes : impératif (des actions
+- **Paradigme** - une façon de concevoir les programmes : impératif (des actions
   en séquence) ou objet (des objets qui collaborent).
-- **Polymorphisme** — un même appel répondu différemment selon l'objet :
+- **Polymorphisme** - un même appel répondu différemment selon l'objet :
   `dessiner()` ne dessine pas pareil sur un carré et sur un rond.
-- **Propriété (`@property`)** — une méthode qui s'utilise comme un attribut :
+- **Propriété (`@property`)** - une méthode qui s'utilise comme un attribut :
   le getter en lecture, le décorateur `@nom.setter` en écriture validée.
-- **Ramasse-miettes** (garbage collector) — le mécanisme qui récupère la mémoire
+- **Ramasse-miettes** (garbage collector) - le mécanisme qui récupère la mémoire
   des objets qui ne sont plus référencés.
-- **self, cls** — `self` désigne l'objet en cours dans une méthode d'instance,
+- **self, cls** - `self` désigne l'objet en cours dans une méthode d'instance,
   `cls` la classe dans une méthode de classe ; on les déclare, on ne les passe
   jamais soi-même.
-- **Sérialisation / désérialisation** — transformer des données en un format
+- **Sérialisation / désérialisation** - transformer des données en un format
   stockable ou transportable (ici JSON), et l'opération inverse au retour.
-- **Single Responsibility Principle** (principe de responsabilité unique) — un
+- **Single Responsibility Principle** (principe de responsabilité unique) - un
   seul rôle par classe : celle qui gère les utilisateurs n'écrit pas non plus
   dans les fichiers.
-- **Singleton** — patron créateur qui garantit un seul exemplaire d'une classe,
+- **Singleton** - patron créateur qui garantit un seul exemplaire d'une classe,
   avec un point d'accès global (chapitre 06).
-- **Strategy** — patron de comportement : une famille d'algorithmes derrière un
+- **Strategy** - patron de comportement : une famille d'algorithmes derrière un
   même contrat ; le contexte délègue à celui qu'on lui donne, et changer
   d'algorithme ne touche pas le contexte.
-- **Surcharge (redéfinition, override)** — redonner un corps, dans la classe fille, à une méthode
+- **Surcharge (redéfinition, override)** - redonner un corps, dans la classe fille, à une méthode
   héritée de la mère pour en modifier le comportement.
-- **Visibilité (public, protected, private)** — public : accessible partout ;
+- **Visibilité (public, protected, private)** - public : accessible partout ;
   `_protégé` : convention de la classe et de ses héritières ; `__privé` :
   réservé à la classe. Seul le double tiret bas est effectif en Python.
-- **with (instruction)** — ouvrir une ressource et la refermer à la sortie du
+- **with (instruction)** - ouvrir une ressource et la refermer à la sortie du
   bloc, même si une exception traverse le bloc : on n'écrit plus `close()`.
 
 ## Trois sortes de méthodes, un tableau
@@ -189,30 +189,30 @@ L'inventaire exhaustif est dans la documentation officielle (lien plus bas).
 
 ### Documentation Python officielle
 
-- **Les dataclasses** — <https://docs.python.org/fr/3/library/dataclasses.html> —
+- **Les dataclasses** - <https://docs.python.org/fr/3/library/dataclasses.html> -
   toutes les options du décorateur `@dataclass`, en français.
-- **Les exceptions (tutoriel)** —
-  <https://docs.python.org/fr/3/tutorial/errors.html> — lever, capturer, propre.
-- **Exceptions intégrées (référence)** —
-  <https://docs.python.org/fr/3/library/exceptions.html> — la famille complète
+- **Les exceptions (tutoriel)** -
+  <https://docs.python.org/fr/3/tutorial/errors.html> - lever, capturer, propre.
+- **Exceptions intégrées (référence)** -
+  <https://docs.python.org/fr/3/library/exceptions.html> - la famille complète
   autour de `BaseException`.
-- **Le module json** — <https://docs.python.org/fr/3/library/json.html> —
+- **Le module json** - <https://docs.python.org/fr/3/library/json.html> -
   `dump`, `dumps`, `load`, `loads` et leurs options.
-- **Le module csv** — <https://docs.python.org/fr/3/library/csv.html> —
+- **Le module csv** - <https://docs.python.org/fr/3/library/csv.html> -
   `reader`, `writer`, `DictReader`, `DictWriter`, `delimiter`, `quotechar`.
-- **La fonction open() et les fonctions intégrées** —
-  <https://docs.python.org/fr/3/library/functions.html#open> — modes
+- **La fonction open() et les fonctions intégrées** -
+  <https://docs.python.org/fr/3/library/functions.html#open> - modes
   d'ouverture, `encoding`, `newline`.
-- **Le module abc** — <https://docs.python.org/fr/3/library/abc.html> —
+- **Le module abc** - <https://docs.python.org/fr/3/library/abc.html> -
   classes et méthodes abstraites.
-- **Le modèle de données (méthodes magiques)** —
-  <https://docs.python.org/fr/3/reference/datamodel.html> — l'inventaire
+- **Le modèle de données (méthodes magiques)** -
+  <https://docs.python.org/fr/3/reference/datamodel.html> - l'inventaire
   exhaustif de tout ce que `__...__` peut personnaliser.
 
 ### Patrons de conception
 
-- **Le catalogue Refactoring.Guru** —
-  <https://refactoring.guru/fr/design-patterns/catalog> — les design pattern
+- **Le catalogue Refactoring.Guru** -
+  <https://refactoring.guru/fr/design-patterns/catalog> - les design pattern
   expliqués en français, avec des exemples dans plusieurs langages.
 
 ---

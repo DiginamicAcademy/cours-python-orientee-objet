@@ -44,7 +44,7 @@ style: |
   .hljs-subst, .hljs-variable, .hljs-params, .hljs-attr, .hljs-meta,
   .hljs-punctuation, .hljs-operator {color: inherit !important}
 paginate: true
-header: "Python orienté objet — du script à la conception"
+header: "Python orienté objet - du script à la conception"
 footer: "![height:20px](assets/Logo-diginamic-color-blk.png)"
 
 ---
@@ -674,7 +674,7 @@ Obligatoire : hériter de `ABC` **et** au moins une méthode décorée `@abstra
 | Un contrat que les filles doivent respecter | Une personnalisation, sans rien imposer |
 
 - Retirer `@abstractmethod` en gardant `ABC` : la classe redevient instanciable.
-- **Les interfaces** : pas de concept tel quel en Python. Le meilleur mot est un **contrat** — tous les attributs et méthodes sont abstraits, aucune implémentation héritée.
+- **Les interfaces** : pas de concept tel quel en Python. Le meilleur mot est un **contrat** - tous les attributs et méthodes sont abstraits, aucune implémentation héritée.
 
 ---
 <!-- _class: exercise -->

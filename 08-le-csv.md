@@ -5,7 +5,7 @@
 ## 0. Introduction
 
 Le CSV est le format de données le plus simple qui existe : des lignes, des
-virgules, rien d'autre. C'est justement pour ça qu'il faut un module — parce que
+virgules, rien d'autre. C'est justement pour ça qu'il faut un module - parce que
 les virgules qui ne sont pas des séparateurs, les guillemets et les fins de ligne
 ont des règles, et qu'on ne les devine pas.
 
@@ -57,7 +57,7 @@ fichier qui se lit mal chez le voisin.
 ## III. Le module `csv`
 
 Le module `csv` fait partie de la bibliothèque standard de Python. Il fournit des objets
-permettant de lire et d'écrire des fichiers CSV (**C**omma **S**eparated **V**alues) —
+permettant de lire et d'écrire des fichiers CSV (**C**omma **S**eparated **V**alues) -
 des fichiers texte simple utilisés pour stocker des données tabulaires, comme des
 tableaux de valeurs.
 
@@ -92,7 +92,7 @@ Mark Johnson,Engineering
 
 ## V. Lire un CSV
 
-### A. `csv.reader` — des listes de cellules
+### A. `csv.reader` - des listes de cellules
 
 ```python
 import csv
@@ -116,7 +116,7 @@ Chaque enregistrement est une **liste de chaînes** ; on y accède par index
 (`ligne[0]`, `ligne[1]`). Si une ligne a besoin d'être découpée à la main, c'est que
 vous avez ouvert le fichier avec `open()` seul au lieu de `csv.reader`.
 
-### B. `csv.DictReader` — des dictionnaires
+### B. `csv.DictReader` - des dictionnaires
 
 ```python
 import csv
@@ -177,7 +177,7 @@ with open("data.csv", mode="w", newline="\n") as fichier:
 ```
 
 Par défaut, `csv.writer` insère `\r\n` comme séparateur de ligne et, en mode texte,
-Python **convertit** ce `\n` en `\r\n` — ce qui donne des fins de ligne doubles. Dans
+Python **convertit** ce `\n` en `\r\n` - ce qui donne des fins de ligne doubles. Dans
 l'exemple ci-dessus, `newline="\n"` empêche cette conversion.
 
 ### B. `csv.DictWriter`
@@ -215,8 +215,8 @@ colonnes, et `writeheader()` écrit la ligne d'en-tête avec.
 
 Le module `csv` lit et écrit des **lignes de cellules**. Il ne connaît **aucun type** :
 tout ce que vous lisez est une chaîne de caractères, y compris ce qui ressemble à un
-nombre. Si vous voulez stocker autre chose qu'un tableau de valeurs — des listes, des
-objets imbriqués, des nombres typés —, ce n'est pas le bon format : c'est le programme
+nombre. Si vous voulez stocker autre chose qu'un tableau de valeurs - des listes, des
+objets imbriqués, des nombres typés -, ce n'est pas le bon format : c'est le programme
 du [chapitre 09](09-le-json.md).
 
 Un dernier point, qui tient en une règle de bon sens côté écriture : **ne changez pas
@@ -236,7 +236,7 @@ notes au fichier de données.
 2. Relisez ce fichier avec `csv.DictReader` et affichez, pour chaque ligne,
    `ligne["prenom"]` suivi de `ligne["mail"]`.
 3. Remplacez `DictReader` par `csv.reader` et passez l'en-tête. Vos deux boucles
-   doivent afficher la même information — vérifiez-le.
+   doivent afficher la même information - vérifiez-le.
 4. Ajoutez un contact dont le prénom contient une **virgule** (par exemple
    `Jean, dit "Jeannot"`), relisez le fichier et regardez ce que renvoie le lecteur.
 5. Reprenez l'exercice 2 du [chapitre 04](04-les-dataclasses.md) : remplacez la liste

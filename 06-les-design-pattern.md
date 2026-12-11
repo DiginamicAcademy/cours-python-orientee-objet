@@ -8,7 +8,7 @@
 
 Un design pattern n'est pas une bibliothèque à installer : c'est une réponse déjà
 nommée à un problème que d'autres ont rencontré avant vous. Ce chapitre en étudie
-deux — Singleton et Strategy — sur deux situations concrètes.
+deux - Singleton et Strategy - sur deux situations concrètes.
 
 > 📖 Vocabulaire et acronymes : [glossaire du cours](A-Glossaire-et-ressources.md).
 
@@ -76,7 +76,7 @@ avant que `__init__` ne le remplisse. En la contrôlant, on décide de créer un
 neuf ou de retourner celui qui existe déjà.
 
 Conséquence directe : deux « créations » successives renvoient **le même objet**. Un
-`a is b` y vaut `True`, et une modification faite par l'un est visible par l'autre —
+`a is b` y vaut `True`, et une modification faite par l'un est visible par l'autre -
 c'est le service attendu d'une ressource partagée, et c'est aussi ce qui rend le
 pattern délicat dès qu'un test veut repartir de zéro.
 

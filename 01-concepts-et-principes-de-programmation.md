@@ -6,7 +6,7 @@
 
 Vous savez déjà écrire des programmes à l'impérative : des variables, des fonctions,
 des conditions. Ce cours change de point de vue. Avant d'ouvrir l'éditeur, on
-regarde **ce qui rend un code facile à faire vivre** — et ce que la programmation
+regarde **ce qui rend un code facile à faire vivre** - et ce que la programmation
 orientée objet apporte pour y parvenir.
 
 > 📖 Vocabulaire et acronymes : [glossaire du cours](A-Glossaire-et-ressources.md).
@@ -24,13 +24,13 @@ Au programme :
 ## I. Deux manières de découper un programme
 
 Rappel du cours impératif : un programme impératif est une **suite d'instructions**
-qui transforment un état. On raisonne en verbes — *lire*, *calculer*, *afficher* —
+qui transforment un état. On raisonne en verbes - *lire*, *calculer*, *afficher* -
 et le découpage se fait par **fonctions**.
 
 La POO est un **paradigme de programmation** qui modélise un système en s'inspirant
 du monde réel. Elle repose sur la notion d'**objets** : des entités qui possèdent des
 **caractéristiques** (des données) et des **comportements** (des méthodes). On raisonne
-en noms — *un utilisateur*, *une facture*, *une connexion* — et le découpage se fait
+en noms - *un utilisateur*, *une facture*, *une connexion* - et le découpage se fait
 par **objets**.
 
 Les deux paradigmes cohabitent très bien : une fonction Python reste une fonction,
@@ -76,20 +76,20 @@ guidée par des principes de conception bien établis. Les cinq règles fondamen
 favorisant un code modulaire et flexible sont regroupées sous l'acronyme
 **SOLID** (une initiale par principe, en anglais).
 
-- **S — Single Responsibility Principle** (principe de responsabilité unique) : une
+- **S - Single Responsibility Principle** (principe de responsabilité unique) : une
   classe ne doit avoir **qu'un seul rôle**. Par exemple, une classe qui gère les
   utilisateurs ne devrait pas aussi écrire dans des fichiers.
-- **O — Open/Closed Principle** (principe ouvert/fermé) : le code doit pouvoir être
+- **O - Open/Closed Principle** (principe ouvert/fermé) : le code doit pouvoir être
   **étendu** sans avoir à être **modifié**. On ajoute de nouvelles fonctionnalités
   sans casser l'existant.
-- **L — Liskov Substitution Principle** (principe de substitution de Liskov) : une
+- **L - Liskov Substitution Principle** (principe de substitution de Liskov) : une
   **classe fille doit pouvoir remplacer sa classe mère** sans altérer le comportement
   du programme. Cela garantit que les héritages restent cohérents.
-- **I — Interface Segregation Principle** (principe de ségrégation des interfaces) :
+- **I - Interface Segregation Principle** (principe de ségrégation des interfaces) :
   il vaut mieux **plusieurs petites interfaces** qu'une grosse avec des méthodes
   inutiles. Une classe ne devrait jamais être forcée d'implémenter ce qu'elle
   n'utilise pas.
-- **D — Dependency Inversion Principle** (principe d'inversion des dépendances) : on
+- **D - Dependency Inversion Principle** (principe d'inversion des dépendances) : on
   **dépend des abstractions**, pas des détails. Cela réduit l'impact des changements
   en isolant les composants.
 
@@ -101,18 +101,18 @@ résister aux modifications.
 
 ## IV. Quatre autres principes essentiels
 
-### A. KISS — Keep It Simple, Stupid
+### A. KISS - Keep It Simple, Stupid
 
 La **simplicité est une force**. Un code simple est plus facile à comprendre, à
 maintenir et à faire évoluer. Il faut éviter les solutions inutiles ou trop complexes.
 
-### B. DRY — Don't Repeat Yourself
+### B. DRY - Don't Repeat Yourself
 
 **Ne pas répéter du code** identique. On privilégie la réutilisation par des
 fonctions, classes ou modules communs, ce qui limite les erreurs et facilite les
 modifications : une correction se fait à un seul endroit.
 
-### C. YAGNI — You Aren't Gonna Need It
+### C. YAGNI - You Aren't Gonna Need It
 
 **N'ajoutez que ce qui est nécessaire**. Il est inutile d'anticiper des
 fonctionnalités hypothétiques : cela ajoute de la complexité inutile et rend le code

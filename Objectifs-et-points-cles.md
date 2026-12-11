@@ -111,7 +111,7 @@ Chaque chapitre du support n'en porte plus que le renvoi.
   elle-même héritant de `BaseException`.
 - `try` encercle le code à risque, `except` réagit ; `as` donne accès au message ;
   `finally` s'exécute **dans tous les cas**.
-- `raise` provoque une exception délibérée — c'est l'outil d'une fonction qui refuse
+- `raise` provoque une exception délibérée - c'est l'outil d'une fonction qui refuse
   des arguments invalides.
 - Capturer **le type le plus précis possible** : `except Exception` est un filet de
   sécurité qui ne se pose qu'en loggeant l'erreur.
@@ -131,13 +131,13 @@ Chaque chapitre du support n'en porte plus que le renvoi.
 
 - Un design pattern est une **solution récurrente nommée**, pas un bout de code à
   coller : ce qui se réutilise est la structure et le rôle.
-- **Singleton** : une seule instance, garantie par `__new__`, accès global — utile
+- **Singleton** : une seule instance, garantie par `__new__`, accès global - utile
   pour une ressource partagée, gêné dès qu'il faut repartir de zéro.
 - **Strategy** : une famille d'algorithmes derrière un même contrat ; le contexte
   délègue à celui qu'on lui donne, et changer d'algorithme ne le modifie pas.
 - **Factory Method** : un point d'entrée unique de création, naturalisé en Python par
   un `@classmethod` qui reçoit `cls`.
-- Le bénéfice d'une factory n'est pas de créer des objets — c'est de **centraliser les
+- Le bénéfice d'une factory n'est pas de créer des objets - c'est de **centraliser les
   règles de création**, donc de ne les changer qu'à un seul endroit.
 
 ## 07 - Les fichiers

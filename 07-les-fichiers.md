@@ -5,7 +5,7 @@
 ## 0. Introduction
 
 Tant que les données vivent dans une variable, elles meurent avec le programme. Ce
-chapitre donne les gestes de base : ouvrir, lire, écrire, refermer — et surtout
+chapitre donne les gestes de base : ouvrir, lire, écrire, refermer - et surtout
 comprendre comment un fichier est réellement stocké, pour ne plus être surpris par
 un retour à la ligne.
 
@@ -259,7 +259,7 @@ fichier que l'on vient de parcourir.
 ### D. Écrire plusieurs lignes d'un coup
 
 `.writelines()` permet d'écrire le contenu d'une **itérable de chaînes** d'un seul
-appel. Attention : elle n'ajoute **aucun** retour à la ligne — c'est à vous de les
+appel. Attention : elle n'ajoute **aucun** retour à la ligne - c'est à vous de les
 écrire dans les chaînes.
 
 ```python
@@ -329,7 +329,7 @@ Le mode d'écriture utilise `\n` par défaut.
 ## VIII. Exercice
 
 Trois manipulations courtes, dans un même fichier de votre création, à faire dans
-l'ordre — chacune réutilise ce que la précédente a écrit.
+l'ordre - chacune réutilise ce que la précédente a écrit.
 
 1. **Écrire.** Ouvrez un fichier `notes.txt` en mode écriture et écrivez-y trois
    phrases, une par ligne (avec `writelines`, ou trois appels à `write`). Refermez-le.
@@ -349,7 +349,7 @@ l'ordre — chacune réutilise ce que la précédente a écrit.
 - [ ] Mon fichier contient bien quatre lignes distinctes à la fin de l'exercice.
 - [ ] J'ai observé un `\n` en fin de chaque chaîne renvoyée par `readlines()`.
 - [ ] Je sais dire ce que `read(5)` renvoie, et pourquoi il a fallu un `seek(0)`.
-- [ ] J'ai utilisé le mode `a`, pas `w`, pour l'ajout — et je sais ce que `w` aurait fait.
+- [ ] J'ai utilisé le mode `a`, pas `w`, pour l'ajout - et je sais ce que `w` aurait fait.
 - [ ] Tous mes fichiers sont ouverts avec un `with`, ou fermés explicitement.
 - [ ] J'ai précisé `encoding="utf-8"` quelque part au moins une fois, et je sais pourquoi.
 

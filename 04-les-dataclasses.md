@@ -8,7 +8,7 @@
 
 Une classe qui ne fait que porter des données, c'est quatre méthodes recopiées à
 chaque fois : `__init__`, `__repr__`, `__eq__`, et parfois `__hash__`. Les
-dataclasses écrivent ces répétitions à votre place — sans supprimer les règles de
+dataclasses écrivent ces répétitions à votre place - sans supprimer les règles de
 validation, comme le montrera l'exercice.
 
 > 📖 Vocabulaire et acronymes : [glossaire du cours](A-Glossaire-et-ressources.md).
@@ -94,17 +94,17 @@ généré, qui affiche le nom de la classe et le contenu de ses champs.
 
 ## III. Les deux annotations qui changent tout
 
-### A. `ClassVar` — ce qui n'est pas un champ
+### A. `ClassVar` - ce qui n'est pas un champ
 
 `nombre_instance: ClassVar[int] = 0` se lit : *ceci n'est pas une donnée de l'objet,
 c'est une donnée de la classe*. Sans `ClassVar`, la dataclass considérerait
 `nombre_instance` comme un **quatrième champ** et exigerait de le passer au
-constructeur — avec, en prime, une valeur partagée par tous les objets depuis leur
+constructeur - avec, en prime, une valeur partagée par tous les objets depuis leur
 création, ce qui est exactement le bug que l'on cherche à éviter.
 
 `ClassVar` vient de `typing`, et le type entre crochets est celui de la valeur.
 
-### B. `__post_init__` — le traitement d'après-construction
+### B. `__post_init__` - le traitement d'après-construction
 
 `__post_init__(self)` est appelée **après** que la dataclass a rempli les champs.
 C'est le point de chute naturel pour :
@@ -121,7 +121,7 @@ constructeur généré.
 ## IV. Une dataclass protège-t-elle quoi que ce soit ?
 
 Non. Une dataclass génère un constructeur **public** qui acceptera n'importe quelle
-valeur conforme au type déclaré — et `str` accepte n'importe quelle chaîne, même vide.
+valeur conforme au type déclaré - et `str` accepte n'importe quelle chaîne, même vide.
 Un champ peut être déclaré `_mail` ou `__mail` (chapitre 03), la dataclass ne rend pas
 pour autant l'accès privé effectif.
 
@@ -135,14 +135,14 @@ setter. C'est exactement le programme de l'exercice qui suit.
 
 ## Exercices
 
-### Exercice 2 — Gestion de contacts en dataclasses
+### Exercice 2 - Gestion de contacts en dataclasses
 
 N'oubliez pas de faire un `main.py` pour créer vos objets et utiliser leurs méthodes,
 afin d'être sûr que votre code fonctionne.
 
 Le but de l'exercice est d'utiliser des dataclasses `Contact` et `Groupe`.
 
-**MVP (Minimum Viable Product) — création des dataclasses.**
+**MVP (Minimum Viable Product) - création des dataclasses.**
 
 - Créez une dataclass `Contact` avec les attributs suivants : `nom`, `prenom`, `mail`
   et `telephone`. Placez cette dataclass dans un fichier nommé `contact.py`.
@@ -183,12 +183,12 @@ Le but de l'exercice est d'utiliser des dataclasses `Contact` et `Groupe`.
 - Un mail sans `@` est refusé avec un message lisible.
 
 <details>
-<summary>Voir une correction possible</summary>
+<summary>Corrigé - Exercice 2</summary>
 
 **Un chemin possible, pas le seul.** Trois fichiers : `contact.py`, `groupe.py`,
 `main.py`.
 
-`contact.py` — la dataclass, avec les contrôles sur le mail et le téléphone :
+`contact.py` - la dataclass, avec les contrôles sur le mail et le téléphone :
 
 ```python
 from dataclasses import dataclass
@@ -230,7 +230,7 @@ d'affectation doit porter l'attribut **caché** : `self._mail = new_mail`. Écr
 `self.mail = new_mail` rappellerait le setter lui-même, indéfiniment, jusqu'à une
 `RecursionError`. C'est l'erreur la plus fréquente quand on découvre `@property`.
 
-`groupe.py` — la dataclass de groupe, qui porte les comportements :
+`groupe.py` - la dataclass de groupe, qui porte les comportements :
 
 ```python
 from dataclasses import dataclass
@@ -253,7 +253,7 @@ class Groupe:
             print(contact.nom, contact.prenom, contact.mail, contact.tel)
 ```
 
-`main.py` — de quoi vérifier que tout fonctionne :
+`main.py` - de quoi vérifier que tout fonctionne :
 
 ```python
 from contact import Contact
@@ -273,7 +273,7 @@ traiter de votre côté :
 
 - `supprimer_contact` utilise `list.index()` : si le contact n'est pas dans la liste,
   une `ValueError` est levée. Testez l'appartenance (`if contact in ...`) ou entourez
-  l'appel d'un `try`/`except` — c'est le chapitre 05 ;
+  l'appel d'un `try`/`except` - c'est le chapitre 05 ;
 - la recherche par nom ou par mail, et le refus des doublons, ne sont pas écrits.
   Une boucle qui compare `contact.nom` ou `contact.mail` suffit ; rappelez-vous que
   `mail` passe par son getter.

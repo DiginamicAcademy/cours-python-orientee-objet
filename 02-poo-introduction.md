@@ -232,7 +232,7 @@ print(zidane.__dict__)   # {'nom': 'Zidane', 'prenom': 'Zinédine'}
 print(zidane2.__dict__)  # {'nom': 'Zidane', 'prenom': 'Zinédine'}
 ```
 
-`cls` est la classe sur laquelle on appelle la méthode — jamais un objet. C'est ce qui
+`cls` est la classe sur laquelle on appelle la méthode - jamais un objet. C'est ce qui
 permet à une factory de créer une instance sans que l'appelant ait à connaître le nom
 exact de la classe, et de le réutiliser tel quel depuis une classe fille.
 
@@ -251,7 +251,7 @@ depuis n'importe quelle classe. Il en existe une pléthore et nous allons en voi
 quelques-unes ici. La liste complète est regroupée dans le
 [glossaire du cours](A-Glossaire-et-ressources.md).
 
-### A. `__str__` — décrire un objet
+### A. `__str__` - décrire un objet
 
 > **`__str__(self) ->`** Régit le comportement de n'importe quel objet lorsqu'il sera
 > print, ou converti en chaîne de caractères.
@@ -269,7 +269,7 @@ johnny = User("Halliday", "johnny")
 print(johnny)  # Utilisateur HALLIDAY Johnny
 ```
 
-### B. `__eq__` — comparer deux objets
+### B. `__eq__` - comparer deux objets
 
 > **`__eq__(self, other) ->`** Régit le comportement à adopter lorsqu'on essaye de
 > vérifier si un objet de la classe est égal (`==`) à un autre objet de cette même
@@ -295,7 +295,7 @@ print(zerator == tuor)      # False : 10 000 000 contre 2
 
 Sans `__eq__`, Python compare l'**identité** des objets : deux instances construites
 avec les mêmes valeurs seraient jugées différentes. `__eq__` remplace cette comparaison
-par la règle que vous choisissez — ici, le nombre d'abonnés, et non le nom de chaîne.
+par la règle que vous choisissez - ici, le nombre d'abonnés, et non le nom de chaîne.
 
 <a id="02-ix-mettre-tout-ça-en-pratique"></a>
 
@@ -307,7 +307,7 @@ assemble toutes, plus quatre notions du chapitre suivant.
 
 ## Exercices
 
-### Exercice 1 — La classe Animal, pas à pas
+### Exercice 1 - La classe Animal, pas à pas
 
 **Objectif.** Créer une classe `Animal` en Python et explorer divers concepts de la
 programmation orientée objet.
@@ -316,41 +316,41 @@ programmation orientée objet.
 
 **Les onze étapes.**
 
-**Étape 1 — Création de la classe**
+**Étape 1 - Création de la classe**
 
 - Créez une classe `Animal`.
 
 ![Étape 1](assets/animal-etape-01.png)
 
-**Étape 2 — Le constructeur**
+**Étape 2 - Le constructeur**
 
 - Ajoutez un constructeur (`__init__`) à la classe `Animal`. Le constructeur doit
   prendre deux attributs : `nom` et `age`.
 
 ![Étape 2](assets/animal-etape-02.png)
 
-**Étape 3 — Méthode**
+**Étape 3 - Méthode**
 
 - Ajoutez une méthode appelée `crier` à la classe `Animal`. Cette méthode peut rester
   vide pour le moment.
 
 ![Étape 3](assets/animal-etape-03.png)
 
-**Étape 4 — Attribut de classe**
+**Étape 4 - Attribut de classe**
 
 - Ajoutez un attribut de classe `population` à la classe `Animal`. Cet attribut
   doit être initialisée à zéro.
 
 ![Étape 4](assets/animal-etape-04.png)
 
-**Étape 5 — Méthode statique**
+**Étape 5 - Méthode statique**
 
 - Ajoutez une méthode statique appelée `nombre_animaux` à la classe `Animal`. Cette
   méthode doit renvoyer le nombre total d'animaux créés.
 
 ![Étape 5](assets/animal-etape-05.png)
 
-**Étape 6 — Méthode magique**
+**Étape 6 - Méthode magique**
 
 - Ajoutez la méthode magique `__str__` à la classe `Animal`. Cette méthode doit
   renvoyer une chaîne de caractères décrivant l'animal, par exemple
@@ -358,14 +358,14 @@ programmation orientée objet.
 
 ![Étape 6](assets/animal-etape-06.png)
 
-**Étape 7 — Héritage** *(notions vues au chapitre 03)*
+**Étape 7 - Héritage** *(notions vues au chapitre 03)*
 
 - Créez une sous-classe `Chien` de la classe `Animal`. La sous-classe doit hériter de
   la classe `Animal`.
 
 ![Étape 7](assets/animal-etape-07.png)
 
-**Étape 8 — Encapsulation** *(notions vues au chapitre 03)*
+**Étape 8 - Encapsulation** *(notions vues au chapitre 03)*
 
 - Dans la classe `Animal`, modifiez un attribut en protected (commençant par `_`) pour
   le nom (`_nom`) et l'âge (`_age`).
@@ -376,14 +376,14 @@ getters/setters.
 
 ![Étape 8](assets/animal-etape-08.png)
 
-**Étape 9 — Surcharge** *(notions vues au chapitre 03)*
+**Étape 9 - Surcharge** *(notions vues au chapitre 03)*
 
 - Dans la classe `Chien`, surchargez la méthode `crier`. La méthode `crier` de la
   classe `Chien` doit renvoyer `Woof!`.
 
 ![Étape 9](assets/animal-etape-09.png)
 
-**Étape 10 — Abstraction** *(notions vues au chapitre 03)*
+**Étape 10 - Abstraction** *(notions vues au chapitre 03)*
 
 - La classe `Animal` doit être abstraite, car la méthode `crier` est définie avec
   `pass`. Ajoutez les éléments pour le permettre.
@@ -392,7 +392,7 @@ Maintenant, les sous-classes doivent la redéfinir pour devenir des classes conc
 
 ![Étape 10](assets/animal-etape-10.png)
 
-**Étape 11 — Méthode de classe** *(notions vues au chapitre 03)*
+**Étape 11 - Méthode de classe** *(notions vues au chapitre 03)*
 
 - Ajoutez une méthode de classe appelée `from_factory` à la classe `Chien`, qui ne
   crée l'objet que si le nom a une longueur supérieure ou égale à 3 et si l'âge est
@@ -412,12 +412,12 @@ puis teste votre `from_factory` avec un nom valide et avec un nom trop court.
 - Le constructeur prend deux paramètres et la classe expose une méthode `crier`.
 
 <details>
-<summary>Voir une correction possible</summary>
+<summary>Corrigé - Exercice 1</summary>
 
 **Un chemin possible, pas le seul.** La correction est découpée en trois fichiers :
 `animal.py`, `chien.py`, `main.py`.
 
-`animal.py` — la classe de base, abstraite, avec ses getters/setters :
+`animal.py` - la classe de base, abstraite, avec ses getters/setters :
 
 ```python
 from abc import ABC, abstractmethod  # Abstract Base Class
@@ -466,7 +466,7 @@ class Animal(ABC):
         return f"Animal[nom:{self.nom}, age:{self.age} ans]"
 ```
 
-`chien.py` — la classe concrète, avec sa factory :
+`chien.py` - la classe concrète, avec sa factory :
 
 ```python
 from animal import Animal
@@ -488,7 +488,7 @@ class Chien(Animal):
             return None
 ```
 
-`main.py` — de quoi vérifier que tout fonctionne :
+`main.py` - de quoi vérifier que tout fonctionne :
 
 ```python
 from chien import Chien
@@ -511,7 +511,7 @@ print("print:", invalide)
 assumés, à corriger de votre côté :
 
 - l'âge n'est pas validé : la factory teste la longueur du nom, pas `age > 0`.
-  Ajoutez la condition, ou — mieux — déplacez la validation dans le setter `age`
+  Ajoutez la condition, ou - mieux - déplacez la validation dans le setter `age`
   (chapitre 03) pour qu'elle s'applique aussi à `Chien("Rex", -2)` ;
 - `from_factory` retourne `None` en cas de refus. Lever une exception est plus
   robuste : l'appelant ne peut pas oublier de tester la valeur de retour (chapitre 05).
